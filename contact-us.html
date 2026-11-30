@@ -28,28 +28,7 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="https://jeeprepguide.netlify.app/logo.png">
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        primary: '#2563eb',
-                        secondary: '#7c3aed',
-                        accent: '#f59e0b',
-                        success: '#10b981',
-                        danger: '#ef4444',
-                    }
-                }
-            }
-        }
-    </script>
+
 
     <style>
         body { 
@@ -109,14 +88,15 @@
             animation: slideInDown 0.5s ease-out;
         }
     </style>
+    <link rel="stylesheet" href="/jee/assets/css/notes-physics.css">
 </head>
-<body class="bg-gray-50">
+<body class="bg-canvas text-ink">
 
     <!-- Progress Bar -->
     <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
 
     <!-- Header/Navigation -->
-    <header class="bg-white shadow-lg sticky top-0 z-50 border-b-4 border-primary">
+    <header class="bg-surface-1 shadow-lg sticky top-0 z-50 border-b-4 border-primary">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
                 <!-- Logo -->
@@ -128,24 +108,24 @@
                         <a href="/" class="text-2xl font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                             JEE Prep Guide
                         </a>
-                        <p class="text-xs text-gray-500">Your Path to IIT</p>
+                        <p class="text-xs text-ink-muted">Your Path to IIT</p>
                     </div>
                 </div>
 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="https://jeeprepguide.netlify.app" class="text-gray-700 hover:text-primary font-semibold transition">Home</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/physics" class="text-gray-700 hover:text-primary font-semibold transition">Physics</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/chemistry" class="text-gray-700 hover:text-primary font-semibold transition">Chemistry</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/maths" class="text-gray-700 hover:text-primary font-semibold transition">Maths</a>
-                    <a href="https://jeeprepguide.netlify.app/blog" class="text-gray-700 hover:text-primary font-semibold transition">Blog</a>
+                    <a href="https://jeeprepguide.netlify.app" class="text-ink hover:text-primary font-semibold transition">Home</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/physics" class="text-ink hover:text-primary font-semibold transition">Physics</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/chemistry" class="text-ink hover:text-primary font-semibold transition">Chemistry</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/maths" class="text-ink hover:text-primary font-semibold transition">Maths</a>
+                    <a href="https://jeeprepguide.netlify.app/blog" class="text-ink hover:text-primary font-semibold transition">Blog</a>
                     <a href="https://jeeprepguide.netlify.app"><button class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-semibold hover:shadow-xl transition">
                         Start Learning
                     </button></a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                <button class="md:hidden text-ink" onclick="toggleMobileMenu()">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -155,11 +135,11 @@
             <!-- Mobile Menu -->
             <div id="mobileMenu" class="hidden md:hidden pb-4">
                 <div class="flex flex-col space-y-3">
-                    <a href="https://jeeprepguide.netlify.app" class="text-gray-700 hover:text-primary font-semibold transition">Home</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/physics" class="text-gray-700 hover:text-primary font-semibold transition">Physics</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/chemistry" class="text-gray-700 hover:text-primary font-semibold transition">Chemistry</a>
-                    <a href="https://jeeprepguide.netlify.app/jee/maths" class="text-gray-700 hover:text-primary font-semibold transition">Maths</a>
-                    <a href="https://jeeprepguide.netlify.app/blog" class="text-gray-700 hover:text-primary font-semibold transition">Blog</a>
+                    <a href="https://jeeprepguide.netlify.app" class="text-ink hover:text-primary font-semibold transition">Home</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/physics" class="text-ink hover:text-primary font-semibold transition">Physics</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/chemistry" class="text-ink hover:text-primary font-semibold transition">Chemistry</a>
+                    <a href="https://jeeprepguide.netlify.app/jee/maths" class="text-ink hover:text-primary font-semibold transition">Maths</a>
+                    <a href="https://jeeprepguide.netlify.app/blog" class="text-ink hover:text-primary font-semibold transition">Blog</a>
                     <a href="https://jeeprepguide.netlify.app"><button class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-semibold hover:shadow-xl transition">
                         Start Learning
                     </button></a>
@@ -171,8 +151,8 @@
     <!-- Hero Section -->
     <section class="hero-gradient text-white py-20 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl float-animation"></div>
-            <div class="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-20 left-10 w-72 h-72 bg-surface-1 rounded-full blur-3xl float-animation"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-surface-1 rounded-full blur-3xl float-animation" style="animation-delay: 1s;"></div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -186,16 +166,16 @@
     </section>
 
     <!-- Contact Methods -->
-    <section class="py-20 bg-white">
+    <section class="py-20 bg-surface-1">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                 <!-- Email -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl shadow-lg text-center card-hover">
+                <div class="bg-gradient-to-br from-surface-2 to-surface-3 p-8 rounded-2xl shadow-lg text-center card-hover">
                     <div class="w-16 h-16 bg-primary rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl">
                         📧
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Email Us</h3>
-                    <p class="text-gray-700 mb-4">
+                    <h3 class="text-2xl font-bold text-ink mb-3">Email Us</h3>
+                    <p class="text-ink mb-4">
                         Drop us an email and we'll respond within 24 hours
                     </p>
                     <a href="mailto:contact@jeeprepguide.com" class="text-primary font-bold text-lg hover:underline">
@@ -204,12 +184,12 @@
                 </div>
 
                 <!-- Telegram -->
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl shadow-lg text-center card-hover">
+                <div class="bg-gradient-to-br from-surface-2 to-surface-3 p-8 rounded-2xl shadow-lg text-center card-hover">
                     <div class="w-16 h-16 bg-secondary rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl">
                         💬
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Join Community</h3>
-                    <p class="text-gray-700 mb-4">
+                    <h3 class="text-2xl font-bold text-ink mb-3">Join Community</h3>
+                    <p class="text-ink mb-4">
                         Connect with 5000+ JEE aspirants on Telegram
                     </p>
                     <a href="https://t.me/jeeprepguide" target="_blank" class="text-secondary font-bold text-lg hover:underline">
@@ -218,15 +198,15 @@
                 </div>
 
                 <!-- Instagram -->
-                <div class="bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-2xl shadow-lg text-center card-hover">
-                    <div class="w-16 h-16 bg-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl">
+                <div class="bg-gradient-to-br from-surface-2 to-surface-3 p-8 rounded-2xl shadow-lg text-center card-hover">
+                    <div class="w-16 h-16 bg-surface-2 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl">
                         📱
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Follow Us</h3>
-                    <p class="text-gray-700 mb-4">
+                    <h3 class="text-2xl font-bold text-ink mb-3">Follow Us</h3>
+                    <p class="text-ink mb-4">
                         Daily study tips and motivation on Instagram
                     </p>
-                    <a href="https://instagram.com/jeeprepguide" target="_blank" class="text-pink-600 font-bold text-lg hover:underline">
+                    <a href="https://instagram.com/jeeprepguide" target="_blank" class="text-ink font-bold text-lg hover:underline">
                         @jeeprepguide
                     </a>
                 </div>
@@ -235,19 +215,19 @@
     </section>
 
     <!-- Contact Form & FAQ -->
-    <section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section class="py-20 bg-gradient-to-br from-surface-2 to-surface-3">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 
                 <!-- Contact Form -->
-                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl">
-                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Send us a Message</h2>
-                    <p class="text-lg text-gray-600 mb-8">
+                <div class="bg-surface-1 p-8 md:p-12 rounded-3xl shadow-2xl">
+                    <h2 class="text-4xl font-extrabold text-ink mb-6">Send us a Message</h2>
+                    <p class="text-lg text-ink-muted mb-8">
                         Fill out the form below and we'll get back to you as soon as possible
                     </p>
 
                     <!-- Success Message (Hidden by default) -->
-                    <div id="successMessage" class="hidden success-message bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg mb-6">
+                    <div id="successMessage" class="hidden success-message bg-surface-2 border-l-4 border-hairline-strong text-ink p-4 rounded-lg mb-6">
                         <div class="flex items-center">
                             <span class="text-2xl mr-3">✅</span>
                             <div>
@@ -260,7 +240,7 @@
                     <form id="contactForm" class="space-y-6">
                         <!-- Name -->
                         <div>
-                            <label for="name" class="block text-sm font-bold text-gray-700 mb-2">
+                            <label for="name" class="block text-sm font-bold text-ink mb-2">
                                 Your Name *
                             </label>
                             <input 
@@ -268,14 +248,14 @@
                                 id="name" 
                                 name="name" 
                                 required
-                                class="form-input w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg transition"
+                                class="form-input w-full px-4 py-3 border-2 border-hairline rounded-lg text-lg transition"
                                 placeholder="Enter your full name"
                             >
                         </div>
 
                         <!-- Email -->
                         <div>
-                            <label for="email" class="block text-sm font-bold text-gray-700 mb-2">
+                            <label for="email" class="block text-sm font-bold text-ink mb-2">
                                 Email Address *
                             </label>
                             <input 
@@ -283,21 +263,21 @@
                                 id="email" 
                                 name="email" 
                                 required
-                                class="form-input w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg transition"
+                                class="form-input w-full px-4 py-3 border-2 border-hairline rounded-lg text-lg transition"
                                 placeholder="your.email@example.com"
                             >
                         </div>
 
                         <!-- Subject -->
                         <div>
-                            <label for="subject" class="block text-sm font-bold text-gray-700 mb-2">
+                            <label for="subject" class="block text-sm font-bold text-ink mb-2">
                                 Subject *
                             </label>
                             <select 
                                 id="subject" 
                                 name="subject" 
                                 required
-                                class="form-input w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg transition"
+                                class="form-input w-full px-4 py-3 border-2 border-hairline rounded-lg text-lg transition"
                             >
                                 <option value="">Select a topic</option>
                                 <option value="general">General Inquiry</option>
@@ -311,7 +291,7 @@
 
                         <!-- Message -->
                         <div>
-                            <label for="message" class="block text-sm font-bold text-gray-700 mb-2">
+                            <label for="message" class="block text-sm font-bold text-ink mb-2">
                                 Your Message *
                             </label>
                             <textarea 
@@ -319,7 +299,7 @@
                                 name="message" 
                                 rows="6" 
                                 required
-                                class="form-input w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg transition resize-none"
+                                class="form-input w-full px-4 py-3 border-2 border-hairline rounded-lg text-lg transition resize-none"
                                 placeholder="Tell us what's on your mind..."
                             ></textarea>
                         </div>
@@ -332,7 +312,7 @@
                             Send Message 📤
                         </button>
 
-                        <p class="text-sm text-gray-500 text-center">
+                        <p class="text-sm text-ink-muted text-center">
                             We typically respond within 24 hours on business days
                         </p>
                     </form>
@@ -340,71 +320,71 @@
 
                 <!-- FAQ Section -->
                 <div>
-                    <h2 class="text-4xl font-extrabold text-gray-900 mb-8">Frequently Asked Questions</h2>
+                    <h2 class="text-4xl font-extrabold text-ink mb-8">Frequently Asked Questions</h2>
 
                     <div class="space-y-4">
                         <!-- FAQ 1 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 Is this really completely free?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 Yes! All our study material is 100% free forever. No hidden costs, no subscriptions, no premium plans. We believe quality education should be accessible to everyone.
                             </p>
                         </div>
 
                         <!-- FAQ 2 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 How can I report an error in the notes?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 Use the contact form above and select "Content Error/Issue" as the subject. Please mention the chapter name and specific error location. We review and fix errors within 48 hours.
                             </p>
                         </div>
 
                         <!-- FAQ 3 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 Can I download notes as PDF?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 We're working on adding PDF download functionality. For now, you can use your browser's "Print to PDF" feature (Ctrl+P) to save any page offline.
                             </p>
                         </div>
 
                         <!-- FAQ 4 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 When will Chemistry and Maths notes be available?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 Chemistry notes are coming in January 2025 and Mathematics in February 2025. Join our Telegram channel to get notified when new content is released.
                             </p>
                         </div>
 
                         <!-- FAQ 5 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 How can I contribute or suggest improvements?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 We love feedback! Use the contact form with subject "Feedback & Suggestions". We review all suggestions and implement the most requested features.
                             </p>
                         </div>
 
                         <!-- FAQ 6 -->
-                        <div class="bg-white p-6 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-gray-900 mb-3 flex items-center">
+                        <div class="bg-surface-1 p-6 rounded-2xl shadow-lg">
+                            <h3 class="text-xl font-bold text-ink mb-3 flex items-center">
                                 <span class="text-2xl mr-3">❓</span>
                                 Do you offer one-on-one doubt solving?
                             </h3>
-                            <p class="text-gray-700 leading-relaxed ml-11">
+                            <p class="text-ink leading-relaxed ml-11">
                                 Currently, we don't offer individual tutoring. However, you can post your doubts in our Telegram community where fellow students and moderators help each other.
                             </p>
                         </div>
@@ -416,7 +396,7 @@
                         <p class="text-lg mb-6 opacity-90">
                             Don't hesitate to reach out. We're here to help you succeed!
                         </p>
-                        <a href="#contactForm" class="inline-block bg-white text-primary px-8 py-3 rounded-full font-bold hover:shadow-xl transition">
+                        <a href="#contactForm" class="inline-block bg-surface-1 text-primary px-8 py-3 rounded-full font-bold hover:shadow-xl transition">
                             Fill Contact Form
                         </a>
                     </div>
@@ -426,43 +406,43 @@
     </section>
 
     <!-- Quick Links Section -->
-    <section class="py-20 bg-white">
+    <section class="py-20 bg-surface-1">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Looking for Something Else?</h2>
-                <p class="text-xl text-gray-600">Quick links to commonly visited pages</p>
+                <h2 class="text-4xl font-extrabold text-ink mb-4">Looking for Something Else?</h2>
+                <p class="text-xl text-ink-muted">Quick links to commonly visited pages</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="/jee/physics" class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg text-center card-hover group">
+                <a href="/jee/physics" class="bg-gradient-to-br from-surface-2 to-surface-3 p-6 rounded-2xl shadow-lg text-center card-hover group">
                     <div class="text-5xl mb-4">⚛️</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition">Physics Notes</h3>
-                    <p class="text-gray-700">Complete chapter-wise notes</p>
+                    <h3 class="text-xl font-bold text-ink mb-2 group-hover:text-primary transition">Physics Notes</h3>
+                    <p class="text-ink">Complete chapter-wise notes</p>
                 </a>
 
-                <a href="/about-us" class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl shadow-lg text-center card-hover group">
+                <a href="/about-us" class="bg-gradient-to-br from-surface-2 to-surface-3 p-6 rounded-2xl shadow-lg text-center card-hover group">
                     <div class="text-5xl mb-4">ℹ️</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-secondary transition">About Us</h3>
-                    <p class="text-gray-700">Learn about our mission</p>
+                    <h3 class="text-xl font-bold text-ink mb-2 group-hover:text-secondary transition">About Us</h3>
+                    <p class="text-ink">Learn about our mission</p>
                 </a>
 
-                <a href="/#features" class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl shadow-lg text-center card-hover group">
+                <a href="/#features" class="bg-gradient-to-br from-surface-2 to-surface-3 p-6 rounded-2xl shadow-lg text-center card-hover group">
                     <div class="text-5xl mb-4">✨</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-success transition">Features</h3>
-                    <p class="text-gray-700">What makes us different</p>
+                    <h3 class="text-xl font-bold text-ink mb-2 group-hover:text-success transition">Features</h3>
+                    <p class="text-ink">What makes us different</p>
                 </a>
 
-                <a href="/" class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl shadow-lg text-center card-hover group">
+                <a href="/" class="bg-gradient-to-br from-surface-2 to-surface-3 p-6 rounded-2xl shadow-lg text-center card-hover group">
                     <div class="text-5xl mb-4">🏠</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-accent transition">Homepage</h3>
-                    <p class="text-gray-700">Back to main page</p>
+                    <h3 class="text-xl font-bold text-ink mb-2 group-hover:text-accent transition">Homepage</h3>
+                    <p class="text-ink">Back to main page</p>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white py-12">
+    <footer class="bg-gradient-to-r from-surface-2 via-surface-3 to-surface-3 text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                 <!-- About Column -->
@@ -473,17 +453,17 @@
                         </div>
                         <h3 class="text-2xl font-bold">JEE Prep Guide</h3>
                     </div>
-                    <p class="text-gray-400 mb-4 leading-relaxed">
+                    <p class="text-ink-subtle mb-4 leading-relaxed">
                         Your complete free resource for JEE Main & Advanced preparation. Making quality education accessible to everyone.
                     </p>
                     <div class="flex space-x-4">
-                        <a href="https://t.me/jeeprepguide" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                        <a href="https://t.me/jeeprepguide" target="_blank" class="w-10 h-10 bg-surface-2 rounded-full flex items-center justify-center hover:bg-white/20 transition">
                             <span>💬</span>
                         </a>
-                        <a href="https://instagram.com/jeeprepguide" target="_blank" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                        <a href="https://instagram.com/jeeprepguide" target="_blank" class="w-10 h-10 bg-surface-2 rounded-full flex items-center justify-center hover:bg-white/20 transition">
                             <span>📱</span>
                         </a>
-                        <a href="mailto:contact@jeeprepguide.com" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                        <a href="mailto:contact@jeeprepguide.com" class="w-10 h-10 bg-surface-2 rounded-full flex items-center justify-center hover:bg-white/20 transition">
                             <span>📧</span>
                         </a>
                     </div>
@@ -492,7 +472,7 @@
                 <!-- Quick Links -->
                 <div>
                     <h4 class="text-xl font-bold mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeeprepguide.netlify.app/" class="hover:text-white transition">Home</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/physics/" class="hover:text-white transition">Physics</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/chemistry" class="hover:text-white transition">Chemistry</a></li>
@@ -504,7 +484,7 @@
 
                 <div>
                     <h4 class="text-xl font-bold mb-4">Physics Notes</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeeprepguide.netlify.app/jee/physics/units-and-dimensions" class="hover:text-white transition">Units and Dimensions</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/physics/kinematics" class="hover:text-white transition">Kinematics</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/physics/laws-of-motion" class="hover:text-white transition">Newton Laws of Motion</a></li>
@@ -528,7 +508,7 @@
 
                 <div>
                     <h4 class="text-xl font-bold mb-4">Chemistry Notes</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeeprepguide.netlify.app/jee/chemistry/some-basic-concepts-of-chemistry" class="hover:text-white transition">Some Basic Concepts of Chemistry</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/chemistry/atomic-structure" class="hover:text-white transition">Atomic Structure</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/chemistry/states-of-matter" class="hover:text-white transition">States of Matter</a></li>
@@ -540,7 +520,7 @@
 
                 <div>
                     <h4 class="text-xl font-bold mb-4">Maths Notes</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeeprepguide.netlify.app/jee/maths/sets" class="hover:text-white transition">Sets</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/maths/relations-functions" class="hover:text-white transition">Relation & Functiions</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/jee/maths/complex-numbers" class="hover:text-white transition">Complex Numbers</a></li>
@@ -553,7 +533,7 @@
                 <!-- Resources -->
                 <div>
                     <h4 class="text-xl font-bold mb-4">Articles</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeeprepguide.netlify.app/blog/jee-main-2026-do-or-die-chapters-to-score-200-marks" class="hover:text-white transition">Score 200+ in JEE MAINS</a></li>
                         <li><a href="https://jeeprepguide.netlify.app/blog/icai-results-2026" class="hover:text-white transition">ICAI RESULTS 2026</a></li>
                          <li><a href="https://jeeprepguide.netlify.app/blog/iiith-ugee-2026-registration-date-eligibility-and-application-process" class="hover:text-white transition">UGEE 2026 Registration</a></li>
@@ -567,7 +547,7 @@
 
             <div>
                     <h4 class="text-xl font-bold mb-4">Important Websites</h4>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-ink-subtle">
                         <li><a href="https://jeemain.nta.nic.in/" class="hover:text-white transition">JEE MAINS</a></li>
                         <li><a href="https://jeeadv.ac.in/" class="hover:text-white transition">JEE ADVANCED</a></li>
                         <li><a href="https://nta.ac.in/" class="hover:text-white transition">NTA</a></li>
@@ -577,11 +557,11 @@
             </div>
 
             <!-- Bottom Bar -->
-            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            <div class="border-t border-hairline-strong pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-ink-subtle text-sm mb-4 md:mb-0">
                     © 2024 JEE Prep Guide. All rights reserved. Made with ❤️ for JEE Aspirants
                 </p>
-                <div class="flex space-x-6 text-sm text-gray-400">
+                <div class="flex space-x-6 text-sm text-ink-subtle">
                     <a href="/privacy-policy" class="hover:text-white transition">Privacy Policy</a>
                     <a href="/terms-and-conditions" class="hover:text-white transition">Terms of Service</a>
                     <a href="/contact-us" class="hover:text-white transition">Contact</a>

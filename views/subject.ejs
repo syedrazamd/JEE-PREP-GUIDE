@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: (indexData && indexData.title) || ((subject.charAt(0).toUpperCase() + subject.slice(1)) + ' Notes for JEE 2026 | JEE Prep Guide'),
+  metaDescription: (indexData && indexData.metaDescription) || ('Free chapter-wise ' + subject + ' notes, short notes, formula sheets and PYQs for JEE Main & Advanced 2026.'),
+  keywords: (indexData && indexData.keywords) || (subject + ' jee notes, jee 2026 ' + subject),
+  canonical: '/jee/' + subject,
+  siteUrl: site.url,
+  subject: subject,
+  faqs: (indexData && indexData.faqs) || [],
+  currentPath: currentPath
+}) %>
+</head>
+<body class="bg-canvas text-ink has-anchor-ad">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<% if (indexData && indexData.sections && indexData.sections.length) { %>
+  <% indexData.sections.forEach(function (s) { %>
+    <%- s %>
+  <% }); %>
+<% } else { %>
+
+<section class="hero-canvas text-ink py-16 md:py-24 relative">
+  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <p class="pill mb-6"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>JEE Main & Advanced 2026</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
+        <%= subject.charAt(0).toUpperCase() + subject.slice(1) %> Notes
+        <span class="block text-primary mt-2">chapter-wise notes, formulas & PYQs</span>
+      </h1>
+      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed">
+        Free chapter-wise <%= subject %> notes for JEE 2026. Pick a chapter below.
+      </p>
+    </div>
+    <div class="ticker-wrap mt-16 border-y border-hairline bg-surface-1/60 py-4 overflow-hidden" aria-hidden="true">
+      <div class="ticker-track">
+        <% for (var r = 0; r < 2; r++) { (site.tickers[subject] || []).forEach(function (t) { %>
+        <span class="ticker-item"><span class="tk-name"><%= t.name %></span><span class="tk-eq"><%= t.eq %></span></span>
+        <% }); } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% chapters.forEach(function (c) { %>
+        <a href="/jee/<%= subject %>/<%= c.slug %>" class="card p-5 group">
+          <div class="flex justify-between mb-3">
+            <span class="ch-rail"><%= c.num || '' %></span>
+            <span class="ch-rail text-ink-muted"><%= c.readTime || '' %></span>
+          </div>
+          <p class="text-lg font-bold mb-1.5"><%= c.title %></p>
+          <p class="text-sm text-ink-muted flex-1"><%= c.blurb || c.metaDescription || '' %></p>
+          <span class="text-primary text-xs font-semibold mt-3 inline-block"><%= c.title %> notes &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </main>
+</div>
+
+<% } %>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/anchor-ad") %>
+<%- include("partials/scripts") %>
+</body>
+</html>

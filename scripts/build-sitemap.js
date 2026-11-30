@@ -1,0 +1,42 @@
+// Regenerate sitemap.xml from data/site.json + data/chapters.json + data/blog.json
+const fs = require('fs');
+const site = require('../data/site.json');
+const chapters = require('../data/chapters.json');
+const blog = require('../data/blog.json');
+
+const base = (site.url || 'https://jeeprepguide.netlify.app').replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+
+function entry(loc, opts) {
+  opts = opts || {};
+  let x = '  <url>\n    <loc>' + base + loc + '</loc>\n';
+  x += '    <lastmod>' + (opts.mod || today) + '</lastmod>\n';
+  if (opts.freq) x += '    <changefreq>' + opts.freq + '</changefreq>\n';
+  if (opts.pri) x += '    <priority>' + opts.pri + '</priority>\n';
+  return x + '  </url>\n';
+}
+
+let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+
+out += entry('/', { freq: 'daily', pri: '1.0' });
+for (const slug of ['about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions']) {
+  out += entry('/' + slug, { freq: 'yearly', pri: '0.3' });
+}
+for (const subject of Object.keys(chapters)) {
+  out += entry('/jee/' + subject, { freq: 'weekly', pri: '0.8' });
+  for (const c of chapters[subject]) {
+    const json = require('../data/' + subject + '/' + c.slug + '.json');
+    const mod = json.dates && json.dates.modified ? String(json.dates.modified).slice(0, 10) : today;
+    out += entry('/jee/' + subject + '/' + c.slug, { mod: mod, freq: 'monthly', pri: '0.7' });
+  }
+}
+out += entry('/blog/', { freq: 'weekly', pri: '0.8' });
+for (const p of blog.posts) {
+  const mod = (p.modified || p.date || today).slice(0, 10);
+  out += entry('/blog/' + p.slug, { mod: mod, freq: 'monthly', pri: '0.6' });
+}
+out += '</urlset>\n';
+
+fs.writeFileSync('sitemap.xml', out);
+const count = (out.match(/<url>/g) || []).length;
+console.log('sitemap.xml written:', count, 'urls,', base);

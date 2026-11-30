@@ -1,0 +1,62 @@
+<footer class="bg-surface-1 text-ink border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center gap-2 mb-3" aria-label="<%= site.brand.name %> home">
+          <img src="<%= site.brand.logo %>" alt="<%= site.brand.name %> logo" width="32" height="32" class="rounded-md">
+          <span class="font-extrabold text-base"><%= site.brand.name %></span>
+        </a>
+        <p class="text-sm text-ink-muted leading-relaxed mb-4">
+          Free chapter-wise JEE notes, short notes, formula sheets and PYQs for Physics, Chemistry and Mathematics.
+        </p>
+        <ul class="space-y-1.5 text-sm text-ink-subtle">
+          <li><a href="/" class="hover:text-ink transition">Home</a></li>
+          <li><a href="/blog" class="hover:text-ink transition">Blog</a></li>
+          <li><a href="/sitemap.xml" class="hover:text-ink transition">XML Sitemap</a></li>
+        </ul>
+      </div>
+
+      <% site.subjects.forEach(function(sub){ %>
+      <div>
+        <p class="text-sm font-bold mb-4 ch-rail"><%= sub.label.toUpperCase() %></p>
+        <ul class="space-y-2 text-sm text-ink-subtle">
+          <% (site.footerTopics[sub.key] || []).forEach(function(slug){ %>
+            <li><a href="/jee/<%= sub.key %>/<%= slug %>" class="hover:text-ink transition"><%= slug.replace(/-/g, ' ') %></a></li>
+          <% }); %>
+          <li class="pt-1"><a href="/jee/<%= sub.key %>" class="text-primary font-semibold hover:underline">View all <%= sub.count %> chapters →</a></li>
+        </ul>
+      </div>
+      <% }); %>
+
+      <div>
+        <p class="text-sm font-bold mb-4 ch-rail">ARTICLES</p>
+        <ul class="space-y-2 text-sm text-ink-subtle mb-6">
+          <li><a href="/blog/jee-main-2026-do-or-die-chapters-to-score-200-marks" class="hover:text-ink transition">Score 200+ in JEE Mains</a></li>
+          <li><a href="/blog/icai-results-2026" class="hover:text-ink transition">ICAI Results 2026</a></li>
+          <li><a href="/blog/iiith-ugee-2026-registration-date-eligibility-and-application-process" class="hover:text-ink transition">UGEE 2026 Registration</a></li>
+          <li><a href="/blog/comedk-2026-registration-exam-date-application-form-fees" class="hover:text-ink transition">COMEDK 2026</a></li>
+          <li><a href="/blog/wbjee-2026-registration-date-exam-date-application-form" class="hover:text-ink transition">WBJEE 2026</a></li>
+        </ul>
+        <p class="text-sm font-bold mb-4 ch-rail">OFFICIAL</p>
+        <ul class="space-y-2 text-sm text-ink-subtle">
+          <li><a href="https://jeemain.nta.nic.in/" rel="noopener noreferrer" class="hover:text-ink transition">JEE Mains (NTA)</a></li>
+          <li><a href="https://jeeadv.ac.in/" rel="noopener noreferrer" class="hover:text-ink transition">JEE Advanced</a></li>
+          <li><a href="https://nta.ac.in/" rel="noopener noreferrer" class="hover:text-ink transition">NTA</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-ink-subtle text-sm">© 2026 JEE Prep Guide. Free study material for JEE aspirants.</p>
+      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-subtle" aria-label="Footer legal">
+        <% site.legal.forEach(function(l){ %>
+          <a href="<%= l.href %>" class="hover:text-ink transition"><%= l.label %></a>
+        <% }); %>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+<header class="bg-surface-1 border-b border-hairline sticky top-0 z-40">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Primary">
+        <div class="flex justify-between items-center py-4">
+            <a href="/" class="flex items-center gap-3" aria-label="<%= site.brand.name %> home">
+                <img src="<%= site.brand.logo %>" alt="<%= site.brand.name %> logo" width="40" height="40" class="rounded-md">
+                <div>
+                    <span class="block text-xl font-extrabold text-ink leading-none"><%= site.brand.name %></span>
+                    <span class="block text-[0.7rem] text-ink-tertiary mt-0.5"><%= site.brand.tagline %></span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm">
+                <% site.nav.forEach(function(item){ %>
+                    <a href="<%= item.href %>"
+                       class="<%= (locals.currentPath === item.href) ? 'text-primary font-bold' : 'text-ink-muted hover:text-ink transition' %>"
+                       <%= (locals.currentPath === item.href) ? 'aria-current="page"' : '' %>><%= item.label %></a>
+                <% }); %>
+            </div>
+
+            <button class="md:hidden text-ink-muted p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" id="menuBtn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden pb-4">
+            <nav class="flex flex-col gap-3 text-sm" aria-label="Mobile">
+                <% site.nav.forEach(function(item){ %>
+                    <a href="<%= item.href %>" class="text-ink-muted hover:text-primary"><%= item.label %></a>
+                <% }); %>
+            </nav>
+        </div>
+    </nav>
+</header>

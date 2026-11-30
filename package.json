@@ -2,16 +2,17 @@
   "name": "jeeprepguide",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.min.css --minify"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "sitemap": "node scripts/build-sitemap.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/syedrazamd/JEE-PREP-GUIDE.git"
   },
   "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -19,6 +20,10 @@
   },
   "homepage": "https://github.com/syedrazamd/JEE-PREP-GUIDE#readme",
   "devDependencies": {
-    "tailwindcss": "^3.4.19"
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
   }
 }

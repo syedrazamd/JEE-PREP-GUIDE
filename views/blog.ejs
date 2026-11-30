@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: 'JEE Prep Guide Blog - Exam Updates, Study Tips, Shortcuts & Strategies',
+  metaDescription: 'JEE preparation blog with the latest exam notifications, registration dates, results, study tips, shortcuts and chapter-wise strategy for JEE Main & Advanced 2025-26.',
+  keywords: 'JEE Blog, JEE Updates, JEE Preparation Tips, JEE Study Strategies',
+  canonical: '/blog/',
+  siteUrl: site.url,
+  subject: 'Blog',
+  currentPath: '/blog'
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<nav class="bg-canvas py-3 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
+        <meta itemprop="position" content="1" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span class="text-ink-muted font-semibold" itemprop="name">Blog</span>
+        <meta itemprop="position" content="2" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="hero-canvas text-ink py-16 md:py-24 relative">
+  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <p class="pill mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        Exam updates · Study tips · Chapter strategy
+      </p>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
+        JEE Blog
+        <span class="block text-primary mt-2">updates, tips &amp; strategies for JEE 2026</span>
+      </h1>
+      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed">Latest exam notifications, registration dates, results, shortcuts and high-weightage chapter analysis. Everything you need to stay ahead for JEE Main &amp; Advanced 2026 — always free.</p>
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+        <div><dt class="ch-rail">POSTS</dt><dd class="text-2xl font-extrabold mt-1"><%= posts.length %></dd></div>
+        <div><dt class="ch-rail">UPDATED</dt><dd class="text-2xl font-extrabold mt-1">Weekly</dd></div>
+        <div><dt class="ch-rail">TOPICS</dt><dd class="text-2xl font-extrabold mt-1"><%= categories.length %></dd></div>
+        <div><dt class="ch-rail">COST</dt><dd class="text-2xl font-extrabold mt-1">₹0</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Posts -->
+<section id="latest" class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">> LATEST</p>
+    <h2 class="text-3xl font-extrabold mb-10">All Posts</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <%
+        var ordered = posts.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
+        var featured = ordered.filter(function(p){ return p.featured; });
+        var rest = ordered.filter(function(p){ return !p.featured; });
+        var list = featured.concat(rest);
+        list.forEach(function (p) { %>
+      <a href="/blog/<%= p.slug %>" class="card p-5 group flex flex-col">
+        <div class="flex justify-between mb-3">
+          <span class="ch-rail <%= p.featured ? 'text-primary' : '' %>"><%= p.featured ? 'FEATURED · ' : '' %><%= p.category %></span>
+          <span class="ch-rail text-ink-muted"><%= p.readTime %></span>
+        </div>
+        <p class="text-lg font-bold mb-1.5"><%= p.title %></p>
+        <p class="text-sm text-ink-muted flex-1"><%= p.excerpt %></p>
+        <div class="flex justify-between items-center mt-4 pt-3 border-t border-hairline">
+          <span class="ch-rail text-ink-tertiary"><%= p.displayDate %></span>
+          <span class="text-primary text-xs font-semibold">Read &rarr;</span>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>

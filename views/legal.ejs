@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: page.title,
+  metaDescription: page.metaDescription,
+  keywords: page.keywords,
+  canonical: '/' + pageSlug,
+  siteUrl: site.url,
+  subject: 'Info',
+  currentPath: '/' + pageSlug
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<nav class="bg-canvas py-3 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
+        <meta itemprop="position" content="1" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span class="text-ink-muted font-semibold" itemprop="name"><%= page.title.split(' - ')[0].split(' |')[0].trim() %></span>
+        <meta itemprop="position" content="2" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<%- page.content %>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>

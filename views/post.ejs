@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: post.title + ' | JEE Prep Guide',
+  metaDescription: post.metaDescription,
+  keywords: post.tags && post.tags.join(', '),
+  canonical: '/blog/' + post.slug,
+  siteUrl: site.url,
+  subject: 'Blog',
+  currentPath: currentPath,
+  publishedTime: post.date,
+  modifiedTime: post.modified
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<nav class="bg-canvas py-3 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
+        <meta itemprop="position" content="1" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/blog" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Blog</span></a>
+        <meta itemprop="position" content="2" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span class="text-ink-muted font-semibold" itemprop="name"><%= post.title %></span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<% if (post.banner) { %>
+<!-- Live Update Banner -->
+<div class="bg-surface-2 py-3 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center space-x-3">
+    <span class="w-2 h-2 rounded-full bg-danger animate-pulse" aria-hidden="true"></span>
+    <span class="ch-rail">LIVE UPDATES</span>
+    <span class="text-sm md:text-base"><%= post.banner %></span>
+  </div>
+</div>
+<% } %>
+
+<!-- Hero -->
+<section id="hero" class="hero-canvas text-ink py-16 md:py-24 relative">
+  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <p class="pill mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <%= post.category %> · <%= post.displayDate %>
+      </p>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
+        <%= heading.main %>
+        <% if (heading.accent) { %><span class="block text-primary mt-2"><%= heading.accent %></span><% } %>
+      </h1>
+      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed"><%= post.metaDescription %></p>
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+        <div><dt class="ch-rail">READ TIME</dt><dd class="text-2xl font-extrabold mt-1"><%= post.readTime %></dd></div>
+        <div><dt class="ch-rail">UPDATED</dt><dd class="text-2xl font-extrabold mt-1"><%= post.displayDate %></dd></div>
+        <div><dt class="ch-rail">SOURCE</dt><dd class="text-2xl font-extrabold mt-1">Official</dd></div>
+        <div><dt class="ch-rail">COST</dt><dd class="text-2xl font-extrabold mt-1">₹0</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Article -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main class="max-w-4xl mx-auto">
+    <% if (post.tags && post.tags.length) { %>
+    <div class="flex flex-wrap gap-2 mb-8">
+      <% post.tags.forEach(function (t) { %>
+      <span class="px-3 py-1 rounded-full text-sm font-semibold bg-surface-2 border border-hairline text-ink-muted"><%= t %></span>
+      <% }); %>
+    </div>
+    <% } %>
+    <%- post.content %>
+  </main>
+</div>
+
+<% if (related.length) { %>
+<!-- Related Posts -->
+<section id="related" class="py-16 bg-surface-1 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">> KEEP READING</p>
+    <h2 class="text-3xl font-extrabold mb-10">Related Posts</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% related.forEach(function (p) { %>
+      <a href="/blog/<%= p.slug %>" class="card p-5 group flex flex-col">
+        <div class="flex justify-between mb-3">
+          <span class="ch-rail"><%= p.category %></span>
+          <span class="ch-rail text-ink-muted"><%= p.readTime %></span>
+        </div>
+        <p class="text-lg font-bold mb-1.5"><%= p.title %></p>
+        <p class="text-sm text-ink-muted flex-1"><%= p.excerpt %></p>
+        <div class="flex justify-between items-center mt-4 pt-3 border-t border-hairline">
+          <span class="ch-rail text-ink-tertiary"><%= p.displayDate %></span>
+          <span class="text-primary text-xs font-semibold">Read &rarr;</span>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<div class="py-10 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a href="/blog" class="text-primary font-semibold hover:underline">&larr; Back to Blog</a>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>

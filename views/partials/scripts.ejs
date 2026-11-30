@@ -1,0 +1,38 @@
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+function toggleMobileMenu() {
+  if (!mobileMenu || !menuBtn) return;
+  const hidden = mobileMenu.classList.toggle('hidden');
+  menuBtn.setAttribute('aria-expanded', String(!hidden));
+}
+window.addEventListener('resize', () => {
+  if (mobileMenu && menuBtn && window.innerWidth >= 768) {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+}, { passive: true });
+window.addEventListener('scroll', function () {
+  const winScroll = document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  const bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = scrolled + '%';
+  const scrollTopBtn = document.getElementById('scrollTop');
+  if (scrollTopBtn) {
+    if (winScroll > 300) {
+      scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      scrollTopBtn.classList.add('opacity-100');
+    } else {
+      scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      scrollTopBtn.classList.remove('opacity-100');
+    }
+  }
+});
+const scrollTopEl = document.getElementById('scrollTop');
+if (scrollTopEl) {
+  scrollTopEl.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+</script>

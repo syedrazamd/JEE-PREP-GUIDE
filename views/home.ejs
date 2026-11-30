@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: home.title,
+  metaDescription: home.metaDescription,
+  keywords: home.keywords,
+  canonical: '/',
+  siteUrl: site.url,
+  subject: 'Home',
+  currentPath: '/'
+}) %>
+</head>
+<body class="bg-canvas text-ink has-anchor-ad">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<%- home.content %>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/anchor-ad") %>
+<%- include("partials/scripts") %>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: data.title,
+  metaDescription: data.metaDescription,
+  keywords: data.keywords,
+  canonical: data.canonical,
+  siteUrl: site.url,
+  subject: data.subject,
+  chapter: data.slug,
+  faqs: data.faqs,
+  currentPath: currentPath,
+  publishedTime: data.dates && data.dates.published,
+  modifiedTime: data.dates && data.dates.modified
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<!-- Breadcrumb Navigation -->
+<nav class="bg-canvas py-3 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
+        <meta itemprop="position" content="1" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/jee/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">JEE</span></a>
+        <meta itemprop="position" content="2" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/jee/<%= data.subject %>" class="text-primary hover:underline" itemprop="item"><span itemprop="name"><%= data.subject.charAt(0).toUpperCase() + data.subject.slice(1) %></span></a>
+        <meta itemprop="position" content="3" />
+      </li>
+      <li class="text-ink-subtle">/</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span class="text-ink-muted font-semibold" itemprop="name"><%= data.hero.heading %></span>
+        <meta itemprop="position" content="4" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="hero-canvas text-ink py-16 md:py-24 relative">
+  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl">
+      <p class="pill mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <%= data.hero.pill %>
+      </p>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
+        <%= data.hero.heading %>
+        <span class="block text-primary mt-2"><%= data.hero.headingAccent %></span>
+      </h1>
+      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed"><%= data.hero.subheading %></p>
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+        <div><dt class="ch-rail">SECTIONS</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.sections %></dd></div>
+        <div><dt class="ch-rail">SOLVED EXAMPLES</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.examples %></dd></div>
+        <div><dt class="ch-rail">READ TIME</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.readTime %></dd></div>
+        <div><dt class="ch-rail">COST</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.cost %></dd></div>
+      </dl>
+    </div>
+    <% if (data.hero.ticker && data.hero.ticker.length) { %>
+    <div class="ticker-wrap mt-16 border-y border-hairline bg-surface-1/60 py-4 overflow-hidden" aria-hidden="true">
+      <div class="ticker-track">
+        <% for (var r = 0; r < 2; r++) { data.hero.ticker.forEach(function (t) { %>
+        <span class="ticker-item"><span class="tk-name"><%= t.name %></span><span class="tk-eq"><%= t.eq %></span></span>
+        <% }); } %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Table of Contents -->
+<section class="bg-surface-2 py-5 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+      <h2 class="text-lg font-bold text-ink">📑 Table of Contents</h2>
+      <div class="text-xs text-ink-tertiary">Jump to any section</div>
+    </div>
+    <div class="flex flex-wrap gap-2 text-sm">
+      <% data.toc.forEach(function (t) { %>
+        <a href="#<%= t.id %>" class="nav-link px-4 py-2 rounded-full bg-surface-3 text-ink-muted hover:bg-primary hover:text-white transition font-medium"><%= t.label %></a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main>
+    <% data.sections.forEach(function (s) { %>
+      <%- s.html %>
+    <% }); %>
+  </main>
+</div>
+
+<!-- FAQ -->
+<% if (data.faqs && data.faqs.length) { %>
+<section id="faq" class="py-16 bg-canvas border-t border-hairline">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">> FAQ</p>
+    <h2 class="text-3xl font-extrabold mb-8">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      <% data.faqs.forEach(function (f, i) { %>
+        <details class="faq-item group border border-hairline rounded-lg bg-surface-1 overflow-hidden"<%= i === 0 ? ' open' : '' %>>
+          <summary class="flex items-center justify-between cursor-pointer list-none px-5 py-4 text-lg font-bold text-ink hover:bg-surface-2 transition select-none">
+            <span><%= f.q %></span>
+            <svg class="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5"><%- f.a %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>
