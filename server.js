@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
+const compression = require('compression');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -10,6 +11,7 @@ try { chaptersIndex = require('./data/chapters.json'); } catch (e) { chaptersInd
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(compression());
 
 const BLOCKED = ['/server.js', '/data', '/views', '/scripts', '/node_modules', '/package.json', '/package-lock.json', '/.env', '/.git', '/render.yaml'];
 app.use(function (req, res, next) {

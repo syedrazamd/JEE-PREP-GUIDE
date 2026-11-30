@@ -48,6 +48,10 @@
 <link rel="icon" type="image/x-icon" href="/logo-header.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="/logo-header.webp">
 <link rel="apple-touch-icon" href="/logo-header.webp">
+<!-- Light pages (home + subject indexes) mirror the raw static pages exactly:
+     css/index.css with self-hosted fonts, no KaTeX, no head AdSense snippet. -->
+<% const light = (locals.pageKind === 'home' || locals.pageKind === 'subject'); %>
+<% if (!light) { %>
 <!-- Fonts (non-blocking) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,9 +109,16 @@ window.addEventListener('load', function () {
   }, 500);
 });
 </script>
+<% } %>
+<% if (!light) { %>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6638196555392555" crossorigin="anonymous"></script>
+<% } else { %>
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/css/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/css/index.css"></noscript>
+<% } %>
 <% if (locals.heroMobileImage) { %><link rel="preload" as="image" href="<%= locals.heroMobileImage %>" media="(max-width: 640px)" fetchpriority="high"><% } %>
 <% if (locals.heroDesktopImage) { %><link rel="preload" as="image" href="<%= locals.heroDesktopImage %>" media="(min-width: 641px)" fetchpriority="high"><% } %>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6638196555392555" crossorigin="anonymous"></script>
 <!-- Breadcrumb Schema -->
 <script type="application/ld+json">
 {
@@ -192,4 +203,4 @@ ul,ol{margin:0;padding:0;list-style:none}
 h1,h2,h3,h4,h5,h6,p,dl,dd,figure{margin:0}
 section[id],div[id]{scroll-margin-top:88px}
 </style>
-<link rel="stylesheet" href="/jee/assets/css/notes-physics.css">
+<% if (!light) { %><link rel="stylesheet" href="/jee/assets/css/notes-physics.css"><% } %>

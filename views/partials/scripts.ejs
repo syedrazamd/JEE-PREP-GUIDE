@@ -36,3 +36,29 @@ if (scrollTopEl) {
   });
 }
 </script>
+<% if (locals.pageKind === 'home' || locals.pageKind === 'subject') { %>
+<script>
+(function () {
+  function loadAdsense() {
+    if (window.__adsLoaded) return;
+    window.__adsLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6638196555392555';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.onload = function() {
+      document.querySelectorAll('ins.adsbygoogle').forEach(function(ins) {
+        if (!ins.dataset.adsbygoogleStatus) {
+          try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+        }
+      });
+    };
+    document.head.appendChild(s);
+  }
+  ['scroll','mousemove','touchstart','keydown'].forEach(function (evt) {
+    window.addEventListener(evt, loadAdsense, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () { setTimeout(loadAdsense, 8000); });
+})();
+</script>
+<% } %>

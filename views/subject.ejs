@@ -9,6 +9,7 @@
   siteUrl: site.url,
   subject: subject,
   faqs: (indexData && indexData.faqs) || [],
+  pageKind: 'subject',
   currentPath: currentPath
 }) %>
 </head>
@@ -73,6 +74,6 @@
 </button>
 
 <%- include("partials/anchor-ad") %>
-<%- include("partials/scripts") %>
+<%- include("partials/scripts", { pageKind: "subject" }) %>
 </body>
 </html>
