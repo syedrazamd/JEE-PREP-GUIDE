@@ -53,62 +53,24 @@
 <% const light = (locals.pageKind === 'home' || locals.pageKind === 'subject'); %>
 <% if (!light) { %>
 <!-- Fonts (non-blocking) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-</noscript>
+
+
+
+
 <!-- KaTeX (non-blocking) -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css" integrity="sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
-<noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css" integrity="sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB" crossorigin="anonymous">
-</noscript>
-<style>
-@font-face{font-family:KaTeX_AMS;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_AMS-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_AMS-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_AMS-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Bold.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Bold.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Caligraphic-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Bold.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Bold.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Bold.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Fraktur-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Bold.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Bold.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Bold.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-BoldItalic.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-BoldItalic.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-BoldItalic.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Italic.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Italic.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Italic.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Main-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-BoldItalic.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-BoldItalic.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-BoldItalic.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-Italic.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-Italic.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Math-Italic.ttf) format("truetype")}
-@font-face{font-family:KaTeX_SansSerif;font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Bold.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Bold.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Bold.ttf) format("truetype")}
-@font-face{font-family:KaTeX_SansSerif;font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Italic.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Italic.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Italic.ttf) format("truetype")}
-@font-face{font-family:KaTeX_SansSerif;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_SansSerif-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Script;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Script-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Script-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Script-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Size1;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size1-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size1-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size1-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Size2;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size2-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size2-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size2-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Size3;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size3-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size3-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size3-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Size4;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size4-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size4-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Size4-Regular.ttf) format("truetype")}
-@font-face{font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Typewriter-Regular.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Typewriter-Regular.woff) format("woff"),url(https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/fonts/KaTeX_Typewriter-Regular.ttf) format("truetype")}
-</style>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js" integrity="sha384-AtrdNsnxl/75rvBneBVH7DtOvCxSVahR2zWqle1coBKd8DEmLoviqNeJSx64gNAs" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-<script>
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    if (typeof renderMathInElement === 'function') {
-      var el = document.querySelector('main');
-      if (el) {
-        renderMathInElement(el, {
-          delimiters: [
-            { left: '\\(', right: '\\)', display: false },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      }
-    }
-  }, 500);
-});
-</script>
+
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-latin.woff2) format('woff2')}</style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Main-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Math-Italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_AMS-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Size1-Regular.woff2" crossorigin>
+
+
+
+
+
 <% } %>
 <% if (!light) { %>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6638196555392555" crossorigin="anonymous"></script>

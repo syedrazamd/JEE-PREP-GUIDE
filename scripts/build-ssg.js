@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const ejs = require('ejs');
+const { renderMath, mathTotal } = require('./render-math');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -80,6 +81,7 @@ function buildPages() {
       .filter(p => p.slug !== post.slug)
       .slice(0, 3)
       .map(p => { const c = Object.assign({}, p); delete c.content; return c; });
+    post.content = renderMath(post.content);
     writePage('/blog/' + post.slug, render('post', {
       post, related, heading: { main: main, accent: accent }, site,
       currentPath: '/blog/' + post.slug
@@ -95,6 +97,7 @@ function buildPages() {
     addRedirect('/jee/' + subject + '/index.html', '/jee/' + subject);
     for (const c of chapters[subject]) {
       const data = require(`../data/${subject}/${c.slug}.json`);
+      data.sections.forEach(s => { s.html = renderMath(s.html); });
       const p = '/jee/' + subject + '/' + c.slug;
       writePage(p, render('chapter', { data, site, currentPath: p }));
       const UP = subject.toUpperCase();
@@ -117,6 +120,9 @@ function copyAssets() {
   copyDir(path.join(ROOT, 'css'), path.join(DIST, 'css'));
   copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
   copyDir(path.join(ROOT, 'JEE', 'assets'), path.join(DIST, 'jee', 'assets'));
+  fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'node_modules', 'katex', 'dist', 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
+  copyDir(path.join(ROOT, 'node_modules', 'katex', 'dist', 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
 
   const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)$/i;
   for (const [srcName, destName] of Object.entries({ PHYSICS: 'physics', chemistry: 'chemistry', maths: 'maths' })) {
@@ -129,7 +135,16 @@ function copyAssets() {
     }
   }
 
-  for (const f of ['logo-header.webp', 'robots.txt', 'sitemap.xml', 'ads.txt', 'manifest.json',
+  const blogSrc = path.join(ROOT, 'blog');
+  const blogOut = path.join(DIST, 'blog');
+  if (fs.existsSync(blogSrc)) {
+    fs.mkdirSync(blogOut, { recursive: true });
+    for (const f of fs.readdirSync(blogSrc)) {
+      if (/\.(webp|png|jpe?g|gif|svg|avif)$/i.test(f)) fs.copyFileSync(path.join(blogSrc, f), path.join(blogOut, f));
+    }
+  }
+
+  for (const f of ['logo-header.webp', 'robots.txt', 'sitemap.xml', 'ads.txt', 'manifest.json', 'googlefb6ec2aca01096ba.html',
     'humans.txt', 'security.txt', 'ai.txt', 'llms.txt', 'llms-full.txt', 'opensearch.xml',
     'eab785214b5a4325b57cccb043bfecd2.txt']) {
     const s = path.join(ROOT, f);
@@ -151,3 +166,4 @@ copyAssets();
 
 fs.writeFileSync(path.join(DIST, '_redirects'), [...redirects, ...rewrites].join('\n') + '\n');
 console.log(`built ${pages.length} pages, ${redirects.size} redirects -> dist/`);
+console.log('[math] build-time KaTeX expressions rendered: ' + mathTotal());

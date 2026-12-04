@@ -21,7 +21,7 @@ const TYPES = {
 const TEXT = new Set(['.html', '.css', '.js', '.json', '.txt', '.xml', '.svg']);
 
 function cacheFor(p) {
-  if (p.startsWith('/assets/fonts/')) return 'public, max-age=31536000, immutable';
+  if (p.startsWith('/assets/fonts/') || p.startsWith('/assets/katex/')) return 'public, max-age=31536000, immutable';
   if (p.startsWith('/jee/assets/') || p.startsWith('/css/')) return 'public, max-age=31536000';
   if (/\.(webp|png)$/i.test(p)) return 'public, max-age=31536000';
   return 'public, max-age=0, must-revalidate';

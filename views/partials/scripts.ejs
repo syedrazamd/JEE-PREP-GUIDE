@@ -55,6 +55,11 @@ if (scrollTopEl) {
     };
     document.head.appendChild(s);
   }
+  document.querySelectorAll('ins.adsbygoogle').forEach(function(ins) {
+    if (!ins.dataset.adsbygoogleStatus) {
+      try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+    }
+  });
   ['scroll','mousemove','touchstart','keydown'].forEach(function (evt) {
     window.addEventListener(evt, loadAdsense, { once: true, passive: true });
   });
