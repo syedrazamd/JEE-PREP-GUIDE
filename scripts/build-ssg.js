@@ -1,0 +1,153 @@
+// scripts/build-ssg.js — renders views/ + data/ into flat dist/*.html for Netlify
+const fs = require('fs');
+const path = require('path');
+const ejs = require('ejs');
+
+const ROOT = path.join(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const VIEWS = path.join(ROOT, 'views');
+
+const site = require('../data/site.json');
+const chapters = require('../data/chapters.json');
+const blog = require('../data/blog.json');
+const home = require('../data/home.json');
+
+const DEFAULTS = {
+  siteUrl: site.url, canonical: '/', title: '', metaDescription: '', keywords: '',
+  subject: '', chapter: '', faqs: [], related: [], pageKind: '', currentPath: '/',
+  publishedTime: '', modifiedTime: '', heroMobileImage: '', heroDesktopImage: '', light: false
+};
+
+const redirects = new Set();
+const pages = [];
+const rewrites = [];
+function addRedirect(from, to) { if (from !== to) redirects.add(`${from}  ${to}  301!`); }
+
+function render(view, locals) {
+  const file = path.join(VIEWS, view + '.ejs');
+  const tpl = fs.readFileSync(file, 'utf8');
+  const data = Object.assign({}, DEFAULTS, locals);
+  const autoFilled = [];
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try {
+      const html = ejs.render(tpl, data, { filename: file });
+      if (autoFilled.length) console.warn('[AUTO-DEFAULT] ' + view + ' -> ' + autoFilled.join(', '));
+      return html;
+    } catch (e) {
+      const msg = String(e && e.message || '');
+      const m = /([A-Za-z_$][\w$]*) is not defined/.exec(msg);
+      if (m && !Object.prototype.hasOwnProperty.call(data, m[1])) {
+        data[m[1]] = [];
+        autoFilled.push(m[1]);
+        continue;
+      }
+      throw e;
+    }
+  }
+  throw new Error('Too many missing locals in ' + view);
+}
+
+function writePage(urlPath, html) {
+  const rel = urlPath === '/' ? 'index.html' : urlPath.slice(1) + '.html';
+  const dest = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, html);
+  pages.push(urlPath);
+  if (urlPath !== '/') rewrites.push(`${urlPath}  ${urlPath}.html  200`);
+  if (urlPath === '/') addRedirect('/index.html', '/');
+  else { addRedirect(urlPath + '.html', urlPath); addRedirect(urlPath + '/', urlPath); }
+}
+
+function buildPages() {
+  writePage('/', render('home', { home, site, currentPath: '/' }));
+
+  for (const slug of ['about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions']) {
+    const page = require(`../data/legal/${slug}.json`);
+    writePage('/' + slug, render('legal', { page, pageSlug: slug, site, currentPath: '/' + slug }));
+  }
+
+  const posts = blog.posts;
+  const categories = [...new Set(posts.map(p => p.category).filter(Boolean))];
+  writePage('/blog', render('blog', { posts, categories, site, currentPath: '/blog' }));
+  for (const post of posts) {
+    let main = post.title, accent = '';
+    const cut = post.title.search(/[:|]/);
+    if (cut > 8) {
+      main = post.title.slice(0, cut).trim().replace(/,$/, '');
+      accent = post.title.slice(cut + 1).trim();
+    }
+    const related = posts
+      .filter(p => p.slug !== post.slug)
+      .slice(0, 3)
+      .map(p => { const c = Object.assign({}, p); delete c.content; return c; });
+    writePage('/blog/' + post.slug, render('post', {
+      post, related, heading: { main: main, accent: accent }, site,
+      currentPath: '/blog/' + post.slug
+    }));
+  }
+
+  for (const subject of Object.keys(chapters)) {
+    const idx = path.join(ROOT, 'data', subject, 'index.json');
+    const indexData = fs.existsSync(idx) ? require(idx) : null;
+    writePage('/jee/' + subject, render('subject', {
+      subject, chapters: chapters[subject], indexData, site, currentPath: '/jee/' + subject
+    }));
+    addRedirect('/jee/' + subject + '/index.html', '/jee/' + subject);
+    for (const c of chapters[subject]) {
+      const data = require(`../data/${subject}/${c.slug}.json`);
+      const p = '/jee/' + subject + '/' + c.slug;
+      writePage(p, render('chapter', { data, site, currentPath: p }));
+      const UP = subject.toUpperCase();
+      addRedirect(`/JEE/${UP}/${c.slug}.html`, p);
+      addRedirect(`/JEE/${UP}/${c.slug}`, p);
+    }
+  }
+}
+
+function copyDir(src, dest) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, e.name), d = path.join(dest, e.name);
+    e.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d);
+  }
+}
+
+function copyAssets() {
+  copyDir(path.join(ROOT, 'css'), path.join(DIST, 'css'));
+  copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
+  copyDir(path.join(ROOT, 'JEE', 'assets'), path.join(DIST, 'jee', 'assets'));
+
+  const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)$/i;
+  for (const [srcName, destName] of Object.entries({ PHYSICS: 'physics', chemistry: 'chemistry', maths: 'maths' })) {
+    const srcDir = path.join(ROOT, 'JEE', srcName);
+    if (!fs.existsSync(srcDir)) continue;
+    const destDir = path.join(DIST, 'jee', destName);
+    fs.mkdirSync(destDir, { recursive: true });
+    for (const f of fs.readdirSync(srcDir)) {
+      if (imgExt.test(f)) fs.copyFileSync(path.join(srcDir, f), path.join(destDir, f));
+    }
+  }
+
+  for (const f of ['logo-header.webp', 'robots.txt', 'sitemap.xml', 'ads.txt', 'manifest.json',
+    'humans.txt', 'security.txt', 'ai.txt', 'llms.txt', 'llms-full.txt', 'opensearch.xml',
+    'eab785214b5a4325b57cccb043bfecd2.txt']) {
+    const s = path.join(ROOT, f);
+    if (fs.existsSync(s)) fs.copyFileSync(s, path.join(DIST, f));
+  }
+}
+
+require('./build-sitemap.js');
+
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(DIST, { recursive: true });
+buildPages();
+copyAssets();
+
+[['/blog.html', '/blog'], ['/blog/', '/blog'], ['/blog/index.html', '/blog'],
+ ['/jee', '/'], ['/jee/', '/'], ['/JEE', '/'], ['/JEE/', '/'],
+ ['/jee/physics/', '/jee/physics'], ['/jee/chemistry/', '/jee/chemistry'], ['/jee/maths/', '/jee/maths']
+].forEach(([f, t]) => addRedirect(f, t));
+
+fs.writeFileSync(path.join(DIST, '_redirects'), [...redirects, ...rewrites].join('\n') + '\n');
+console.log(`built ${pages.length} pages, ${redirects.size} redirects -> dist/`);

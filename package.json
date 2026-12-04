@@ -4,9 +4,9 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
-    "sitemap": "node scripts/build-sitemap.js"
+    "build": "node scripts/build-ssg.js",
+    "dev": "node server.js",
+    "preview": "npx serve dist"
   },
   "repository": {
     "type": "git",
@@ -20,6 +20,8 @@
   },
   "homepage": "https://github.com/syedrazamd/JEE-PREP-GUIDE#readme",
   "devDependencies": {
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.7.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {

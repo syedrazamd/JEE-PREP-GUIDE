@@ -125,10 +125,26 @@ window.addEventListener('load', function () {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "<%= siteUrl %>/" },
-    { "@type": "ListItem", "position": 2, "name": "JEE", "item": "<%= siteUrl %>/jee/" },
-    { "@type": "ListItem", "position": 3, "name": "<%= locals.subject || '' %>", "item": "<%= siteUrl %>/jee/<%= locals.subject || '' %>" },
-    { "@type": "ListItem", "position": 4, "name": "<%= locals.chapter || '' %>", "item": "<%= canon %>" }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "<%= siteUrl %>/" }<%
+    var _pk = locals.pageKind || '';
+    var _sub = locals.subject || '';
+    var _isChapter = !_pk && ['physics','chemistry','maths'].indexOf(_sub) !== -1;
+    var _isSubject = _pk === 'subject';
+    var _pos = 1;
+    if (_isChapter) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": "<%= _sub.charAt(0).toUpperCase() + _sub.slice(1) %>", "item": "<%= siteUrl %>/jee/<%= _sub %>" }<%
+      _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapter || '') %>, "item": "<%= canon %>" }<%
+    } else if (_isSubject) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": "<%= _sub.charAt(0).toUpperCase() + _sub.slice(1) %>", "item": "<%= canon %>" }<%
+    } else if (_sub === 'Blog') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": "Blog", "item": "<%= siteUrl %>/blog" }<%
+      if (locals.chapter) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapter) %>, "item": "<%= canon %>" }<%
+      }
+    } else if (_sub === 'Info') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify((locals.title || '').split('|')[0].split(' - ')[0].trim()) %>, "item": "<%= canon %>" }<%
+    } %>
   ]
 }
 </script>

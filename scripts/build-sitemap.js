@@ -30,7 +30,7 @@ for (const subject of Object.keys(chapters)) {
     out += entry('/jee/' + subject + '/' + c.slug, { mod: mod, freq: 'monthly', pri: '0.7' });
   }
 }
-out += entry('/blog/', { freq: 'weekly', pri: '0.8' });
+out += entry('/blog', { freq: 'weekly', pri: '0.8' });
 for (const p of blog.posts) {
   const mod = (p.modified || p.date || today).slice(0, 10);
   out += entry('/blog/' + p.slug, { mod: mod, freq: 'monthly', pri: '0.6' });
