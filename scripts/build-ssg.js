@@ -56,7 +56,6 @@ function writePage(urlPath, html) {
   pages.push(urlPath);
   if (urlPath !== '/') rewrites.push(`${urlPath}  ${urlPath}.html  200`);
   if (urlPath === '/') addRedirect('/index.html', '/');
-  else { addRedirect(urlPath + '.html', urlPath); addRedirect(urlPath + '/', urlPath); }
 }
 
 function buildPages() {
