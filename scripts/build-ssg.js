@@ -95,6 +95,9 @@ function buildPages() {
       subject, chapters: chapters[subject], indexData, site, currentPath: '/jee/' + subject
     }));
     addRedirect('/jee/' + subject + '/index.html', '/jee/' + subject);
+    addRedirect('/JEE/' + subject.toUpperCase(), '/jee/' + subject);
+    addRedirect('/JEE/' + subject.toUpperCase() + '/index.html', '/jee/' + subject);
+    addRedirect('/JEE/' + subject.toUpperCase() + '/', '/jee/' + subject);
     for (const c of chapters[subject]) {
       const data = require(`../data/${subject}/${c.slug}.json`);
       data.sections.forEach(s => { s.html = renderMath(s.html); });
