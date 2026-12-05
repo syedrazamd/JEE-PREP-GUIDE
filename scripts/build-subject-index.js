@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SUBJECTS = [
-  { subject: 'physics', dir: 'jee/PHYSICS' },
+  { subject: 'physics', dir: 'jee/physics' },
   { subject: 'chemistry', dir: 'jee/CHEMISTRY' },
   { subject: 'maths', dir: 'jee/MATHS' }
 ];

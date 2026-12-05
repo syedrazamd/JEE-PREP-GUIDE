@@ -138,7 +138,7 @@ function copyAssets() {
   copyDir(path.join(ROOT, 'node_modules', 'katex', 'dist', 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
 
   const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)$/i;
-  for (const [srcName, destName] of Object.entries({ PHYSICS: 'physics', chemistry: 'chemistry', maths: 'maths' })) {
+  for (const [srcName, destName] of Object.entries({ physics: 'physics', chemistry: 'chemistry', maths: 'maths' })) {
     const srcDir = path.join(ROOT, 'jee', srcName);
     if (!fs.existsSync(srcDir)) continue;
     const destDir = path.join(DIST, 'jee', destName);

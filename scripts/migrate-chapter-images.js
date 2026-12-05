@@ -23,7 +23,7 @@ const index = new Map();
 function findSource(subject, basename){
   const cands = index.get(String(basename).toLowerCase()) || [];
   if (!cands.length) return null;
-  const hint = subject === 'physics' ? 'PHYSICS' : subject;
+  const hint = subject === 'physics' ? 'physics' : subject;
   return cands.find(p => p.includes(path.sep + hint + path.sep)) || cands[0];
 }
 function rewriteTag(tag, newSrc, w, h){
