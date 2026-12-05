@@ -72,12 +72,13 @@
 
 
 <% } %>
-<% if (!light) { %>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6638196555392555" crossorigin="anonymous"></script>
-<% } else { %>
+<% if (light) { %>
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/css/index.css">
 <% } %>
+<!-- AdSense is loaded by the deferred loader in partials/scripts.ejs (on first
+     interaction, or shortly after load) so third-party JS stays out of the
+     critical path on every page type. -->
 <% if (locals.heroMobileImage) { %><link rel="preload" as="image" href="<%= locals.heroMobileImage %>" media="(max-width: 640px)" fetchpriority="high"><% } %>
 <% if (locals.heroDesktopImage) { %><link rel="preload" as="image" href="<%= locals.heroDesktopImage %>" media="(min-width: 641px)" fetchpriority="high"><% } %>
 <!-- Breadcrumb Schema -->

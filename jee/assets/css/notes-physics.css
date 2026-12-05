@@ -15,3 +15,19 @@ body.has-anchor-ad{padding-bottom:70px}
 #anchor-ad-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--color-ink-subtle);font-size:20px;background:none;border:none;cursor:pointer;line-height:1;padding:4px 8px}
 #anchor-ad-close:hover{color:var(--color-ink)}
 .col-span-full .adsbygoogle{border-radius:12px;overflow:hidden}
+
+/* ---- Mobile responsiveness hardening ---- */
+/* Long inline formulas and unbreakable words must never widen the page. */
+.prose,h1,h2,h3,h4,h5,h6,p,li{overflow-wrap:anywhere}
+/* Table cells keep normal wrapping so columns keep readable widths;
+   wide tables scroll horizontally in their existing .overflow-x-auto wrapper. */
+.custom-table th,.custom-table td{overflow-wrap:normal;hyphens:none}
+.prose .flex>div{min-width:0}
+.math-display{max-width:100%}
+.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:baseline}
+/* Display math scrolls as one block via its .math-display wrapper. */
+.katex-display>.katex{display:block;max-width:none;overflow:visible}
+@media(max-width:640px){
+  .formula-box,.tip-box,.warning-box,.example-box,.danger-box,.info-box,.important-box{padding:1rem}
+  .prose h1,.prose h2,.prose h3,.prose h4{overflow-wrap:anywhere}
+}

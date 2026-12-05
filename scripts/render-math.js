@@ -30,6 +30,23 @@ function renderMath(html) {
   renderMathInElement(main, { delimiters: DELIMITERS, throwOnError: false });
   const after = main.querySelectorAll('.katex').length;
   count += after - before;
+  // KaTeX emits a hidden MathML tree next to the visual HTML purely for
+  // assistive tech. That tree is laid out on every page even though it is
+  // visually clipped, which dominates mobile layout time on math-heavy
+  // chapters. Replace it with an equivalent aria-label so screen readers
+  // still get the expression while browsers skip the duplicate layout.
+  main.querySelectorAll('.katex').forEach(function (el) {
+    const mml = el.querySelector('.katex-mathml');
+    if (!mml) return;
+    const clone = mml.cloneNode(true);
+    clone.querySelectorAll('annotation').forEach(function (a) { a.parentNode.removeChild(a); });
+    const label = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    if (label) {
+      el.setAttribute('role', 'math');
+      el.setAttribute('aria-label', label);
+    }
+    mml.parentNode.removeChild(mml);
+  });
   return main.innerHTML;
 }
 
