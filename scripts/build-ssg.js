@@ -157,7 +157,7 @@ function copyAssets() {
     }
   }
 
-  for (const f of ['logo-header.webp', 'robots.txt', 'sitemap.xml', 'ads.txt', 'manifest.json', 'googlefb6ec2aca01096ba.html',
+  for (const f of ['logo-header.webp', 'favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'ads.txt', 'manifest.json', 'googlefb6ec2aca01096ba.html',
     'humans.txt', 'security.txt', 'ai.txt', 'llms.txt', 'llms-full.txt', 'opensearch.xml',
     'eab785214b5a4325b57cccb043bfecd2.txt']) {
     const s = path.join(ROOT, f);
