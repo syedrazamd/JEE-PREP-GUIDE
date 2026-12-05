@@ -1,48 +1,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<% var canon = locals.canonical || ''; if (canon && canon.indexOf('http') !== 0) canon = (locals.siteUrl || '') + canon; %>
+<%
+  var siteBase = (locals.siteUrl || 'https://jeeprepguide.netlify.app').replace(/\/$/, '');
+  var canon = locals.canonical || '/';
+  if (canon.indexOf('http') !== 0) canon = siteBase + (canon.charAt(0) === '/' ? canon : '/' + canon);
+  var ogType = (locals.pageKind === 'home' || locals.pageKind === 'subject' || locals.pageKind === 'blog') ? 'website' : 'article';
+  var rawOgImg = locals.ogImage || '/logo-header.webp';
+  var ogImage = rawOgImg.indexOf('http') === 0 ? rawOgImg : siteBase + (rawOgImg.charAt(0) === '/' ? rawOgImg : '/' + rawOgImg);
+  var ogImgW = locals.ogImageWidth || (rawOgImg === '/logo-header.webp' ? 128 : 1424);
+  var ogImgH = locals.ogImageHeight || (rawOgImg === '/logo-header.webp' ? 128 : 752);
+  var isChapterPage = !locals.pageKind && ['physics','chemistry','maths'].indexOf(locals.subject) !== -1;
+  var pubTime = locals.publishedTime || (isChapterPage ? '2025-09-01T00:00:00+05:30' : '');
+  var modTime = locals.modifiedTime || (isChapterPage ? '2026-12-06T00:00:00+05:30' : '');
+%>
 <!-- Primary Meta Tags -->
 <title><%= locals.title || 'JEE Prep Guide' %></title>
-<meta name="title" content="<%= locals.title || '' %>">
 <meta name="description" content="<%= locals.metaDescription || '' %>">
-<meta name="keywords" content="<%= locals.keywords || '' %>">
+<% if (locals.keywords) { %><meta name="keywords" content="<%= locals.keywords %>"><% } %>
 <meta name="author" content="JEE Prep Guide">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="googlebot" content="index, follow">
-<meta name="language" content="en">
-<meta name="revisit-after" content="7 days">
-<meta name="topic" content="<%= locals.topic || '' %>">
-<!-- Geo Tags -->
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="language" content="en-IN">
+<meta name="format-detection" content="telephone=no">
+<% if (locals.topic) { %><meta name="topic" content="<%= locals.topic %>"><% } %>
+<!-- Geo & Language Targeting -->
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
-<!-- Canonical URL -->
 <link rel="canonical" href="<%= canon %>">
+<link rel="alternate" hreflang="en-in" href="<%= canon %>">
+<link rel="alternate" hreflang="x-default" href="<%= canon %>">
+<link rel="search" type="application/opensearchdescription+xml" title="JEE Prep Guide" href="/opensearch.xml">
 <!-- Open Graph / Facebook Meta Tags -->
-<meta property="og:type" content="article">
+<meta property="og:type" content="<%= ogType %>">
 <meta property="og:url" content="<%= canon %>">
 <meta property="og:site_name" content="JEE Prep Guide">
 <meta property="og:title" content="<%= locals.title || '' %>">
 <meta property="og:description" content="<%= locals.metaDescription || '' %>">
-<meta property="og:image" content="/logo-header.webp">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="<%= ogImage %>">
+<meta property="og:image:width" content="<%= ogImgW %>">
+<meta property="og:image:height" content="<%= ogImgH %>">
 <meta property="og:image:alt" content="<%= locals.title || '' %>">
-<meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="<%= locals.publishedTime || '' %>">
-<meta property="article:modified_time" content="<%= locals.modifiedTime || '' %>">
+<meta property="og:locale" content="en_IN">
+<% if (ogType === 'article') { %>
+<% if (pubTime) { %><meta property="article:published_time" content="<%= pubTime %>"><% } %>
+<% if (modTime) { %><meta property="article:modified_time" content="<%= modTime %>"><% } %>
 <meta property="article:author" content="JEE Prep Guide Team">
-<meta property="article:section" content="<%= locals.subject || '' %>">
+<% if (locals.subject) { %><meta property="article:section" content="<%= locals.subject %>"><% } %>
+<% } %>
 <!-- Twitter Card Meta Tags -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="<%= canon %>">
 <meta name="twitter:title" content="<%= locals.title || '' %>">
 <meta name="twitter:description" content="<%= locals.metaDescription || '' %>">
-<meta name="twitter:image" content="/logo-header.webp">
+<meta name="twitter:image" content="<%= ogImage %>">
+<meta name="twitter:image:alt" content="<%= locals.title || '' %>">
 <meta name="twitter:creator" content="@jeeprepguide">
 <meta name="twitter:site" content="@jeeprepguide">
-<!-- Additional SEO Meta Tags -->
+<!-- Additional SEO & Mobile Meta Tags -->
 <meta name="theme-color" content="#0a0c10">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="<%= locals.title || 'JEE Prep Guide' %>">
 <!-- Favicon -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="any">
@@ -52,13 +69,6 @@
      css/index.css with self-hosted fonts, no KaTeX, no head AdSense snippet. -->
 <% const light = (locals.pageKind === 'home' || locals.pageKind === 'subject'); %>
 <% if (!light) { %>
-<!-- Fonts (non-blocking) -->
-
-
-
-
-<!-- KaTeX (non-blocking) -->
-
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-latin.woff2) format('woff2')}</style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
@@ -66,19 +76,11 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Math-Italic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_AMS-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Size1-Regular.woff2" crossorigin>
-
-
-
-
-
 <% } %>
 <% if (light) { %>
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/css/index.css">
 <% } %>
-<!-- AdSense is loaded by the deferred loader in partials/scripts.ejs (on first
-     interaction, or shortly after load) so third-party JS stays out of the
-     critical path on every page type. -->
 <% if (locals.heroMobileImage) { %><link rel="preload" as="image" href="<%= locals.heroMobileImage %>" media="(max-width: 640px)" fetchpriority="high"><% } %>
 <% if (locals.heroDesktopImage) { %><link rel="preload" as="image" href="<%= locals.heroDesktopImage %>" media="(min-width: 641px)" fetchpriority="high"><% } %>
 <!-- Breadcrumb Schema -->
@@ -87,49 +89,153 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "<%= siteUrl %>/" }<%
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": <%- JSON.stringify(siteBase + '/') %> }<%
     var _pk = locals.pageKind || '';
     var _sub = locals.subject || '';
     var _isChapter = !_pk && ['physics','chemistry','maths'].indexOf(_sub) !== -1;
     var _isSubject = _pk === 'subject';
     var _pos = 1;
     if (_isChapter) { _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": "<%= _sub.charAt(0).toUpperCase() + _sub.slice(1) %>", "item": "<%= siteUrl %>/jee/<%= _sub %>" }<%
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub) %> }<%
       _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapter || '') %>, "item": "<%= canon %>" }<%
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(canon) %> }<%
     } else if (_isSubject) { _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": "<%= _sub.charAt(0).toUpperCase() + _sub.slice(1) %>", "item": "<%= canon %>" }<%
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(canon) %> }<%
+    } else if (_pk === 'blog') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": "Blog", "item": <%- JSON.stringify(siteBase + '/blog') %> }<%
     } else if (_sub === 'Blog') { _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": "Blog", "item": "<%= siteUrl %>/blog" }<%
-      if (locals.chapter) { _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapter) %>, "item": "<%= canon %>" }<%
+    { "@type": "ListItem", "position": <%= _pos %>, "name": "Blog", "item": <%- JSON.stringify(siteBase + '/blog') %> }<%
+      if (locals.chapterTitle || locals.chapter) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter) %>, "item": <%- JSON.stringify(canon) %> }<%
       }
     } else if (_sub === 'Info') { _pos++; %>,
-    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify((locals.title || '').split('|')[0].split(' - ')[0].trim()) %>, "item": "<%= canon %>" }<%
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify((locals.title || '').split('|')[0].split(' - ')[0].trim()) %>, "item": <%- JSON.stringify(canon) %> }<%
     } %>
   ]
 }
 </script>
-<!-- Article Schema -->
+<% if (locals.pageKind === 'home') { %>
+<!-- WebSite & EducationalOrganization Schema -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "<%= locals.title || '' %>",
-  "description": "<%= locals.metaDescription || '' %>",
-  "image": "/logo-header.webp",
-  "author": { "@type": "Organization", "name": "JEE Prep Guide", "url": "<%= siteUrl %>" },
-  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": "/logo-header.webp" } },
-  "datePublished": "<%= locals.publishedTime || '' %>",
-  "dateModified": "<%= locals.modifiedTime || '' %>",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "<%= canon %>" },
-  "articleSection": "<%= locals.subject || '' %>",
-  "keywords": "<%= locals.keywords || '' %>",
-  "educationalLevel": "Advanced",
-  "isAccessibleForFree": true,
-  "learningResourceType": "Study Notes"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": <%- JSON.stringify(siteBase + '/#website') %>,
+      "url": <%- JSON.stringify(siteBase + '/') %>,
+      "name": "JEE Prep Guide",
+      "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+      "inLanguage": "en-IN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.google.com/search?q={search_term_string}+site:jeeprepguide.netlify.app"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": <%- JSON.stringify(siteBase + '/#organization') %>,
+      "name": "JEE Prep Guide",
+      "url": <%- JSON.stringify(siteBase + '/') %>,
+      "logo": {
+        "@type": "ImageObject",
+        "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %>
+      },
+      "sameAs": ["https://twitter.com/jeeprepguide"]
+    }
+  ]
 }
 </script>
+<% } else if (locals.pageKind === 'subject') { %>
+<!-- Subject CollectionPage + ItemList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "url": <%- JSON.stringify(canon) %>,
+  "inLanguage": "en-IN",
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": <%= (locals.subjectChapters || []).length %>,
+    "itemListElement": [
+      <% (locals.subjectChapters || []).forEach(function (ch, idx) { %>
+      {
+        "@type": "ListItem",
+        "position": <%= idx + 1 %>,
+        "name": <%- JSON.stringify(ch.title) %>,
+        "url": <%- JSON.stringify(siteBase + '/jee/' + locals.subject + '/' + ch.slug) %>
+      }<%= idx < (locals.subjectChapters || []).length - 1 ? ',' : '' %>
+      <% }); %>
+    ]
+  }
+}
+</script>
+<% } else if (locals.pageKind === 'blog') { %>
+<!-- Blog CollectionPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "url": <%- JSON.stringify(canon) %>,
+  "inLanguage": "en-IN",
+  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %> } }
+}
+</script>
+<% } else if (locals.subject === 'Blog') { %>
+<!-- BlogPosting Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "image": <%- JSON.stringify(ogImage) %>,
+  "author": { "@type": "Organization", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase) %> },
+  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %> } },
+  "datePublished": <%- JSON.stringify(pubTime || '2026-01-15T10:00:00+05:30') %>,
+  "dateModified": <%- JSON.stringify(modTime || '2026-12-06T00:00:00+05:30') %>,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": <%- JSON.stringify(canon) %> },
+  "keywords": <%- JSON.stringify(locals.keywords || '') %>,
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true
+}
+</script>
+<% } else { %>
+<!-- Article & LearningResource Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "headline": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "image": <%- JSON.stringify(ogImage) %>,
+  "author": { "@type": "Organization", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase) %> },
+  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %> } },
+  "datePublished": <%- JSON.stringify(pubTime) %>,
+  "dateModified": <%- JSON.stringify(modTime) %>,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": <%- JSON.stringify(canon) %> },
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "articleSection": <%- JSON.stringify(locals.subject || '') %>,
+  "keywords": <%- JSON.stringify(locals.keywords || '') %>,
+  "teaches": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>,
+  "educationalLevel": "JEE Main & Advanced (Class 11-12)",
+  "educationalUse": "Exam Preparation",
+  "learningResourceType": "Study Notes, Formula Sheet, PYQs",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true
+}
+</script>
+<% } %>
 <!-- FAQ Schema -->
 <% if ((locals.faqs || []).length) { %>
 <script type="application/ld+json">
@@ -158,7 +264,7 @@
     function gtag(){ dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', 'G-FX8E0XX3KV', { 'page_title': '<%= locals.title || '' %>', 'page_path': '<%= locals.currentPath || '' %>' });
+    gtag('config', 'G-FX8E0XX3KV', { 'page_title': <%- JSON.stringify(locals.title || '') %>, 'page_path': <%- JSON.stringify(locals.currentPath || '') %> });
   }
   ['scroll','mousemove','touchstart','keydown','click'].forEach(function (evt) {
     window.addEventListener(evt, loadGtag, { once: true, passive: true });

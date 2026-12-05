@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const compression = require('compression');
+const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./scripts/seo-helpers');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -101,10 +102,11 @@ app.get('/blog/:slug', function (req, res, next) {
   }
   const related = blogData.posts
     .filter(p => p.slug !== post.slug)
-    .slice(0, 3)
+    .slice(0, 4)
     .map(p => { const c = Object.assign({}, p); delete c.content; return c; });
+  const heroMedia = extractHeroMedia(post.content, post.slug, 'blog');
   res.render('post', {
-    site, post, related, heading: { main: main, accent: accent },
+    site, post, related, heading: { main: main, accent: accent }, heroMedia,
     currentPath: '/blog/' + post.slug
   });
 });
@@ -137,11 +139,16 @@ app.get('/jee/:subject/:chapter', function (req, res, next) {
   }
   const data = loadChapter(subject, chapter);
   if (data) {
+    const heroMedia = extractHeroMedia(data.sections, chapter, subject);
+    const relations = getChapterRelations(subject, chapter, chaptersIndex);
     return res.render('chapter', {
       site: site,
       subject: subject,
       chapter: chapter,
       data: data,
+      heroMedia: heroMedia,
+      relations: relations,
+      blogLinks: DEFAULT_BLOG_LINKS,
       currentPath: '/jee/' + subject + '/' + chapter
     });
   }

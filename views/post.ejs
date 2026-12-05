@@ -8,9 +8,17 @@
   canonical: '/blog/' + post.slug,
   siteUrl: site.url,
   subject: 'Blog',
+  chapter: post.slug,
+  chapterTitle: post.title,
+  faqs: post.faqs || [],
   currentPath: currentPath,
   publishedTime: post.date,
-  modifiedTime: post.modified
+  modifiedTime: post.modified,
+  ogImage: locals.heroMedia && locals.heroMedia.ogImage,
+  ogImageWidth: locals.heroMedia && locals.heroMedia.ogImageWidth,
+  ogImageHeight: locals.heroMedia && locals.heroMedia.ogImageHeight,
+  heroMobileImage: locals.heroMedia && locals.heroMedia.heroMobileImage,
+  heroDesktopImage: locals.heroMedia && locals.heroMedia.heroDesktopImage
 }) %>
 </head>
 <body class="bg-canvas text-ink">
@@ -18,23 +26,14 @@
 
 <%- include("partials/navbar") %>
 
-<nav class="bg-canvas py-3 border-b border-hairline">
+<nav class="bg-canvas py-3 border-b border-hairline" aria-label="Breadcrumb">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
-        <meta itemprop="position" content="1" />
-      </li>
-      <li class="text-ink-subtle">/</li>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="/blog" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Blog</span></a>
-        <meta itemprop="position" content="2" />
-      </li>
-      <li class="text-ink-subtle">/</li>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span class="text-ink-muted font-semibold" itemprop="name"><%= post.title %></span>
-        <meta itemprop="position" content="3" />
-      </li>
+    <ol class="flex items-center flex-wrap gap-2 text-sm">
+      <li><a href="/" class="text-primary hover:underline">Home</a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><a href="/blog" class="text-primary hover:underline">Blog</a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><span class="text-ink-muted font-semibold" aria-current="page"><%= post.title %></span></li>
     </ol>
   </div>
 </nav>
@@ -88,12 +87,75 @@
   </main>
 </div>
 
+<!-- FAQ -->
+<% if (post.faqs && post.faqs.length) { %>
+<section id="faq" class="py-16 bg-canvas border-t border-hairline">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">&gt; FAQ</p>
+    <h2 class="text-3xl font-extrabold mb-8">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      <% post.faqs.forEach(function (f, i) { %>
+        <details class="faq-item group border border-hairline rounded-lg bg-surface-1 overflow-hidden"<%= i === 0 ? ' open' : '' %>>
+          <summary class="flex items-center justify-between cursor-pointer list-none px-5 py-4 text-lg font-bold text-ink hover:bg-surface-2 transition select-none">
+            <span><%= f.q %></span>
+            <svg class="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5"><%- f.a %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Internal Cross-Links to JEE Study Material -->
+<section class="py-14 bg-surface-2 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">&gt; FREE JEE &amp; ENTRANCE STUDY NOTES</p>
+    <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Prepare with Chapter-wise Formula Sheets &amp; PYQs</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="/jee/physics" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-primary">PHYSICS · 25 CHAPTERS</span>
+        <p class="font-bold mt-1">All JEE Physics Notes &amp; Formulas &rarr;</p>
+      </a>
+      <a href="/jee/chemistry" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-primary">CHEMISTRY · 22 CHAPTERS</span>
+        <p class="font-bold mt-1">Physical, Organic &amp; Inorganic Notes &rarr;</p>
+      </a>
+      <a href="/jee/maths" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-primary">MATHS · 27 CHAPTERS</span>
+        <p class="font-bold mt-1">All JEE Maths Notes &amp; PYQs &rarr;</p>
+      </a>
+      <a href="/jee/physics/units-and-dimensions" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-ink-subtle">MOST POPULAR</span>
+        <p class="font-bold mt-1">Units &amp; Dimensions Formulas &amp; PYQs &rarr;</p>
+      </a>
+      <a href="/jee/maths/quadratic-equations" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-ink-subtle">HIGH WEIGHTAGE</span>
+        <p class="font-bold mt-1">Quadratic Formula &amp; Equations &rarr;</p>
+      </a>
+      <a href="/jee/chemistry/ionic-equilibrium" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-ink-subtle">FORMULA SHEET</span>
+        <p class="font-bold mt-1">Ionic Equilibrium Formula Sheet &rarr;</p>
+      </a>
+      <a href="/jee/physics/fluid-mechanics" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-ink-subtle">JEE PYQS</span>
+        <p class="font-bold mt-1">Fluid Mechanics Notes &amp; PYQs &rarr;</p>
+      </a>
+      <a href="/jee/physics/semiconductors" class="card p-4 border border-hairline rounded-xl bg-canvas hover:border-primary transition">
+        <span class="ch-rail text-ink-subtle">EASY MARKS</span>
+        <p class="font-bold mt-1">Semiconductors JEE Main Notes &rarr;</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 <% if (related.length) { %>
 <!-- Related Posts -->
 <section id="related" class="py-16 bg-surface-1 border-t border-hairline">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <p class="ch-rail mb-2">> KEEP READING</p>
-    <h2 class="text-3xl font-extrabold mb-10">Related Posts</h2>
+    <p class="ch-rail mb-2">&gt; KEEP READING</p>
+    <h2 class="text-3xl font-extrabold mb-10">Related Exam &amp; Strategy Guides</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <% related.forEach(function (p) { %>
       <a href="/blog/<%= p.slug %>" class="card p-5 group flex flex-col">

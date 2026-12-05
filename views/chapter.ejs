@@ -9,10 +9,16 @@
   siteUrl: site.url,
   subject: data.subject,
   chapter: data.slug,
+  chapterTitle: (data.hero && data.hero.heading) || data.slug,
   faqs: data.faqs,
   currentPath: currentPath,
   publishedTime: data.dates && data.dates.published,
-  modifiedTime: data.dates && data.dates.modified
+  modifiedTime: data.dates && data.dates.modified,
+  ogImage: locals.heroMedia && locals.heroMedia.ogImage,
+  ogImageWidth: locals.heroMedia && locals.heroMedia.ogImageWidth,
+  ogImageHeight: locals.heroMedia && locals.heroMedia.ogImageHeight,
+  heroMobileImage: locals.heroMedia && locals.heroMedia.heroMobileImage,
+  heroDesktopImage: locals.heroMedia && locals.heroMedia.heroDesktopImage
 }) %>
 </head>
 <body class="bg-canvas text-ink">
@@ -21,22 +27,19 @@
 <%- include("partials/navbar") %>
 
 <!-- Breadcrumb Navigation -->
-<nav class="bg-canvas py-3 border-b border-hairline">
+<nav class="bg-canvas py-3 border-b border-hairline" aria-label="Breadcrumb">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="/" class="text-primary hover:underline" itemprop="item"><span itemprop="name">Home</span></a>
-        <meta itemprop="position" content="1" />
+    <ol class="flex items-center flex-wrap gap-2 text-sm">
+      <li>
+        <a href="/" class="text-primary hover:underline">Home</a>
       </li>
-      <li class="text-ink-subtle">/</li>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="/jee/<%= data.subject %>" class="text-primary hover:underline" itemprop="item"><span itemprop="name"><%= data.subject.charAt(0).toUpperCase() + data.subject.slice(1) %></span></a>
-        <meta itemprop="position" content="2" />
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li>
+        <a href="/jee/<%= data.subject %>" class="text-primary hover:underline"><%= data.subject === 'maths' ? 'Mathematics' : (data.subject.charAt(0).toUpperCase() + data.subject.slice(1)) %></a>
       </li>
-      <li class="text-ink-subtle">/</li>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span class="text-ink-muted font-semibold" itemprop="name"><%= data.hero.heading %></span>
-        <meta itemprop="position" content="3" />
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li>
+        <span class="text-ink-muted font-semibold" aria-current="page"><%= data.hero.heading %></span>
       </li>
     </ol>
   </div>
@@ -49,18 +52,18 @@
     <div class="max-w-3xl">
       <p class="pill mb-6">
         <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
-        <%= data.hero.pill %>
+        <%= data.hero.pill %> · Updated Dec 2026
       </p>
       <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
         <%= data.hero.heading %>
-        <span class="block text-primary mt-2"><%= data.hero.headingAccent %></span>
+        <span class="block text-primary mt-2"><%- data.hero.headingAccent %></span>
       </h1>
-      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed"><%= data.hero.subheading %></p>
+      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed"><%- data.hero.subheading %></p>
       <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
-        <div><dt class="ch-rail">SECTIONS</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.sections %></dd></div>
-        <div><dt class="ch-rail">SOLVED EXAMPLES</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.examples %></dd></div>
-        <div><dt class="ch-rail">READ TIME</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.readTime %></dd></div>
-        <div><dt class="ch-rail">COST</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.cost %></dd></div>
+        <div><dt class="ch-rail">SECTIONS</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.sections || data.toc.length %></dd></div>
+        <div><dt class="ch-rail">SOLVED EXAMPLES</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.examples || '100+' %></dd></div>
+        <div><dt class="ch-rail">READ TIME</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.readTime || '~3h' %></dd></div>
+        <div><dt class="ch-rail">COST</dt><dd class="text-2xl font-extrabold mt-1"><%= data.hero.stats.cost || '₹0' %></dd></div>
       </dl>
     </div>
     <% if (data.hero.ticker && data.hero.ticker.length) { %>
@@ -80,12 +83,15 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
       <h2 class="text-lg font-bold text-ink">📑 Table of Contents</h2>
-      <div class="text-xs text-ink-tertiary">Jump to any section</div>
+      <div class="text-xs text-ink-tertiary">Jump to any section · Notes, Formula Sheet &amp; PYQs</div>
     </div>
     <div class="flex flex-wrap gap-2 text-sm">
       <% data.toc.forEach(function (t) { %>
-        <a href="#<%= t.id %>" class="nav-link px-4 py-2 rounded-full bg-surface-3 text-ink-muted hover:bg-primary hover:text-white transition font-medium"><%= t.label %></a>
+        <a href="#<%= t.id %>" class="nav-link px-4 py-2 rounded-full bg-surface-3 text-ink-muted hover:bg-primary hover:text-white transition font-medium"><%- t.label %></a>
       <% }); %>
+      <% if (data.faqs && data.faqs.length) { %>
+        <a href="#faq" class="nav-link px-4 py-2 rounded-full bg-surface-3 text-ink-muted hover:bg-primary hover:text-white transition font-medium">❓ FAQs</a>
+      <% } %>
     </div>
   </div>
 </section>
@@ -114,8 +120,8 @@
 <% if (data.faqs && data.faqs.length) { %>
 <section id="faq" class="py-16 bg-canvas border-t border-hairline">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <p class="ch-rail mb-2">> FAQ</p>
-    <h2 class="text-3xl font-extrabold mb-8">Frequently Asked Questions</h2>
+    <p class="ch-rail mb-2">&gt; FAQ</p>
+    <h2 class="text-3xl font-extrabold mb-8">Frequently Asked Questions — <%= data.hero.heading %></h2>
     <div class="space-y-3">
       <% data.faqs.forEach(function (f, i) { %>
         <details class="faq-item group border border-hairline rounded-lg bg-surface-1 overflow-hidden"<%= i === 0 ? ' open' : '' %>>
@@ -126,6 +132,78 @@
           <div class="px-5 pb-5"><%- f.a %></div>
         </details>
       <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Internal Linking: Prev/Next & Related Chapters -->
+<% if (locals.relations) { %>
+<section id="related-chapters" class="py-14 bg-surface-1 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <% if (relations.prev || relations.next) { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <% if (relations.prev) { %>
+      <a href="/jee/<%= relations.prev.subject %>/<%= relations.prev.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between">
+        <span class="ch-rail text-ink-subtle mb-2">&larr; PREVIOUS CHAPTER</span>
+        <span class="text-lg font-bold text-ink"><%= relations.prev.title %> Notes &amp; PYQs</span>
+      </a>
+      <% } else { %>
+      <a href="/jee/<%= data.subject %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between">
+        <span class="ch-rail text-ink-subtle mb-2">&larr; SUBJECT INDEX</span>
+        <span class="text-lg font-bold text-ink">All JEE <%= relations.subjectLabel %> Chapters</span>
+      </a>
+      <% } %>
+      <% if (relations.next) { %>
+      <a href="/jee/<%= relations.next.subject %>/<%= relations.next.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between md:text-right">
+        <span class="ch-rail text-ink-subtle mb-2">NEXT CHAPTER &rarr;</span>
+        <span class="text-lg font-bold text-ink"><%= relations.next.title %> Notes &amp; PYQs</span>
+      </a>
+      <% } else { %>
+      <a href="/jee/<%= data.subject %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between md:text-right">
+        <span class="ch-rail text-ink-subtle mb-2">ALL CHAPTERS &rarr;</span>
+        <span class="text-lg font-bold text-ink">Explore All JEE <%= relations.subjectLabel %> Notes</span>
+      </a>
+      <% } %>
+    </div>
+    <% } %>
+
+    <div class="mb-10">
+      <p class="ch-rail mb-2">&gt; CONTINUE STUDYING</p>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Related Chapters &amp; Prerequisites</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% (relations.related || []).forEach(function (rc) { %>
+        <a href="/jee/<%= rc.subject %>/<%= rc.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col">
+          <div class="flex justify-between mb-2">
+            <span class="ch-rail text-primary"><%= rc.subject.toUpperCase() %><%= rc.num ? ' · ' + rc.num : '' %></span>
+            <span class="ch-rail text-ink-muted"><%= rc.readTime || 'JEE Notes' %></span>
+          </div>
+          <p class="text-lg font-bold text-ink mb-1"><%= rc.title %></p>
+          <p class="text-sm text-ink-muted flex-1"><%= rc.blurb %></p>
+          <span class="text-primary text-xs font-semibold mt-3 inline-block">Read <%= rc.title %> notes &amp; PYQs &rarr;</span>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-hairline">
+      <div>
+        <h3 class="text-lg font-bold text-ink mb-3">📚 JEE 2026 Strategy &amp; Exam Guides</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/jee/<%= data.subject %>" class="text-primary hover:underline font-semibold">All JEE <%= relations.subjectLabel %> Chapters Index &rarr;</a></li>
+          <% (locals.blogLinks || []).forEach(function (bl) { %>
+          <li><a href="<%= bl.href %>" class="text-ink-muted hover:text-primary transition"><%= bl.title %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-ink mb-3">🔗 Official &amp; Reference Resources</h3>
+        <ul class="space-y-2 text-sm">
+          <% (relations.externalRefs || []).forEach(function (er) { %>
+          <li><a href="<%= er.url %>" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-primary transition"><%= er.label %> &#8599;</a></li>
+          <% }); %>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

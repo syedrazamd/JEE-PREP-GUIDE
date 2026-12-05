@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const ejs = require('ejs');
 const { renderMath, mathTotal } = require('./render-math');
+const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./seo-helpers');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -89,12 +90,13 @@ function buildPages() {
     }
     const related = posts
       .filter(p => p.slug !== post.slug)
-      .slice(0, 3)
+      .slice(0, 4)
       .map(p => { const c = Object.assign({}, p); delete c.content; return c; });
     post.content = renderMath(post.content);
+    const heroMedia = extractHeroMedia(post.content, post.slug, 'blog');
     writePage('/blog/' + post.slug, render('post', {
       post, related, heading: { main: main, accent: accent }, site,
-      currentPath: '/blog/' + post.slug
+      heroMedia, currentPath: '/blog/' + post.slug
     }));
   }
 
@@ -111,8 +113,12 @@ function buildPages() {
     for (const c of chapters[subject]) {
       const data = require(`../data/${subject}/${c.slug}.json`);
       data.sections.forEach(s => { s.html = renderMath(s.html); });
+      const heroMedia = extractHeroMedia(data.sections, c.slug, subject);
+      const relations = getChapterRelations(subject, c.slug, chapters);
       const p = '/jee/' + subject + '/' + c.slug;
-      writePage(p, render('chapter', { data, site, currentPath: p }));
+      writePage(p, render('chapter', {
+        data, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS, currentPath: p
+      }));
       const UP = subject.toUpperCase();
       addRedirect(`/JEE/${UP}/${c.slug}.html`, p);
       addRedirect(`/JEE/${UP}/${c.slug}`, p);
