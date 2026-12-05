@@ -122,14 +122,14 @@ function copyDir(src, dest) {
 function copyAssets() {
   copyDir(path.join(ROOT, 'css'), path.join(DIST, 'css'));
   copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
-  copyDir(path.join(ROOT, 'JEE', 'assets'), path.join(DIST, 'jee', 'assets'));
+  copyDir(path.join(ROOT, 'jee', 'assets'), path.join(DIST, 'jee', 'assets'));
   fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'node_modules', 'katex', 'dist', 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
   copyDir(path.join(ROOT, 'node_modules', 'katex', 'dist', 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
 
   const imgExt = /\.(webp|png|jpe?g|gif|svg|avif)$/i;
   for (const [srcName, destName] of Object.entries({ PHYSICS: 'physics', chemistry: 'chemistry', maths: 'maths' })) {
-    const srcDir = path.join(ROOT, 'JEE', srcName);
+    const srcDir = path.join(ROOT, 'jee', srcName);
     if (!fs.existsSync(srcDir)) continue;
     const destDir = path.join(DIST, 'jee', destName);
     fs.mkdirSync(destDir, { recursive: true });

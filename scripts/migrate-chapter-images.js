@@ -18,7 +18,7 @@ const index = new Map();
       index.get(k).push(p);
     }
   }
-})(path.join(ROOT, 'JEE'));
+})(path.join(ROOT, 'jee'));
 
 function findSource(subject, basename){
   const cands = index.get(String(basename).toLowerCase()) || [];
@@ -43,7 +43,7 @@ function rewriteTag(tag, newSrc, w, h){
   let converted = 0;
   for (const subject of ['physics','chemistry','maths']) {
     const dir = path.join(ROOT, 'data', subject);
-    const outDir = path.join(ROOT, 'JEE', subject === 'physics' ? 'PHYSICS' : subject);
+    const outDir = path.join(ROOT, 'jee', subject);
     for (const f of fs.readdirSync(dir)) {
       if (!f.endsWith('.json') || f === 'index.json') continue;
       const fp = path.join(dir, f);
