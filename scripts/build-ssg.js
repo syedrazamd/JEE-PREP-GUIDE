@@ -22,7 +22,14 @@ const DEFAULTS = {
 const redirects = new Set();
 const pages = [];
 const rewrites = [];
-function addRedirect(from, to) { if (from !== to) redirects.add(`${from}  ${to}  301!`); }
+// Netlify normalizes trailing slashes before matching rules, so a rule like
+// "/foo/ -> /foo" would match a request for "/foo" and redirect it to itself
+// forever. Treat such rules as no-ops to prevent redirect loops.
+function addRedirect(from, to) {
+  const norm = s => (s === '/' ? '/' : s.replace(/\/+$/, ''));
+  if (norm(from) === norm(to)) return;
+  redirects.add(`${from}  ${to}  301!`);
+}
 
 function render(view, locals) {
   const file = path.join(VIEWS, view + '.ejs');
@@ -56,6 +63,10 @@ function writePage(urlPath, html) {
   pages.push(urlPath);
   if (urlPath !== '/') rewrites.push(`${urlPath}  ${urlPath}.html  200`);
   if (urlPath === '/') addRedirect('/index.html', '/');
+  // Note: do NOT add "urlPath + '/'" -> urlPath here. Netlify normalizes
+  // trailing slashes, so that rule self-redirects and causes an infinite loop.
+  // Netlify's pretty-URL handling already 301s "/foo/" to "/foo".
+  else addRedirect(urlPath + '.html', urlPath);
 }
 
 function buildPages() {
@@ -161,9 +172,8 @@ fs.mkdirSync(DIST, { recursive: true });
 buildPages();
 copyAssets();
 
-[['/blog.html', '/blog'], ['/blog/', '/blog'], ['/blog/index.html', '/blog'],
- ['/jee', '/'], ['/jee/', '/'], ['/JEE', '/'], ['/JEE/', '/'],
- ['/jee/physics/', '/jee/physics'], ['/jee/chemistry/', '/jee/chemistry'], ['/jee/maths/', '/jee/maths']
+[['/blog.html', '/blog'], ['/blog/index.html', '/blog'],
+ ['/jee', '/'], ['/jee/', '/'], ['/JEE', '/'], ['/JEE/', '/']
 ].forEach(([f, t]) => addRedirect(f, t));
 
 fs.writeFileSync(path.join(DIST, '_redirects'), [...redirects, ...rewrites].join('\n') + '\n');

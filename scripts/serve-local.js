@@ -50,9 +50,23 @@ function sendFile(req, res, file, pathname) {
 }
 
 http.createServer((req, res) => {
-  const pathname = decodeURIComponent(url.parse(req.url).pathname);
+  const rawPath = decodeURIComponent(url.parse(req.url).pathname);
+  // Netlify normalizes trailing slashes before matching rules.
+  const pathname = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+
+  // Mirror Netlify's pretty-URL canonicalization: "/foo/" 301s to "/foo"
+  // when the page is served from foo.html.
+  if (rawPath !== '/' && rawPath.endsWith('/')) {
+    const pretty = path.join(DIST, pathname.replace(/^\//, '') + '.html');
+    if (fs.existsSync(pretty) && fs.statSync(pretty).isFile()) {
+      res.writeHead(301, { Location: pathname });
+      return res.end();
+    }
+  }
+
   for (const r of rules) {
-    if (r.from !== pathname) continue;
+    const from = r.from === '/' ? '/' : r.from.replace(/\/+$/, '');
+    if (from !== pathname) continue;
     if (r.status === 200) {
       const f = path.join(DIST, r.to.replace(/^\//, ''));
       if (fs.existsSync(f) && fs.statSync(f).isFile()) return sendFile(req, res, f, r.to);
