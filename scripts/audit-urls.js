@@ -5,6 +5,7 @@ const DIST = path.join(ROOT, 'dist');
 const site = require('../data/site.json');
 const chapters = require('../data/chapters.json');
 const blog = require('../data/blog.json');
+const contentGate = require('./validate-content');
 const BASE = site.url.replace(/\/$/, '');
 const LEGAL = ['about-us','contact-us','privacy-policy','terms-and-conditions'];
 
@@ -16,6 +17,12 @@ Object.keys(chapters).forEach(sub => {
   expected.add('/jee/' + sub);
   chapters[sub].forEach(c => expected.add('/jee/' + sub + '/' + c.slug));
 });
+// phase-1 content pages (formula-sheet / short-notes / pyq), data-driven.
+const CONTENT_SUFFIX = { formulas: 'formula-sheet', shortnotes: 'short-notes', pyq: 'pyq' };
+for (const cf of contentGate.findContentFiles()) {
+  if (cf.invalid) continue;
+  expected.add('/jee/' + cf.subject + '/' + cf.slug + '/' + CONTENT_SUFFIX[cf.type]);
+}
 
 const errors = [];
 const err = m => errors.push(m);

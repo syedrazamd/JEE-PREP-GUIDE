@@ -6,7 +6,57 @@ const { renderMath, mathTotal } = require('./render-math');
 const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./seo-helpers');
 // phase-1 content gate: validates data/*/*.formulas.json, *.shortnotes.json,
 // *.pyq.json on require; exits(1) with [CONTENT-ERROR] lines on any problem.
-require('./validate-content');
+const contentGate = require('./validate-content');
+
+// phase-1: map of "subject/slug" -> { formulas, shortnotes, pyq } for the
+// content JSON files that exist on disk (drives tabs, pages, sitemap, hubs).
+const contentMap = {};
+for (const cf of contentGate.findContentFiles()) {
+  if (cf.invalid) continue; // never render .INVALID.json test fixtures
+  const key = cf.subject + '/' + cf.slug;
+  if (!contentMap[key]) contentMap[key] = {};
+  contentMap[key][cf.type] = true;
+}
+
+// phase-1: evergreen titles, meta descriptions and keywords for the content pages.
+// Titles/meta carry NO year (evergreen). Meta is one sentence, 140-160 chars.
+const CONTENT_TYPES = {
+  formulas: { view: 'formula-sheet', suffix: 'formula-sheet', pageKind: 'formula' },
+  shortnotes: { view: 'short-notes', suffix: 'short-notes', pageKind: 'shortnotes' },
+  pyq: { view: 'pyq', suffix: 'pyq', pageKind: 'pyq' }
+};
+function contentTitle(type, ct) {
+  if (type === 'formulas') return ct + ' Formula Sheet — All JEE Formulas with When to Use Them';
+  if (type === 'shortnotes') return ct + ' Short Notes — 15-Minute JEE Revision';
+  return ct + ' PYQs & Practice Questions with Solutions — JEE Main & Advanced';
+}
+function contentMeta(type, ct) {
+  if (type === 'formulas') return 'Free ' + ct + ' formula sheet for JEE Main & Advanced — every key formula grouped by topic, each with a when-to-use note for fast exam revision.';
+  if (type === 'shortnotes') return 'Free ' + ct + ' short notes for JEE — key concepts, formulas and exam tips condensed into a 15-minute revision you can use right before the exam.';
+  return 'Free ' + ct + ' PYQs and practice questions with step-by-step solutions for JEE Main & Advanced — attempt topic-wise questions and check answers.';
+}
+function contentKeywords(type, ct, chapterData) {
+  const base = String((chapterData && chapterData.keywords) || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 5);
+  let prefix;
+  if (type === 'formulas') prefix = [ct + ' formula sheet', ct + ' formulas JEE', ct + ' formula list'];
+  else if (type === 'shortnotes') prefix = [ct + ' short notes', ct + ' revision notes JEE', ct + ' quick revision'];
+  else prefix = [ct + ' PYQs', ct + ' practice questions', ct + ' questions with solutions'];
+  return prefix.concat(base).join(', ');
+}
+// Render the LaTeX fields of a content JSON in place (build-time KaTeX only).
+function renderContentMath(d, type) {
+  if (type === 'formulas') {
+    (d.groups || []).forEach(g => (g.formulas || []).forEach(f => { f.rendered = renderMath('\\[' + f.latex + '\\]'); }));
+  } else if (type === 'shortnotes') {
+    (d.sections || []).forEach(s => { s.renderedFormulas = (s.formulas || []).map(x => renderMath(x)); });
+  } else if (type === 'pyq') {
+    (d.questions || []).forEach(q => {
+      q.rQuestion = renderMath(q.question);
+      q.rOptions = (q.options || []).map(o => renderMath(o));
+      q.rSolution = renderMath(q.solution);
+    });
+  }
+}
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -119,9 +169,34 @@ function buildPages() {
       const heroMedia = extractHeroMedia(data.sections, c.slug, subject);
       const relations = getChapterRelations(subject, c.slug, chapters);
       const p = '/jee/' + subject + '/' + c.slug;
+      const contentAvail = contentMap[subject + '/' + c.slug] || {};
       writePage(p, render('chapter', {
-        data, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS, currentPath: p
+        data, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS, currentPath: p,
+        chapterTabs: { base: p, available: contentAvail }
       }));
+      // phase-1 content pages: formula-sheet / short-notes / pyq (only if the
+      // JSON file exists and passed validation).
+      const ct = (data.hero && data.hero.heading) || c.title;
+      for (const type of ['formulas', 'shortnotes', 'pyq']) {
+        if (!contentAvail[type]) continue;
+        const meta = CONTENT_TYPES[type];
+        const cdata = require(`../data/${subject}/${c.slug}.${type}.json`);
+        renderContentMath(cdata, type);
+        const url = p + '/' + meta.suffix;
+        const iso = (cdata.updated || '') + 'T00:00:00+05:30';
+        writePage(url, render(meta.view, {
+          data: cdata, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS,
+          currentPath: url, subject, chapter: c.slug, chapterTitle: ct,
+          pageKind: meta.pageKind,
+          title: contentTitle(type, ct),
+          metaDescription: contentMeta(type, ct),
+          keywords: contentKeywords(type, ct, data),
+          canonical: url,
+          faqs: cdata.faqs || [],
+          publishedTime: iso, modifiedTime: iso,
+          chapterTabs: { base: p, available: contentAvail }
+        }));
+      }
       const UP = subject.toUpperCase();
       addRedirect(`/JEE/${UP}/${c.slug}.html`, p);
       addRedirect(`/JEE/${UP}/${c.slug}`, p);

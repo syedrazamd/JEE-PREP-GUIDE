@@ -99,6 +99,12 @@
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub) %> }<%
       _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+    } else if (_pk === 'formula' || _pk === 'shortnotes' || _pk === 'pyq') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub) %> }<%
+      _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub + '/' + locals.chapter) %> }<%
+      _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_pk === 'formula' ? 'Formula Sheet' : (_pk === 'shortnotes' ? 'Short Notes' : 'PYQs')) %>, "item": <%- JSON.stringify(canon) %> }<%
     } else if (_isSubject) { _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(canon) %> }<%
     } else if (_pk === 'blog') { _pos++; %>,
@@ -205,6 +211,32 @@
   "dateModified": <%- JSON.stringify(modTime || '2026-12-06T00:00:00+05:30') %>,
   "mainEntityOfPage": { "@type": "WebPage", "@id": <%- JSON.stringify(canon) %> },
   "keywords": <%- JSON.stringify(locals.keywords || '') %>,
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true
+}
+</script>
+<% } else if (locals.pageKind === 'formula' || locals.pageKind === 'shortnotes' || locals.pageKind === 'pyq') { %>
+<!-- Article & LearningResource Schema (formula sheet / short notes / PYQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "headline": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "image": <%- JSON.stringify(ogImage) %>,
+  "author": { "@type": "Organization", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase) %> },
+  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %> } },
+  "datePublished": <%- JSON.stringify(pubTime) %>,
+  "dateModified": <%- JSON.stringify(modTime) %>,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": <%- JSON.stringify(canon) %> },
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "articleSection": <%- JSON.stringify(locals.subject || '') %>,
+  "keywords": <%- JSON.stringify(locals.keywords || '') %>,
+  "teaches": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>,
+  "educationalLevel": "JEE Main & Advanced (Class 11-12)",
+  "educationalUse": "Exam Preparation",
+  "learningResourceType": <%- JSON.stringify(locals.pageKind === 'formula' ? 'Formula Sheet' : (locals.pageKind === 'shortnotes' ? 'Study Notes' : 'Practice Questions')) %>,
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
   "inLanguage": "en-IN",
   "isAccessibleForFree": true
 }

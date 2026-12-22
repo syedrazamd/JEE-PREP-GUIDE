@@ -30,6 +30,15 @@ for (const subject of Object.keys(chapters)) {
     out += entry('/jee/' + subject + '/' + c.slug, { mod: mod, freq: 'monthly', pri: '0.7' });
   }
 }
+// phase-1 content pages: lastmod = the JSON "updated" date (never a hardcoded today).
+const contentGate = require('./validate-content');
+const CONTENT_SUFFIX = { formulas: 'formula-sheet', shortnotes: 'short-notes', pyq: 'pyq' };
+for (const cf of contentGate.findContentFiles()) {
+  if (cf.invalid) continue;
+  const json = require('../data/' + cf.subject + '/' + cf.slug + '.' + cf.type + '.json');
+  const mod = json.updated ? String(json.updated).slice(0, 10) : today;
+  out += entry('/jee/' + cf.subject + '/' + cf.slug + '/' + CONTENT_SUFFIX[cf.type], { mod: mod, freq: 'monthly', pri: '0.7' });
+}
 out += entry('/blog', { freq: 'weekly', pri: '0.8' });
 for (const p of blog.posts) {
   const mod = (p.modified || p.date || today).slice(0, 10);
