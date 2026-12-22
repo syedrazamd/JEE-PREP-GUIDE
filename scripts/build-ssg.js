@@ -191,8 +191,15 @@ function buildPages() {
   for (const subject of Object.keys(chapters)) {
     const idx = path.join(ROOT, 'data', subject, 'index.json');
     const indexData = fs.existsSync(idx) ? require(idx) : null;
+    // phase-1: pre-compute which content pages exist for each chapter (single
+    // source of truth — same map that drives pages, tabs and hubs).
+    // phase-1: attach content availability to each chapter (single source of
+    // truth — same map that drives pages, tabs and hubs).
+    const chaptersWithContent = chapters[subject].map(function (c) {
+      return Object.assign({}, c, { contentAvail: contentMap[subject + '/' + c.slug] || {} });
+    });
     writePage('/jee/' + subject, render('subject', {
-      subject, chapters: chapters[subject], indexData, site, currentPath: '/jee/' + subject
+      subject, chapters: chaptersWithContent, indexData, site, currentPath: '/jee/' + subject
     }));
     addRedirect('/jee/' + subject + '/index.html', '/jee/' + subject);
     addRedirect('/JEE/' + subject.toUpperCase(), '/jee/' + subject);

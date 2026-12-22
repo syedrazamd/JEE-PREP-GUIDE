@@ -19,40 +19,11 @@
 
 <%- include("partials/navbar") %>
 
-<% if (indexData && indexData.sections && indexData.sections.length) { %>
-  <% indexData.sections.forEach(function (s) { %>
-    <%- s %>
-  <% }); %>
-<% } else { %>
-
-<section class="hero-canvas text-ink py-16 md:py-24 relative">
-  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="max-w-3xl">
-      <p class="pill mb-6"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>JEE Main & Advanced 2026</p>
-      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.05] tracking-tight">
-        <%= subject.charAt(0).toUpperCase() + subject.slice(1) %> Notes
-        <span class="block text-primary mt-2">chapter-wise notes, formulas & PYQs</span>
-      </h1>
-      <p class="text-lg md:text-xl text-ink-muted mb-8 leading-relaxed">
-        Free chapter-wise <%= subject %> notes for JEE 2026. Pick a chapter below.
-      </p>
-    </div>
-    <div class="ticker-wrap mt-16 border-y border-hairline bg-surface-1/60 py-4 overflow-hidden" aria-hidden="true">
-      <div class="ticker-track">
-        <% for (var r = 0; r < 2; r++) { (site.tickers[subject] || []).forEach(function (t) { %>
-        <span class="ticker-item"><span class="tk-name"><%= t.name %></span><span class="tk-eq"><%= t.eq %></span></span>
-        <% }); } %>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <main>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <% const fs = require('fs'); const CONTENT_PAIRS = [['formula-sheet','Formula Sheet'],['short-notes','Short Notes'],['pyq','PYQs']]; %>
-<% chapters.forEach(function (c) { %>
+      <% const CONTENT_PAIRS = [['formulas','formula-sheet','Formula Sheet'],['shortnotes','short-notes','Short Notes'],['pyq','pyq','PYQs']]; %>
+      <% chapters.forEach(function (c) { %>
         <a href="/jee/<%= subject %>/<%= c.slug %>" class="card p-5 group">
           <div class="flex justify-between mb-3">
             <span class="ch-rail"><%= c.num || '' %></span>
@@ -61,10 +32,10 @@
           <p class="text-lg font-bold mb-1.5"><%= c.title %></p>
           <p class="text-sm text-ink-muted flex-1"><%= c.blurb || c.metaDescription || '' %></p>
           <span class="text-primary text-xs font-semibold mt-3 inline-block flex items-center gap-2"><%= c.title %> notes &rarr;</span>
+          <% var avail = c.contentAvail || {}; %>
           <% CONTENT_PAIRS.forEach(function(pair){ %>
-            <% var f = fs.existsSync('data/' + subject + '/' + c.slug + '.' + pair[0] + '.json'); %>
-            <% if (f) { %>
-            <a href="/jee/<%= subject %>/<%= c.slug %>/<%= pair[0] %>" class="text-[10px] text-ink-tertiary hover:text-primary mt-1 inline-block flex items-center gap-1"><%= pair[1] %></a>
+            <% if (avail[pair[0]]) { %>
+            <a href="/jee/<%= subject %>/<%= c.slug %>/<%= pair[1] %>" class="text-[10px] text-ink-tertiary hover:text-primary mt-1 inline-block flex items-center gap-1"><%= pair[2] %></a>
             <% } %>
           <% }); %>
         </a>
@@ -72,8 +43,6 @@
     </div>
   </main>
 </div>
-
-<% } %>
 
 <%- include("partials/footer") %>
 
