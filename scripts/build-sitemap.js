@@ -44,6 +44,38 @@ for (const p of blog.posts) {
   const mod = (p.modified || p.date || today).slice(0, 10);
   out += entry('/blog/' + p.slug, { mod: mod, freq: 'monthly', pri: '0.6' });
 }
+// phase-1 hubs: lastmod = max of children's "updated" dates (never hardcoded today).
+const HUB_SUFFIX = { formulas: 'formula-sheets', shortnotes: 'short-notes', pyq: 'pyq' };
+for (const [type, suffix] of Object.entries(HUB_SUFFIX)) {
+  // master hub
+  const masterItems = [];
+  for (const subject of Object.keys(chapters)) {
+    for (const c of chapters[subject]) {
+      try {
+        const json = require('../data/' + subject + '/' + c.slug + '.' + type + '.json');
+        if (json.updated) masterItems.push(String(json.updated).slice(0, 10));
+      } catch (e) {}
+    }
+  }
+  if (masterItems.length) {
+    masterItems.sort();
+    out += entry('/' + suffix, { mod: masterItems[masterItems.length - 1], freq: 'monthly', pri: '0.8' });
+  }
+  // per-subject hubs
+  for (const subject of Object.keys(chapters)) {
+    const subjItems = [];
+    for (const c of chapters[subject]) {
+      try {
+        const json = require('../data/' + subject + '/' + c.slug + '.' + type + '.json');
+        if (json.updated) subjItems.push(String(json.updated).slice(0, 10));
+      } catch (e) {}
+    }
+    if (subjItems.length) {
+      subjItems.sort();
+      out += entry('/jee/' + subject + '/' + suffix, { mod: subjItems[subjItems.length - 1], freq: 'monthly', pri: '0.7' });
+    }
+  }
+}
 out += '</urlset>\n';
 
 fs.writeFileSync('sitemap.xml', out);

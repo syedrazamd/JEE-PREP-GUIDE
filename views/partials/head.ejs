@@ -105,6 +105,13 @@
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub + '/' + locals.chapter) %> }<%
       _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_pk === 'formula' ? 'Formula Sheet' : (_pk === 'shortnotes' ? 'Short Notes' : 'PYQs')) %>, "item": <%- JSON.stringify(canon) %> }<%
+    } else if (_pk === 'hub') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubSubject === 'maths' ? 'Mathematics' : (locals.hubSubject ? locals.hubSubject.charAt(0).toUpperCase() + locals.hubSubject.slice(1) : '')) %>, "item": <%- JSON.stringify(locals.hubSubject ? siteBase + '/jee/' + locals.hubSubject : siteBase) %> }<%
+      if (locals.hubSubject) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubLabel || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+      } else { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubLabel || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+      }
     } else if (_isSubject) { _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(canon) %> }<%
     } else if (_pk === 'blog') { _pos++; %>,
@@ -239,6 +246,33 @@
   "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
   "inLanguage": "en-IN",
   "isAccessibleForFree": true
+}
+</script>
+<% } else if (locals.pageKind === 'hub') { %>
+<!-- Hub CollectionPage + ItemList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "url": <%- JSON.stringify(canon) %>,
+  "inLanguage": "en-IN",
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": <%= (locals.hubItems || []).length %>,
+    "itemListElement": [
+      <% (locals.hubItems || []).forEach(function (it, i) { %>
+      {
+        "@type": "ListItem",
+        "position": <%= i + 1 %>,
+        "name": <%- JSON.stringify(it.title) %>,
+        "url": <%- JSON.stringify(siteBase + it.url) %>
+      }<%= i < (locals.hubItems || []).length - 1 ? ',' : '' %>
+      <% }); %>
+    ]
+  }
 }
 </script>
 <% } else { %>

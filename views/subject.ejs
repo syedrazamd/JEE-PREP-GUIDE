@@ -51,7 +51,8 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <main>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <% chapters.forEach(function (c) { %>
+      <% const fs = require('fs'); const CONTENT_PAIRS = [['formula-sheet','Formula Sheet'],['short-notes','Short Notes'],['pyq','PYQs']]; %>
+<% chapters.forEach(function (c) { %>
         <a href="/jee/<%= subject %>/<%= c.slug %>" class="card p-5 group">
           <div class="flex justify-between mb-3">
             <span class="ch-rail"><%= c.num || '' %></span>
@@ -59,7 +60,13 @@
           </div>
           <p class="text-lg font-bold mb-1.5"><%= c.title %></p>
           <p class="text-sm text-ink-muted flex-1"><%= c.blurb || c.metaDescription || '' %></p>
-          <span class="text-primary text-xs font-semibold mt-3 inline-block"><%= c.title %> notes &rarr;</span>
+          <span class="text-primary text-xs font-semibold mt-3 inline-block flex items-center gap-2"><%= c.title %> notes &rarr;</span>
+          <% CONTENT_PAIRS.forEach(function(pair){ %>
+            <% var f = fs.existsSync('data/' + subject + '/' + c.slug + '.' + pair[0] + '.json'); %>
+            <% if (f) { %>
+            <a href="/jee/<%= subject %>/<%= c.slug %>/<%= pair[0] %>" class="text-[10px] text-ink-tertiary hover:text-primary mt-1 inline-block flex items-center gap-1"><%= pair[1] %></a>
+            <% } %>
+          <% }); %>
         </a>
       <% }); %>
     </div>

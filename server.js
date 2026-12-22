@@ -159,6 +159,112 @@ app.get('/jee/:subject/:chapter', function (req, res, next) {
   next();
 });
 
+const PAGE_TO_TYPE = { 'formula-sheet': 'formulas', 'short-notes': 'shortnotes', pyq: 'pyq' };
+const PAGE_TO_VIEW = { 'formula-sheet': 'formula-sheet', 'short-notes': 'short-notes', pyq: 'pyq' };
+const PAGE_TO_KIND = { 'formula-sheet': 'formula', 'short-notes': 'shortnotes', pyq: 'pyq' };
+
+function stripToPlain(html) {
+  if (!html) return '';
+  return String(html)
+    .replace(/\\\(|\\\)|\\\[|\\\]|\\\$/g, '').replace(/\$/g, '')
+    .replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function loadContent(subject, chapter, type) {
+  const file = path.join(__dirname, 'data', subject, chapter + '.' + type + '.json');
+  if (!fs.existsSync(file)) return null;
+  try {
+    const cdata = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (type === 'pyq' && cdata.questions) {
+      const renderMathInline = require('./scripts/render-math').renderMath;
+      cdata.questions.forEach(function (q) {
+        q.plainQuestion = stripToPlain(q.question);
+        q.plainOptions = (q.options || []).map(stripToPlain);
+        q.plainSolution = stripToPlain(q.solution);
+        q.rQuestion = renderMathInline(q.question);
+        q.rOptions = (q.options || []).map(renderMathInline);
+        q.rSolution = renderMathInline(q.solution);
+      });
+    }
+    return cdata;
+  } catch (e) { return null; }
+}
+
+function hubItemsFor(type, subjectFilter) {
+  const items = [];
+  for (const sub of Object.keys(chaptersIndex)) {
+    if (subjectFilter && sub !== subjectFilter) continue;
+    for (const c of chaptersIndex[sub]) {
+      if (loadContent(sub, c.slug, type)) {
+        items.push({ subject: sub, slug: c.slug, title: c.title, url: '/jee/' + sub + '/' + c.slug + '/' + ({ formulas: 'formula-sheet', shortnotes: 'short-notes', pyq: 'pyq' })[type] });
+      }
+    }
+  }
+  return items;
+}
+
+app.get('/jee/:subject/:chapter/:page', function (req, res, next) {
+  const subject = req.params.subject;
+  const chapter = req.params.chapter;
+  const page = req.params.page;
+  const type = PAGE_TO_TYPE[page];
+  if (!type) return next();
+  const cdata = loadContent(subject, chapter, type);
+  if (!cdata) return next();
+  const chapterData = loadChapter(subject, chapter);
+  const heroMedia = chapterData ? extractHeroMedia(chapterData.sections, chapter, subject) : null;
+  const relations = chapterData ? getChapterRelations(subject, chapter, chaptersIndex) : null;
+  const ct = chapterData ? ((chapterData.hero && chapterData.hero.heading) || c.title) : chapter;
+  const iso = (cdata.updated || '') + 'T00:00:00+05:30';
+  return res.render(PAGE_TO_VIEW[page], {
+    site: site, data: cdata, heroMedia: heroMedia, relations: relations,
+    currentPath: '/jee/' + subject + '/' + chapter + '/' + page, subject: subject, chapter: chapter,
+    chapterTitle: ct, pageKind: PAGE_TO_KIND[page],
+    title: ct + ' ' + page.replace('-', ' '),
+    metaDescription: 'Free ' + ct + ' ' + page.replace('-', ' ') + ' for JEE.',
+    keywords: '', canonical: '/jee/' + subject + '/' + chapter + '/' + page,
+    faqs: cdata.faqs || [], publishedTime: iso, modifiedTime: iso,
+    chapterTabs: { base: '/jee/' + subject + '/' + chapter, available: {} }
+  });
+});
+
+app.get(['/formula-sheets', '/short-notes', '/pyq'], function (req, res) {
+  const suffix = req.path.slice(1);
+  const type = { 'formula-sheets': 'formulas', 'short-notes': 'shortnotes', pyq: 'pyq' }[suffix];
+  const label = { 'formula-sheets': 'Formula Sheets', 'short-notes': 'Short Notes', pyq: 'PYQs' }[suffix];
+  const items = hubItemsFor(type, null);
+  const subjLabel = function (s) { return s === 'maths' ? 'Mathematics' : (s.charAt(0).toUpperCase() + s.slice(1)); };
+  return res.render('hub', {
+    site: site, subject: '', chapter: '', pageKind: 'hub',
+    title: 'JEE ' + label + ' — All Chapters | Physics, Chemistry, Maths',
+    metaDescription: items.length + ' JEE Physics, Chemistry and Maths ' + label.toLowerCase() + ' — free chapter-wise ' + label.toLowerCase() + ' for JEE Main & Advanced.',
+    keywords: 'JEE, ' + label + ', all chapters',
+    canonical: req.path, currentPath: req.path,
+    hubItems: items, hubLabel: label, hubSubject: null, data: { sections: [], faqs: [] }, faqs: [],
+    publishedTime: '', modifiedTime: ''
+  });
+});
+
+app.get('/jee/:subject/:suffix', function (req, res, next) {
+  const subject = req.params.subject;
+  const suffix = req.params.suffix;
+  const type = { 'formula-sheets': 'formulas', 'short-notes': 'shortnotes', pyq: 'pyq' }[suffix];
+  if (!type) return next();
+  const items = hubItemsFor(type, subject);
+  if (items.length === 0) return next();
+  const label = { 'formula-sheets': 'Formula Sheets', 'short-notes': 'Short Notes', pyq: 'PYQs' }[suffix];
+  const subjLabel = function (s) { return s === 'maths' ? 'Mathematics' : (s.charAt(0).toUpperCase() + s.slice(1)); };
+  return res.render('hub', {
+    site: site, subject: subject, chapter: '', pageKind: 'hub',
+    title: 'JEE ' + subjLabel(subject) + ' ' + label,
+    metaDescription: items.length + ' JEE ' + subjLabel(subject) + ' chapters ' + label.toLowerCase() + ' — free chapter-wise ' + label.toLowerCase() + ' for JEE Main & Advanced.',
+    keywords: 'JEE, ' + subjLabel(subject) + ', ' + label,
+    canonical: req.path, currentPath: req.path,
+    hubItems: items, hubLabel: label, hubSubject: subject, data: { sections: [], faqs: [] }, faqs: [],
+    publishedTime: '', modifiedTime: ''
+  });
+});
+
 app.use(express.static(__dirname, { index: 'index.html' }));
 
 app.use(function (req, res) {

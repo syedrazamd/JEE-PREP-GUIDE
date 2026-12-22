@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: title,
+  metaDescription: metaDescription,
+  keywords: keywords,
+  canonical: canonical,
+  siteUrl: site.url,
+  subject: subject,
+  pageKind: 'hub',
+  faqs: [],
+  currentPath: currentPath,
+  publishedTime: '',
+  modifiedTime: '',
+  hubItems: hubItems,
+  hubLabel: hubLabel,
+  hubSubject: hubSubject
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<!-- Breadcrumb Navigation -->
+<nav class="bg-canvas py-3 border-b border-hairline" aria-label="Breadcrumb">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center flex-wrap gap-2 text-sm">
+      <li><a href="/" class="text-primary hover:underline">Home</a></li>
+      <% if (hubSubject) { %>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><a href="/jee/<%= hubSubject %>" class="text-primary hover:underline"><%= hubSubject === 'maths' ? 'Mathematics' : (hubSubject.charAt(0).toUpperCase() + hubSubject.slice(1)) %></a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <% } %>
+      <li><span class="text-ink-muted font-semibold" aria-current="page"><%= hubLabel %></span></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main>
+    <header class="mb-10 max-w-3xl">
+      <p class="pill mb-4"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>JEE <%= hubLabel %></p>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"><%= title %></h1>
+      <p class="text-lg text-ink-muted"><%= metaDescription %></p>
+    </header>
+
+    <% const bySubject = {}; hubItems.forEach(function (it) { (bySubject[it.subject] = bySubject[it.subject] || []).push(it); }); %>
+    <% Object.keys(bySubject).forEach(function (sub) { %>
+    <section class="mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-6 pb-3 border-b border-hairline"><%= sub === 'maths' ? 'Mathematics' : (sub.charAt(0).toUpperCase() + sub.slice(1)) %> (<%= bySubject[sub].length %>)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% bySubject[sub].forEach(function (it) { %>
+        <a href="<%= it.url %>" class="card p-6 border border-hairline rounded-xl bg-surface-1 hover:border-primary transition flex flex-col">
+          <div class="flex justify-between mb-3">
+            <span class="ch-rail text-primary"><%= it.subject.toUpperCase() %></span>
+            <span class="ch-rail text-ink-muted"><%= it.subject === 'maths' ? 'Mathematics' : (it.subject.charAt(0).toUpperCase() + it.subject.slice(1)) %></span>
+          </div>
+          <p class="text-lg font-bold text-ink mb-1"><%= it.title %></p>
+          <span class="mt-auto text-primary text-xs font-semibold inline-block">Open <%= it.title %> <%= hubLabel.slice(0, -1) %> &rarr;</span>
+        </a>
+        <% }); %>
+      </div>
+    </section>
+    <% }); %>
+
+    <p class="text-sm text-ink-tertiary">Each chapter page links to its <%= hubLabel.toLowerCase() %> from the chapter tab bar. Free — no signup required.</p>
+  </main>
+</div>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>

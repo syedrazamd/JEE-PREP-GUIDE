@@ -54,6 +54,27 @@ function stripToPlain(html) {
     .replace(/\s+/g, ' ').trim();
 }
 
+// phase-1 hub types: type -> { suffix (URL segment), label (display) }
+const HUB_TYPES = [
+  { type: 'formulas', suffix: 'formula-sheets', label: 'Formula Sheets' },
+  { type: 'shortnotes', suffix: 'short-notes', label: 'Short Notes' },
+  { type: 'pyq', suffix: 'pyq', label: 'PYQs' }
+];
+function subjLabel(s) { if (!s) return ''; return s === 'maths' ? 'Mathematics' : (s.charAt(0).toUpperCase() + s.slice(1)); }
+function hubTitle(ht, subject) {
+  const all = ' — All Chapters | Physics, Chemistry, Maths';
+  if (!subject) return 'JEE ' + ht.label + all;
+  return 'JEE ' + subjLabel(subject) + ' ' + ht.label;
+}
+function hubMeta(ht, subject, count) {
+  const what = ht.label.toLowerCase();
+  const who = subject ? subjLabel(subject) + ' chapters' : 'Physics, Chemistry and Maths';
+  return count + ' JEE ' + who + ' ' + what + ' — free chapter-wise ' + what + ' for JEE Main & Advanced.';
+}
+function hubKeywords(ht, subject) {
+  const base = ['JEE', ht.label, subjLabel(subject || 'all'), 'jee ' + (subject || 'all chapters')];
+  return base.join(', ');
+}
 // Render the LaTeX fields of a content JSON in place (build-time KaTeX only).
 function renderContentMath(d, type) {
   if (type === 'formulas') {
@@ -215,6 +236,51 @@ function buildPages() {
       addRedirect(`/JEE/${UP}/${c.slug}.html`, p);
       addRedirect(`/JEE/${UP}/${c.slug}`, p);
     }
+  }
+
+  // phase-1 hubs: master + per-subject, only when >=1 item exists.
+  for (const ht of HUB_TYPES) {
+    // per-subject hubs
+    for (const subject of Object.keys(chapters)) {
+      const items = chapters[subject]
+        .filter(function (c) { return contentMap[subject + '/' + c.slug] && contentMap[subject + '/' + c.slug][ht.type]; })
+        .map(function (c) { return { subject: subject, slug: c.slug, title: c.title, url: '/jee/' + subject + '/' + c.slug + '/' + CONTENT_TYPES[ht.type].suffix }; });
+      if (items.length === 0) continue;
+      const hubUrl = '/jee/' + subject + '/' + ht.suffix;
+      writePage(hubUrl, render('hub', {
+        data: { sections: [], faqs: [] }, site, subject: subject, chapter: '',
+        pageKind: 'hub',
+        title: hubTitle(ht, subject),
+        metaDescription: hubMeta(ht, subject, items.length),
+        keywords: hubKeywords(ht, subject),
+        canonical: hubUrl,
+        currentPath: hubUrl,
+        hubItems: items, hubLabel: ht.label, hubSubject: subject,
+        faqs: [], publishedTime: '', modifiedTime: ''
+      }));
+    }
+    // master hub (all subjects)
+    const allItems = [];
+    for (const subject of Object.keys(chapters)) {
+      for (const c of chapters[subject]) {
+        if (contentMap[subject + '/' + c.slug] && contentMap[subject + '/' + c.slug][ht.type]) {
+          allItems.push({ subject: subject, slug: c.slug, title: c.title, url: '/jee/' + subject + '/' + c.slug + '/' + CONTENT_TYPES[ht.type].suffix });
+        }
+      }
+    }
+    if (allItems.length === 0) continue;
+    const hubUrl = '/' + ht.suffix;
+    writePage(hubUrl, render('hub', {
+      data: { sections: [], faqs: [] }, site, subject: '', chapter: '',
+      pageKind: 'hub',
+      title: hubTitle(ht, null),
+      metaDescription: hubMeta(ht, null, allItems.length),
+      keywords: hubKeywords(ht, null),
+      canonical: hubUrl,
+      currentPath: hubUrl,
+      hubItems: allItems, hubLabel: ht.label, hubSubject: null,
+      faqs: [], publishedTime: '', modifiedTime: ''
+    }));
   }
 }
 
