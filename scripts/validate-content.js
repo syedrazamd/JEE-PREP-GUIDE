@@ -24,10 +24,15 @@ const CONTENT_RE = /\.(formulas|shortnotes|pyq)(\.INVALID)?\.json$/;
 
 const chapters = require('../data/chapters.json');
 
-// Fast lookup of every real chapter as "subject/slug".
+// Fast lookup of every real chapter as "subject/slug", plus a subject-agnostic
+// set of all slugs for the "does this slug exist at all?" check.
 const chapterSet = new Set();
+const slugSet = new Set();
 for (const sub of Object.keys(chapters)) {
-  for (const c of chapters[sub]) chapterSet.add(sub + '/' + c.slug);
+  for (const c of chapters[sub]) {
+    chapterSet.add(sub + '/' + c.slug);
+    slugSet.add(c.slug);
+  }
 }
 
 // Returns every content file on disk: { file, rel, subject, slug, type, invalid }
@@ -168,7 +173,7 @@ function validateEntry(entry) {
     if (RESERVED_SLUGS.has(d.chapter)) {
       err('chapter', 'reserved slug "' + d.chapter + '" collides with hub URLs (formula-sheets/short-notes/pyq)');
     }
-    if (!chapterSet.has(d.chapter)) {
+    if (!slugSet.has(d.chapter)) {
       err('chapter', 'slug "' + d.chapter + '" not found in data/chapters.json');
     }
   }
