@@ -4,6 +4,9 @@ const path = require('path');
 const ejs = require('ejs');
 const { renderMath, mathTotal } = require('./render-math');
 const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./seo-helpers');
+// phase-1 content gate: validates data/*/*.formulas.json, *.shortnotes.json,
+// *.pyq.json on require; exits(1) with [CONTENT-ERROR] lines on any problem.
+require('./validate-content');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
