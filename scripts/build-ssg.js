@@ -43,6 +43,17 @@ function contentKeywords(type, ct, chapterData) {
   else prefix = [ct + ' PYQs', ct + ' practice questions', ct + ' questions with solutions'];
   return prefix.concat(base).join(', ');
 }
+// Strip KaTeX/HTML to plain text for Quiz schema (schema.org requires plain strings).
+function stripToPlain(html) {
+  if (!html) return '';
+  return String(html)
+    .replace(/\\\(|\\\)|\\\[|\\\]|\\\$/g, '')
+    .replace(/\$/g, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
 // Render the LaTeX fields of a content JSON in place (build-time KaTeX only).
 function renderContentMath(d, type) {
   if (type === 'formulas') {
@@ -54,6 +65,9 @@ function renderContentMath(d, type) {
       q.rQuestion = renderMath(q.question);
       q.rOptions = (q.options || []).map(o => renderMath(o));
       q.rSolution = renderMath(q.solution);
+      q.plainQuestion = stripToPlain(q.question);
+      q.plainOptions = (q.options || []).map(stripToPlain);
+      q.plainSolution = stripToPlain(q.solution);
     });
   }
 }

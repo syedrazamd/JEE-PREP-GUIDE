@@ -282,6 +282,25 @@
 }
 </script>
 <% } %>
+<!-- Quiz schema (Practice Problems rich result) — PYQ pages only, >=3 MCQ questions -->
+<% if (locals.pageKind === 'pyq') { %>
+<% var _mcq = ((locals.data && locals.data.questions) || []).filter(function (q) { return q.options && q.options.length; }); %>
+<% if (_mcq.length >= 3) { %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "about": { "@type": "Thing", "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %> },
+  "hasPart": [
+    <% _mcq.forEach(function (q, i) { %>
+    { "@type": "Question", "eduQuestionType": "Multiple choice", "text": <%- JSON.stringify(q.plainQuestion) %>, "suggestedAnswer": [ <% q.plainOptions.forEach(function (o, oi) { %> { "@type": "Answer", "text": <%- JSON.stringify(o) %> }<%= oi < q.plainOptions.length - 1 ? ',' : '' %> <% }); %>], "acceptedAnswer": { "@type": "Answer", "text": <%- JSON.stringify(q.plainOptions['ABCD'.indexOf(String(q.answer || '').toUpperCase().trim())] || '') %> } }<%= i < _mcq.length - 1 ? ',' : '' %>
+    <% }); %>
+  ]
+}
+</script>
+<% } %>
+<% } %>
 <!-- Google Analytics - deferred -->
 <script>
 (function () {
