@@ -24,6 +24,72 @@ const CONTENT_RE = /\.(formulas|shortnotes|pyq)(\.INVALID)?\.json$/;
 
 const chapters = require('../data/chapters.json');
 
+// LaTeX commands that must always be written with a leading backslash in JSON
+// source (so they survive JSON parsing as a single backslash). Scanned in:
+//   formulas.latex, shortnotes.formulas, and $...$ segments of pyq
+// question/options/solution. Never scans useWhen or plain English prose.
+const LATEX_CMDS = 'frac|sqrt|text|vec|bar|hat|mu|nu|lambda|Delta|alpha|beta|gamma|theta|omega|pi|pm|times|cdot|cdots|ldots|circ|sin|cos|tan|cot|sec|csc|log|ln|lim|sum|int|infty|rightarrow|leftarrow|leq|geq|neq|approx|equiv|propto|quad|qquad|mathrm|mathbb|binom|partial|nabla|overline|overrightarrow|begin|end|left|right';
+// Split a string into LaTeX segments: whole string for formulas/shortnotes,
+// only $...$ segments for pyq.
+function latexSegments(str, isPyq) {
+  if (!isPyq || typeof str !== 'string') return [str || ''];
+  const segs = [];
+  const parts = String(str).split('$');
+  for (let i = 1; i < parts.length; i += 2) segs.push(parts[i]);
+  return segs;
+}
+// Check one LaTeX segment for missing backslashes and report as [CONTENT-ERROR].
+function checkLatex(seg, fieldKey, err) {
+  const reA = new RegExp('\\b(' + LATEX_CMDS + ')\\b', 'g');
+  let m;
+  while ((m = reA.exec(seg)) !== null) {
+    if (m.index === 0 || seg[m.index - 1] !== '\\') {
+      err(fieldKey, 'LaTeX command "' + m[0] + '" missing backslash prefix (found "' + m[0] + '{" without "\\")');
+    }
+  }
+  const reB = /[A-Za-z]{2,}\{/g;
+  while ((m = reB.exec(seg)) !== null) {
+    const word = m[0].slice(0, -1);
+    if ((m.index === 0 || seg[m.index - 1] !== '\\') && LATEX_CMDS.split('|').indexOf(word) !== -1) {
+      err(fieldKey, 'LaTeX command "' + word + '{" missing backslash prefix (found "' + word + '{" without "\\")');
+    }
+  }
+}
+// Validate LaTeX backslashes in a content document.
+function validateLatexBackslashes(d, type, err, prefix) {
+  const isPyq = type === 'pyq';
+  if (type === 'formulas') {
+    (d.groups || []).forEach(function (g, gi) {
+      (g.formulas || []).forEach(function (f, fi) {
+        latexSegments(f.latex || '', isPyq).forEach(function (seg) {
+          checkLatex(seg, prefix + '.groups[' + gi + '].formulas[' + fi + '].latex', err);
+        });
+      });
+    });
+  } else if (type === 'shortnotes') {
+    (d.sections || []).forEach(function (s, si) {
+      (s.formulas || []).forEach(function (f, fi) {
+        latexSegments(f || '', isPyq).forEach(function (seg) {
+          checkLatex(seg, prefix + '.sections[' + si + '].formulas[' + fi + ']', err);
+        });
+      });
+    });
+  } else if (type === 'pyq') {
+    (d.questions || []).forEach(function (q, qi) {
+      ['question', 'solution'].forEach(function (field) {
+        latexSegments(q[field] || '', isPyq).forEach(function (seg) {
+          checkLatex(seg, prefix + '.questions[' + qi + '].' + field, err);
+        });
+      });
+      (q.options || []).forEach(function (o, oi) {
+        latexSegments(o || '', isPyq).forEach(function (seg) {
+          checkLatex(seg, prefix + '.questions[' + qi + '].options[' + oi + ']', err);
+        });
+      });
+    });
+  }
+}
+
 // Fast lookup of every real chapter as "subject/slug", plus a subject-agnostic
 // set of all slugs for the "does this slug exist at all?" check.
 const chapterSet = new Set();
@@ -84,6 +150,7 @@ function validateFormulas(d, err) {
     });
   });
   if (total < 8) err('groups', 'expected >=8 formulas total, got ' + total);
+  validateLatexBackslashes(d, 'formulas', err, '');
 }
 
 function validateShortnotes(d, err) {
@@ -107,6 +174,7 @@ function validateShortnotes(d, err) {
       });
     }
   });
+  validateLatexBackslashes(d, 'shortnotes', err, '');
 }
 
 function validatePyq(d, err) {
@@ -148,6 +216,7 @@ function validatePyq(d, err) {
       }
     }
   });
+  validateLatexBackslashes(d, 'pyq', err, '');
 }
 
 function validateEntry(entry) {
