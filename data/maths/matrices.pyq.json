@@ -1,0 +1,83 @@
+{
+  "chapter": "matrices",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "questions": [
+    {
+      "id": "math-matrices-p01",
+      "exam": "Practice",
+      "topic": "matrix multiplication",
+      "question": "If A is a \\(2 \\times 3\\) matrix and B is a \\(3 \\times 2\\) matrix, then AB is of order:",
+      "options": ["\\(2 \\times 2\\)", "\\(3 \\times 3\\)", "\\(2 \\times 3\\)", "\\(3 \\times 2\\)"],
+      "answer": "A",
+      "solution": "Step 1: Matrix multiplication AB is defined when the number of columns of A equals the number of rows of B. Here both equal 3, so AB is defined. Step 2: If A is m×n and B is n×p, then AB is m×p. Here m = 2, n = 3, p = 2, so AB is 2×2."
+    },
+    {
+      "id": "math-matrices-p02",
+      "exam": "Practice",
+      "topic": "symmetric matrix",
+      "question": "Which of the following matrices is symmetric?",
+      "options": ["\\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 2 & 3 \\\\ 3 & 5 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 1 & 2 \\\\ -2 & 1 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\)"],
+      "answer": "B",
+      "solution": "Step 1: A matrix is symmetric if Aᵀ = A, i.e., a_ij = a_ji for all i, j; diagonal elements unrestricted. Step 2: For [[2,3],[3,5]], the off-diagonal elements are equal (3 = 3), so it is symmetric. Option (c) [[1,2],[-2,1]] has a_12 = 2 ≠ a_21 = −2, so not symmetric."
+    },
+    {
+      "id": "math-matrices-p03",
+      "exam": "Practice",
+      "topic": "adjoint",
+      "question": "If A is a 3×3 matrix with |A| = 5, then |adj(A)| is:",
+      "options": ["$25$", "$5$", "$10$", "$125$"],
+      "answer": "A",
+      "solution": "Step 1: Property: |adj(A)| = |A|^(n−1) for an n × n matrix. Step 2: Here n = 3 and |A| = 5, so |adj(A)| = 5^(3−1) = 5² = 25."
+    },
+    {
+      "id": "math-matrices-p04",
+      "exam": "Practice",
+      "topic": "inverse of a matrix",
+      "question": "If A is invertible, then A⁻¹ is equal to:",
+      "options": ["$\\frac{\\text{adj}(A)}{|A|}$", "$\\frac{\\text{adj}(A)}{|A|^2}$", "$|A| \\cdot \\text{adj}(A)$", "$\\frac{A}{|A|}$"],
+      "answer": "A",
+      "solution": "Step 1: For a non-singular matrix A (|A| ≠ 0), the inverse is given by A⁻¹ = adj(A)/|A|. Step 2: This follows from A(adj A) = |A|I; multiplying both sides by A⁻¹/|A| gives adj(A)/|A| = A⁻¹."
+    },
+    {
+      "id": "math-matrices-p05",
+      "exam": "Practice",
+      "topic": "consistency of linear equations",
+      "question": "For AX = B with |A| = 0 and (adj A)B ≠ 0, the system is:",
+      "options": ["inconsistent (no solution)", "consistent with unique solution", "consistent with infinitely many solutions", "cannot be determined"],
+      "answer": "A",
+      "solution": "Step 1: When |A| = 0, A is singular. Step 2: If (adj A)B ≠ 0, the system is inconsistent (no solution); if (adj A)B = 0, it has infinitely many solutions."
+    },
+    {
+      "id": "math-matrices-p06",
+      "exam": "Practice",
+      "topic": "orthogonal matrix",
+      "question": "If A is an orthogonal matrix, then |A| is equal to:",
+      "options": ["$1$ or $-1$", "$0$", "$1$ only", "$-1$ only"],
+      "answer": "A",
+      "solution": "Step 1: Orthogonal matrix satisfies AAᵀ = I. Step 2: Taking determinants: |A||Aᵀ| = |I| = 1. Step 3: Since |Aᵀ| = |A|, we get |A|² = 1, so |A| = ±1."
+    },
+    {
+      "id": "math-matrices-p07",
+      "exam": "Practice",
+      "topic": "nilpotent matrix",
+      "question": "If A = [[0, 1],[0, 0]], then A² is:",
+      "options": ["zero matrix", "A", "2A", "I"],
+      "answer": "A",
+      "solution": "Step 1: A² = [[0,1],[0,0]] [[0,1],[0,0]] = [[0·0+1·0, 0·1+1·0],[0·0+0·0, 0·1+0·0]] = [[0,0],[0,0]]. Step 2: Hence A² = 0 (zero matrix); A is nilpotent of index 2."
+    },
+    {
+      "id": "math-matrices-p08",
+      "exam": "Practice",
+      "topic": "matrix multiplication",
+      "question": "Matrix multiplication is generally:",
+      "options": ["non-commutative", "commutative", "always equal to BA", "undefined"],
+      "answer": "A",
+      "solution": "Step 1: In general, AB ≠ BA for matrices; matrix multiplication is non-commutative. Step 2: Example: A = [[1,2],[3,4]], B = [[1,0],[1,0]] gives AB = [[3,0],[7,0]] but BA = [[1,2],[1,2]], so AB ≠ BA."
+    }
+  ],
+  "faqs": [
+    { "q": "Are these Matrices questions based on a specific JEE shift?", "a": "No. They are practice questions modelled on the JEE Main pattern. Verified questions from an actual paper carry an exam, year and shift tag; these practice sets do not." },
+    { "q": "Which topic should I revise first for Matrices PYQs?", "a": "Matrix multiplication condition, adjoint-inverse relation A(adj A) = |A|I and inverse A⁻¹ = adj(A)/|A| appear most frequently; all are covered here." }
+  ]
+}
