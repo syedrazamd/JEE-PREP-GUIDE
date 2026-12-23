@@ -1,0 +1,54 @@
+{
+  "chapter": "matrices",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "groups": [
+    {
+      "name": "Matrix Basics & Algebra",
+      "formulas": [
+        { "latex": "A = [a_{ij}]_{m \\times n}", "useWhen": "matrix A of order m × n; a_{ij} is element in i-th row and j-th column" },
+        { "latex": "(A + B)_{ij} = a_{ij} + b_{ij}", "useWhen": "matrix addition defined only when A and B have the same order" },
+        { "latex": "c_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}", "useWhen": "matrix multiplication AB defined when columns of A = rows of B; result is m × p" },
+        { "latex": "(AB) \\neq BA", "useWhen": "matrix multiplication is generally non-commutative" }
+      ]
+    },
+    {
+      "name": "Transpose",
+      "formulas": [
+        { "latex": "(A^T)_{ij} = a_{ji}", "useWhen": "transpose of matrix A obtained by interchanging rows and columns" },
+        { "latex": "(AB)^T = B^T A^T", "useWhen": "reversal law for transpose of a product" },
+        { "latex": "(A^T)^T = A", "useWhen": "transpose of transpose is the original matrix" }
+      ]
+    },
+    {
+      "name": "Special Matrices",
+      "formulas": [
+        { "latex": "A^2 = A", "useWhen": "idempotent matrix: A multiplied by itself gives A itself" },
+        { "latex": "A^k = 0", "useWhen": "nilpotent matrix: some positive integer power k is the zero matrix; k is the index" },
+        { "latex": "A^2 = I", "useWhen": "involutary matrix: A is its own inverse" },
+        { "latex": "AA^T = A^T A = I", "useWhen": "orthogonal matrix: transpose equals inverse" }
+      ]
+    },
+    {
+      "name": "Adjoint & Inverse",
+      "formulas": [
+        { "latex": "A(\\text{adj } A) = |A| I", "useWhen": "adjoint property: A multiplied by its adjoint equals determinant times identity" },
+        { "latex": "A^{-1} = \\frac{\\text{adj}(A)}{|A|}, \\ |A| \\neq 0", "useWhen": "inverse of a non-singular matrix" },
+        { "latex": "|\\text{adj}(A)| = |A|^{n-1}", "useWhen": "determinant of adjoint of an n × n matrix" },
+        { "latex": "\\text{adj}(AB) = \\text{adj}(B) \\cdot \\text{adj}(A)", "useWhen": "adjoint of a product reverses order" }
+      ]
+    },
+    {
+      "name": "System of Linear Equations",
+      "formulas": [
+        { "latex": "AX = B \\implies X = A^{-1}B \\text{ if } |A| \\neq 0", "useWhen": "system AX = B has unique solution iff A is non-singular" },
+        { "latex": "|A| = 0 \\implies \\text{no unique solution}", "useWhen": "singular matrix: system may have no solution or infinitely many" },
+        { "latex": "\\text{adj}(A)B \\neq 0 \\implies \\text{inconsistent}; \\quad \\text{adj}(A)B = 0 \\implies \\text{infinitely many}", "useWhen": "consistency conditions when |A| = 0" }
+      ]
+    }
+  ],
+  "faqs": [
+    { "q": "Is the Matrices formula sheet free to use?", "a": "Yes. Every formula from matrix algebra, adjoint/inverse and system of equations is free with a when-to-use note. No signup required." },
+    { "q": "Which Matrices formulas matter most for JEE Main?", "a": "Matrix multiplication condition, adjoint-inverse relation A(adj A) = |A|I, inverse A⁻¹ = adj(A)/|A| and consistency conditions cover most questions." }
+  ]
+}

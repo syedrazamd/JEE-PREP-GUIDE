@@ -1,0 +1,71 @@
+{
+  "chapter": "matrices",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "sections": [
+    {
+      "heading": "Matrix Basics & Algebra",
+      "points": [
+        "A matrix A = [a_ij]_{m×n} is a rectangular array with m rows and n columns; a_ij is the element in row i, column j.",
+        "Two matrices can be added only if they have the same order: A + B = [a_ij + b_ij].",
+        "Scalar multiplication: kA = [k·a_ij]; every element is multiplied by scalar k.",
+        "Matrix multiplication AB is defined iff number of columns of A = number of rows of B; if A is m×n and B is n×p, then AB is m×p with c_ij = Σ a_ik b_kj.",
+        "Matrix multiplication is generally non-commutative: AB ≠ BA in general."
+      ],
+      "formulas": ["$c_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}$", "$(AB) \\neq BA$"]
+    },
+    {
+      "heading": "Transpose of a Matrix",
+      "points": [
+        "Transpose of A, denoted Aᵀ, is obtained by interchanging rows and columns: (Aᵀ)ij = a_ji. If A is m×n, Aᵀ is n×m.",
+        "Properties: (Aᵀ)ᵀ = A; (A + B)ᵀ = Aᵀ + Bᵀ; (kA)ᵀ = kAᵀ; (AB)ᵀ = BᵀAᵀ (reversal law).",
+        "Trace of a square matrix: sum of diagonal elements, tr(A) = Σ a_ii; tr(A + B) = tr(A) + tr(B), tr(kA) = k·tr(A)."
+      ],
+      "formulas": ["$(A^T)_{ij} = a_{ji}$", "$(AB)^T = B^T A^T$"]
+    },
+    {
+      "heading": "Symmetric & Skew-Symmetric Matrices",
+      "points": [
+        "A square matrix A is symmetric if Aᵀ = A, i.e., a_ij = a_ji for all i, j; diagonal elements unrestricted.",
+        "A square matrix A is skew-symmetric if Aᵀ = −A, i.e., a_ij = −a_ji; all diagonal elements must be zero.",
+        "Any square matrix A can be written as A = P + Q where P = ½(A + Aᵀ) is symmetric and Q = ½(A − Aᵀ) is skew-symmetric.",
+        "AᵀA and AAᵀ are always symmetric matrices for any matrix A."
+      ],
+      "formulas": ["$A^T = A$", "$A^T = -A$"]
+    },
+    {
+      "heading": "Special Matrices: Idempotent, Nilpotent, Involutary, Orthogonal",
+      "points": [
+        "Idempotent matrix: A² = A (e.g., identity matrix).",
+        "Nilpotent matrix: A^k = 0 for some positive integer k; smallest such k is the index of nilpotency.",
+        "Involutary matrix: A² = I, i.e., A is its own inverse.",
+        "Orthogonal matrix: AAᵀ = AᵀA = I, equivalently Aᵀ = A⁻¹; determinant of an orthogonal matrix is ±1."
+      ],
+      "formulas": ["$A^2 = A$", "$AA^T = I$"]
+    },
+    {
+      "heading": "Adjoint & Inverse of a Matrix",
+      "points": [
+        "Adjoint of A, adj(A), is the transpose of the cofactor matrix: adj(A) = Cᵀ.",
+        "Fundamental property: A(adj A) = (adj A)A = |A|I; hence |adj(A)| = |A|^(n−1) for an n × n matrix.",
+        "A square matrix A is invertible (non-singular) iff |A| ≠ 0, and A⁻¹ = adj(A)/|A|.",
+        "Inverse properties: (A⁻¹)⁻¹ = A; (AB)⁻¹ = B⁻¹A⁻¹; (kA)⁻¹ = (1/k)A⁻¹; |A⁻¹| = 1/|A|."
+      ],
+      "formulas": ["$A^{-1} = \\frac{\\text{adj}(A)}{|A|}$", "$|\\text{adj}(A)| = |A|^{n-1}$"]
+    },
+    {
+      "heading": "System of Linear Equations (AX = B)",
+      "points": [
+        "System AX = B with square coefficient matrix A: unique solution X = A⁻¹B exists iff |A| ≠ 0 (consistent, independent).",
+        "If |A| = 0: compute (adj A)B; if (adj A)B ≠ 0, system is inconsistent (no solution); if (adj A)B = 0, infinitely many solutions (consistent).",
+        "Homogeneous system AX = 0 always has trivial solution X = 0; non-trivial solutions exist iff |A| = 0.",
+        "Cramer's rule: x_i = D_i/D where D = |A| and D_i is determinant with i-th column replaced by B, valid when D ≠ 0."
+      ],
+      "formulas": ["$AX = B \\implies X = A^{-1}B$", "$|A| = 0 \\implies \\text{no unique solution}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Matrices short-notes revision take?", "a": "About 15 minutes. Six sections cover matrix algebra, transpose, symmetric/skew-symmetric matrices, special matrices, adjoint/inverse, and systems of linear equations." },
+    { "q": "Do these notes include the adjoint-inverse relation?", "a": "Yes. A(adj A) = |A|I and A⁻¹ = adj(A)/|A| are covered in the fifth section." }
+  ]
+}
