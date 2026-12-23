@@ -24,21 +24,21 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <% const CONTENT_PAIRS = [['formulas','formula-sheet','Formula Sheet'],['shortnotes','short-notes','Short Notes'],['pyq','pyq','PYQs']]; %>
       <% chapters.forEach(function (c) { %>
-        <a href="/jee/<%= subject %>/<%= c.slug %>" class="card p-5 group">
+        <div class="card p-5 group">
           <div class="flex justify-between mb-3">
             <span class="ch-rail"><%= c.num || '' %></span>
             <span class="ch-rail text-ink-muted"><%= c.readTime || '' %></span>
           </div>
           <p class="text-lg font-bold mb-1.5"><%= c.title %></p>
           <p class="text-sm text-ink-muted flex-1"><%= c.blurb || c.metaDescription || '' %></p>
-          <span class="text-primary text-xs font-semibold mt-3 inline-block flex items-center gap-2"><%= c.title %> notes &rarr;</span>
+          <a href="/jee/<%= subject %>/<%= c.slug %>" class="text-primary text-xs font-semibold mt-3 inline-block flex items-center gap-2"><%= c.title %> notes &rarr;</a>
           <% var avail = c.contentAvail || {}; %>
           <% CONTENT_PAIRS.forEach(function(pair){ %>
             <% if (avail[pair[0]]) { %>
             <a href="/jee/<%= subject %>/<%= c.slug %>/<%= pair[1] %>" class="text-[10px] text-ink-tertiary hover:text-primary mt-1 inline-block flex items-center gap-1"><%= pair[2] %></a>
             <% } %>
           <% }); %>
-        </a>
+        </div>
       <% }); %>
     </div>
   </main>
