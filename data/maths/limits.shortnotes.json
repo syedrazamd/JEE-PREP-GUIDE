@@ -1,0 +1,51 @@
+{
+  "chapter": "limits",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "sections": [
+    {
+      "heading": "Basics & Algebra of Limits",
+      "points": [
+        "A limit describes the value a function approaches as the input approaches some point; written as lim_{x→a} f(x) = L.",
+        "A limit exists only if the left-hand limit equals the right-hand limit: lim_{x→a⁻} f(x) = lim_{x→a⁺} f(x) = L.",
+        "Algebra of limits: sum, difference, product, quotient (denominator non-zero) and constant multiple rules apply to limits.",
+        "Standard algebraic limit: lim_{x→a} (xⁿ − aⁿ)/(x − a) = n·aⁿ⁻¹, used frequently in JEE problems."
+      ],
+      "formulas": ["$\\lim_{x \\to a} \\frac{x^n - a^n}{x - a} = n\\cdot a^{n-1}$"]
+    },
+    {
+      "heading": "Trigonometric Limits",
+      "points": [
+        "Standard trigonometric limits: lim_{x→0} sin x/x = 1, lim_{x→0} tan x/x = 1, lim_{x→0} (1 − cos x)/x² = 1/2.",
+        "If the angle in the numerator does not match the denominator, manipulate it to create the matching angle, e.g. sin 3x/tan 5x = (3/5)(sin 3x/3x)(5x/tan 5x).",
+        "For x → a (a ≠ 0), substitute x = a + h so that h → 0, converting the limit into a standard form at zero.",
+        "Trigonometric limits often appear disguised; always reduce them to one of the standard forms before evaluating."
+      ],
+      "formulas": ["$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$", "$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$", "$\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$"]
+    },
+    {
+      "heading": "Exponential & Logarithmic Limits",
+      "points": [
+        "Standard exponential limits: lim_{x→0} (e^x − 1)/x = 1 and lim_{x→0} (a^x − 1)/x = ln(a).",
+        "Standard logarithmic limit: lim_{x→0} ln(1 + x)/x = 1, useful when a logarithm appears in the numerator.",
+        "When coefficients are present, match them: lim_{x→0} (e^{3x} − 1)/x = 3·lim_{x→0} (e^{3x} − 1)/(3x) = 3.",
+        "Exponential and logarithmic limits are often combined with algebra in JEE numerical-value questions."
+      ],
+      "formulas": ["$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$", "$\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1$"]
+    },
+    {
+      "heading": "L'Hopital's Rule & Indeterminate Forms",
+      "points": [
+        "L'Hôpital's rule applies to 0/0 and ∞/∞ forms: lim f(x)/g(x) = lim f'(x)/g'(x), differentiating numerator and denominator separately.",
+        "Never apply L'Hôpital's rule unless the form is truly 0/0 or ∞/∞; otherwise the result is invalid.",
+        "Indeterminate forms 1^∞, 0^0 and ∞^0 are handled by taking logarithms: let y = f(x)^{g(x)}, then ln y = g(x)·ln(f(x)).",
+        "The 1^∞ shortcut gives lim [f(x)]^{g(x)} = e^{lim g(x)(f(x) − 1)} when f(x) → 1 and g(x) → ∞."
+      ],
+      "formulas": ["$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$", "$\\lim_{x \\to a} [f(x)]^{g(x)} = e^{\\lim_{x \\to a} g(x)(f(x)-1)}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Limits short-notes revision take?", "a": "About 15 minutes. Four sections cover the definition and algebra of limits, trigonometric limits, exponential and logarithmic limits, and L'Hôpital's rule." },
+    { "q": "Do these notes include L'Hôpital's rule?", "a": "Yes. L'Hôpital's rule and the conditions under which it applies are covered in the last section, together with the 1^∞ shortcut." }
+  ]
+}
