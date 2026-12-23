@@ -4,6 +4,94 @@ const path = require('path');
 const ejs = require('ejs');
 const { renderMath, mathTotal } = require('./render-math');
 const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./seo-helpers');
+// phase-1 content gate: validates data/*/*.formulas.json, *.shortnotes.json,
+// *.pyq.json on require; exits(1) with [CONTENT-ERROR] lines on any problem.
+const contentGate = require('./validate-content');
+
+// phase-1: map of "subject/slug" -> { formulas, shortnotes, pyq } for the
+// content JSON files that exist on disk (drives tabs, pages, sitemap, hubs).
+const contentMap = {};
+for (const cf of contentGate.findContentFiles()) {
+  if (cf.invalid) continue; // never render .INVALID.json test fixtures
+  const key = cf.subject + '/' + cf.slug;
+  if (!contentMap[key]) contentMap[key] = {};
+  contentMap[key][cf.type] = true;
+}
+
+// phase-1: evergreen titles, meta descriptions and keywords for the content pages.
+// Titles/meta carry NO year (evergreen). Meta is one sentence, 140-160 chars.
+const CONTENT_TYPES = {
+  formulas: { view: 'formula-sheet', suffix: 'formula-sheet', pageKind: 'formula' },
+  shortnotes: { view: 'short-notes', suffix: 'short-notes', pageKind: 'shortnotes' },
+  pyq: { view: 'pyq', suffix: 'pyq', pageKind: 'pyq' }
+};
+function contentTitle(type, ct) {
+  if (type === 'formulas') return ct + ' Formula Sheet — All JEE Formulas with When to Use Them';
+  if (type === 'shortnotes') return ct + ' Short Notes — 15-Minute JEE Revision';
+  return ct + ' PYQs & Practice Questions with Solutions — JEE Main & Advanced';
+}
+function contentMeta(type, ct) {
+  if (type === 'formulas') return 'Free ' + ct + ' formula sheet for JEE Main & Advanced — every key formula grouped by topic, each with a when-to-use note for fast exam revision.';
+  if (type === 'shortnotes') return 'Free ' + ct + ' short notes for JEE — key concepts, formulas and exam tips condensed into a 15-minute revision you can use right before the exam.';
+  return 'Free ' + ct + ' PYQs and practice questions with step-by-step solutions for JEE Main & Advanced — attempt topic-wise questions and check answers.';
+}
+function contentKeywords(type, ct, chapterData) {
+  const base = String((chapterData && chapterData.keywords) || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 5);
+  let prefix;
+  if (type === 'formulas') prefix = [ct + ' formula sheet', ct + ' formulas JEE', ct + ' formula list'];
+  else if (type === 'shortnotes') prefix = [ct + ' short notes', ct + ' revision notes JEE', ct + ' quick revision'];
+  else prefix = [ct + ' PYQs', ct + ' practice questions', ct + ' questions with solutions'];
+  return prefix.concat(base).join(', ');
+}
+// Strip KaTeX/HTML to plain text for Quiz schema (schema.org requires plain strings).
+function stripToPlain(html) {
+  if (!html) return '';
+  return String(html)
+    .replace(/\\\(|\\\)|\\\[|\\\]|\\\$/g, '')
+    .replace(/\$/g, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// phase-1 hub types: type -> { suffix (URL segment), label (display) }
+const HUB_TYPES = [
+  { type: 'formulas', suffix: 'formula-sheets', label: 'Formula Sheets' },
+  { type: 'shortnotes', suffix: 'short-notes', label: 'Short Notes' },
+  { type: 'pyq', suffix: 'pyq', label: 'PYQs' }
+];
+function subjLabel(s) { if (!s) return ''; return s === 'maths' ? 'Mathematics' : (s.charAt(0).toUpperCase() + s.slice(1)); }
+function hubTitle(ht, subject) {
+  const all = ' — All Chapters | Physics, Chemistry, Maths';
+  if (!subject) return 'JEE ' + ht.label + all;
+  return 'JEE ' + subjLabel(subject) + ' ' + ht.label;
+}
+function hubMeta(ht, subject, count) {
+  const what = ht.label.toLowerCase();
+  const who = subject ? subjLabel(subject) + ' chapters' : 'Physics, Chemistry and Maths';
+  return count + ' JEE ' + who + ' ' + what + ' — free chapter-wise ' + what + ' for JEE Main & Advanced.';
+}
+function hubKeywords(ht, subject) {
+  const base = ['JEE', ht.label, subjLabel(subject || 'all'), 'jee ' + (subject || 'all chapters')];
+  return base.join(', ');
+}
+// Render the LaTeX fields of a content JSON in place (build-time KaTeX only).
+function renderContentMath(d, type) {
+  if (type === 'formulas') {
+    (d.groups || []).forEach(g => (g.formulas || []).forEach(f => { f.rendered = renderMath('\\[' + f.latex + '\\]'); }));
+  } else if (type === 'shortnotes') {
+    (d.sections || []).forEach(s => { s.renderedFormulas = (s.formulas || []).map(x => renderMath(x)); });
+  } else if (type === 'pyq') {
+    (d.questions || []).forEach(q => {
+      q.rQuestion = renderMath(q.question);
+      q.rOptions = (q.options || []).map(o => renderMath(o));
+      q.rSolution = renderMath(q.solution);
+      q.plainQuestion = stripToPlain(q.question);
+      q.plainOptions = (q.options || []).map(stripToPlain);
+      q.plainSolution = stripToPlain(q.solution);
+    });
+  }
+}
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -103,8 +191,15 @@ function buildPages() {
   for (const subject of Object.keys(chapters)) {
     const idx = path.join(ROOT, 'data', subject, 'index.json');
     const indexData = fs.existsSync(idx) ? require(idx) : null;
+    // phase-1: pre-compute which content pages exist for each chapter (single
+    // source of truth — same map that drives pages, tabs and hubs).
+    // phase-1: attach content availability to each chapter (single source of
+    // truth — same map that drives pages, tabs and hubs).
+    const chaptersWithContent = chapters[subject].map(function (c) {
+      return Object.assign({}, c, { contentAvail: contentMap[subject + '/' + c.slug] || {} });
+    });
     writePage('/jee/' + subject, render('subject', {
-      subject, chapters: chapters[subject], indexData, site, currentPath: '/jee/' + subject
+      subject, chapters: chaptersWithContent, indexData, site, currentPath: '/jee/' + subject
     }));
     addRedirect('/jee/' + subject + '/index.html', '/jee/' + subject);
     addRedirect('/JEE/' + subject.toUpperCase(), '/jee/' + subject);
@@ -116,13 +211,83 @@ function buildPages() {
       const heroMedia = extractHeroMedia(data.sections, c.slug, subject);
       const relations = getChapterRelations(subject, c.slug, chapters);
       const p = '/jee/' + subject + '/' + c.slug;
+      const contentAvail = contentMap[subject + '/' + c.slug] || {};
       writePage(p, render('chapter', {
-        data, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS, currentPath: p
+        data, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS, currentPath: p,
+        chapterTabs: { base: p, available: contentAvail }
       }));
+      // phase-1 content pages: formula-sheet / short-notes / pyq (only if the
+      // JSON file exists and passed validation).
+      const ct = (data.hero && data.hero.heading) || c.title;
+      for (const type of ['formulas', 'shortnotes', 'pyq']) {
+        if (!contentAvail[type]) continue;
+        const meta = CONTENT_TYPES[type];
+        const cdata = require(`../data/${subject}/${c.slug}.${type}.json`);
+        renderContentMath(cdata, type);
+        const url = p + '/' + meta.suffix;
+        const iso = (cdata.updated || '') + 'T00:00:00+05:30';
+        writePage(url, render(meta.view, {
+          data: cdata, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS,
+          currentPath: url, subject, chapter: c.slug, chapterTitle: ct,
+          pageKind: meta.pageKind,
+          title: contentTitle(type, ct),
+          metaDescription: contentMeta(type, ct),
+          keywords: contentKeywords(type, ct, data),
+          canonical: url,
+          faqs: cdata.faqs || [],
+          publishedTime: iso, modifiedTime: iso,
+          chapterTabs: { base: p, available: contentAvail }
+        }));
+      }
       const UP = subject.toUpperCase();
       addRedirect(`/JEE/${UP}/${c.slug}.html`, p);
       addRedirect(`/JEE/${UP}/${c.slug}`, p);
     }
+  }
+
+  // phase-1 hubs: master + per-subject, only when >=1 item exists.
+  for (const ht of HUB_TYPES) {
+    // per-subject hubs
+    for (const subject of Object.keys(chapters)) {
+      const items = chapters[subject]
+        .filter(function (c) { return contentMap[subject + '/' + c.slug] && contentMap[subject + '/' + c.slug][ht.type]; })
+        .map(function (c) { return { subject: subject, slug: c.slug, title: c.title, url: '/jee/' + subject + '/' + c.slug + '/' + CONTENT_TYPES[ht.type].suffix }; });
+      if (items.length === 0) continue;
+      const hubUrl = '/jee/' + subject + '/' + ht.suffix;
+      writePage(hubUrl, render('hub', {
+        data: { sections: [], faqs: [] }, site, subject: subject, chapter: '',
+        pageKind: 'hub',
+        title: hubTitle(ht, subject),
+        metaDescription: hubMeta(ht, subject, items.length),
+        keywords: hubKeywords(ht, subject),
+        canonical: hubUrl,
+        currentPath: hubUrl,
+        hubItems: items, hubLabel: ht.label, hubSubject: subject,
+        faqs: [], publishedTime: '', modifiedTime: ''
+      }));
+    }
+    // master hub (all subjects)
+    const allItems = [];
+    for (const subject of Object.keys(chapters)) {
+      for (const c of chapters[subject]) {
+        if (contentMap[subject + '/' + c.slug] && contentMap[subject + '/' + c.slug][ht.type]) {
+          allItems.push({ subject: subject, slug: c.slug, title: c.title, url: '/jee/' + subject + '/' + c.slug + '/' + CONTENT_TYPES[ht.type].suffix });
+        }
+      }
+    }
+    if (allItems.length === 0) continue;
+    const hubUrl = '/' + ht.suffix;
+    writePage(hubUrl, render('hub', {
+      data: { sections: [], faqs: [] }, site, subject: '', chapter: '',
+      pageKind: 'hub',
+      title: hubTitle(ht, null),
+      metaDescription: hubMeta(ht, null, allItems.length),
+      keywords: hubKeywords(ht, null),
+      canonical: hubUrl,
+      currentPath: hubUrl,
+      hubItems: allItems, hubLabel: ht.label, hubSubject: null,
+      faqs: [], publishedTime: '', modifiedTime: ''
+    }));
   }
 }
 

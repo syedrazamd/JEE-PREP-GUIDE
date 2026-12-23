@@ -5,6 +5,7 @@ const DIST = path.join(ROOT, 'dist');
 const site = require('../data/site.json');
 const chapters = require('../data/chapters.json');
 const blog = require('../data/blog.json');
+const contentGate = require('./validate-content');
 const BASE = site.url.replace(/\/$/, '');
 const LEGAL = ['about-us','contact-us','privacy-policy','terms-and-conditions'];
 
@@ -16,6 +17,21 @@ Object.keys(chapters).forEach(sub => {
   expected.add('/jee/' + sub);
   chapters[sub].forEach(c => expected.add('/jee/' + sub + '/' + c.slug));
 });
+// phase-1 content pages (formula-sheet / short-notes / pyq), data-driven.
+const CONTENT_SUFFIX = { formulas: 'formula-sheet', shortnotes: 'short-notes', pyq: 'pyq' };
+for (const cf of contentGate.findContentFiles()) {
+  if (cf.invalid) continue;
+  expected.add('/jee/' + cf.subject + '/' + cf.slug + '/' + CONTENT_SUFFIX[cf.type]);
+}
+// phase-1 hub pages (must mirror build-ssg.js generation).
+const HUB_SUFFIX = { formulas: 'formula-sheets', shortnotes: 'short-notes', pyq: 'pyq' };
+const contentFiles = contentGate.findContentFiles().filter(function (cf) { return !cf.invalid; });
+for (const [type, suffix] of Object.entries(HUB_SUFFIX)) {
+  if (contentFiles.some(function (cf) { return cf.type === type; })) expected.add('/' + suffix);
+  for (const subject of Object.keys(chapters)) {
+    if (contentFiles.some(function (cf) { return cf.subject === subject && cf.type === type; })) expected.add('/jee/' + subject + '/' + suffix);
+  }
+}
 
 const errors = [];
 const err = m => errors.push(m);

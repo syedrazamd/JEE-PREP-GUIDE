@@ -99,6 +99,20 @@
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub) %> }<%
       _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+    } else if (_pk === 'formula' || _pk === 'shortnotes' || _pk === 'pyq') { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub) %> }<%
+      _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>, "item": <%- JSON.stringify(siteBase + '/jee/' + _sub + '/' + locals.chapter) %> }<%
+      _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_pk === 'formula' ? 'Formula Sheet' : (_pk === 'shortnotes' ? 'Short Notes' : 'PYQs')) %>, "item": <%- JSON.stringify(canon) %> }<%
+    } else if (_pk === 'hub') {
+      if (locals.hubSubject) { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubSubject === 'maths' ? 'Mathematics' : (locals.hubSubject.charAt(0).toUpperCase() + locals.hubSubject.slice(1))) %>, "item": <%- JSON.stringify(siteBase + '/jee/' + locals.hubSubject) %> }<%
+        _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubLabel || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+      } else { _pos++; %>,
+    { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(locals.hubLabel || '') %>, "item": <%- JSON.stringify(canon) %> }<%
+      }
     } else if (_isSubject) { _pos++; %>,
     { "@type": "ListItem", "position": <%= _pos %>, "name": <%- JSON.stringify(_sub === 'maths' ? 'Mathematics' : (_sub.charAt(0).toUpperCase() + _sub.slice(1))) %>, "item": <%- JSON.stringify(canon) %> }<%
     } else if (_pk === 'blog') { _pos++; %>,
@@ -209,6 +223,59 @@
   "isAccessibleForFree": true
 }
 </script>
+<% } else if (locals.pageKind === 'formula' || locals.pageKind === 'shortnotes' || locals.pageKind === 'pyq') { %>
+<!-- Article & LearningResource Schema (formula sheet / short notes / PYQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "headline": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "image": <%- JSON.stringify(ogImage) %>,
+  "author": { "@type": "Organization", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase) %> },
+  "publisher": { "@type": "Organization", "name": "JEE Prep Guide", "logo": { "@type": "ImageObject", "url": <%- JSON.stringify(siteBase + '/logo-header.webp') %> } },
+  "datePublished": <%- JSON.stringify(pubTime) %>,
+  "dateModified": <%- JSON.stringify(modTime) %>,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": <%- JSON.stringify(canon) %> },
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "articleSection": <%- JSON.stringify(locals.subject || '') %>,
+  "keywords": <%- JSON.stringify(locals.keywords || '') %>,
+  "teaches": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %>,
+  "educationalLevel": "JEE Main & Advanced (Class 11-12)",
+  "educationalUse": "Exam Preparation",
+  "learningResourceType": <%- JSON.stringify(locals.pageKind === 'formula' ? 'Formula Sheet' : (locals.pageKind === 'shortnotes' ? 'Study Notes' : 'Practice Questions')) %>,
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true
+}
+</script>
+<% } else if (locals.pageKind === 'hub') { %>
+<!-- Hub CollectionPage + ItemList Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "description": <%- JSON.stringify(locals.metaDescription || '') %>,
+  "url": <%- JSON.stringify(canon) %>,
+  "inLanguage": "en-IN",
+  "isPartOf": { "@type": "WebSite", "name": "JEE Prep Guide", "url": <%- JSON.stringify(siteBase + '/') %> },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": <%= (locals.hubItems || []).length %>,
+    "itemListElement": [
+      <% (locals.hubItems || []).forEach(function (it, i) { %>
+      {
+        "@type": "ListItem",
+        "position": <%= i + 1 %>,
+        "name": <%- JSON.stringify(it.title) %>,
+        "url": <%- JSON.stringify(siteBase + it.url) %>
+      }<%= i < (locals.hubItems || []).length - 1 ? ',' : '' %>
+      <% }); %>
+    ]
+  }
+}
+</script>
 <% } else { %>
 <!-- Article & LearningResource Schema -->
 <script type="application/ld+json">
@@ -249,6 +316,25 @@
   ]
 }
 </script>
+<% } %>
+<!-- Quiz schema (Practice Problems rich result) — PYQ pages only, >=3 MCQ questions -->
+<% if (locals.pageKind === 'pyq') { %>
+<% var _mcq = ((locals.data && locals.data.questions) || []).filter(function (q) { return q.options && q.options.length; }); %>
+<% if (_mcq.length >= 3) { %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": <%- JSON.stringify(locals.title || '') %>,
+  "about": { "@type": "Thing", "name": <%- JSON.stringify(locals.chapterTitle || locals.chapter || '') %> },
+  "hasPart": [
+    <% _mcq.forEach(function (q, i) { %>
+    { "@type": "Question", "eduQuestionType": "Multiple choice", "text": <%- JSON.stringify(q.plainQuestion) %>, "suggestedAnswer": [ <% q.plainOptions.forEach(function (o, oi) { %> { "@type": "Answer", "text": <%- JSON.stringify(o) %> }<%= oi < q.plainOptions.length - 1 ? ',' : '' %> <% }); %>], "acceptedAnswer": { "@type": "Answer", "text": <%- JSON.stringify(q.plainOptions['ABCD'.indexOf(String(q.answer || '').toUpperCase().trim())] || '') %> } }<%= i < _mcq.length - 1 ? ',' : '' %>
+    <% }); %>
+  ]
+}
+</script>
+<% } %>
 <% } %>
 <!-- Google Analytics - deferred -->
 <script>

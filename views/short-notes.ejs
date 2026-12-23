@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: title,
+  metaDescription: metaDescription,
+  keywords: keywords,
+  canonical: canonical,
+  siteUrl: site.url,
+  subject: subject,
+  chapter: chapter,
+  chapterTitle: chapterTitle,
+  pageKind: 'shortnotes',
+  faqs: faqs,
+  currentPath: currentPath,
+  publishedTime: publishedTime,
+  modifiedTime: modifiedTime,
+  ogImage: locals.heroMedia && locals.heroMedia.ogImage,
+  ogImageWidth: locals.heroMedia && locals.heroMedia.ogImageWidth,
+  ogImageHeight: locals.heroMedia && locals.heroMedia.ogImageHeight,
+  heroMobileImage: locals.heroMedia && locals.heroMedia.heroMobileImage,
+  heroDesktopImage: locals.heroMedia && locals.heroMedia.heroDesktopImage
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+<div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+<%- include("partials/navbar") %>
+
+<!-- Breadcrumb Navigation -->
+<nav class="bg-canvas py-3 border-b border-hairline" aria-label="Breadcrumb">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center flex-wrap gap-2 text-sm">
+      <li><a href="/" class="text-primary hover:underline">Home</a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><a href="/jee/<%= subject %>" class="text-primary hover:underline"><%= subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1)) %></a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><a href="/jee/<%= subject %>/<%= chapter %>" class="text-primary hover:underline"><%= chapterTitle %></a></li>
+      <li class="text-ink-subtle" aria-hidden="true">/</li>
+      <li><span class="text-ink-muted font-semibold" aria-current="page">Short Notes</span></li>
+    </ol>
+  </div>
+</nav>
+
+<%- include("partials/chapter-tabs", { base: locals.chapterTabs.base, active: "shortnotes", available: locals.chapterTabs.available || {} }) %>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main>
+    <header class="mb-10 max-w-3xl">
+      <p class="pill mb-4"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span><%= subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1)) %> · Short Notes</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"><%= chapterTitle %> Short Notes</h1>
+      <p class="text-lg text-ink-muted">A 15-minute revision of <%= chapterTitle %> — the key concepts, formulas and exam tips, condensed into bullet points you can read right before the test. Free.</p>
+    </header>
+
+    <% data.sections.forEach(function (s, si) { %>
+    <section class="mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-6 pb-3 border-b border-hairline"><span class="text-primary mr-3"><%= si + 1 %>.</span><%= s.heading %></h2>
+      <ul class="space-y-3 max-w-3xl">
+        <% s.points.forEach(function (p) { %>
+        <li class="flex gap-3 text-lg text-ink-muted leading-relaxed">
+          <span class="text-primary flex-shrink-0 mt-1" aria-hidden="true">▸</span>
+          <span><%= p %></span>
+        </li>
+        <% }); %>
+      </ul>
+      <% if (s.renderedFormulas && s.renderedFormulas.length) { %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 max-w-3xl">
+        <% s.renderedFormulas.forEach(function (fm) { %>
+        <div class="card p-5 border border-hairline rounded-xl bg-surface-1 math-display overflow-x-auto"><%- fm %></div>
+        <% }); %>
+      </div>
+      <% } %>
+    </section>
+    <% }); %>
+
+    <p class="text-sm text-ink-tertiary">Last updated: <%= modifiedTime ? modifiedTime.slice(0, 10) : '' %>. For full derivations and solved examples, see the <a href="/jee/<%= subject %>/<%= chapter %>" class="text-primary hover:underline"><%= chapterTitle %> notes</a>.</p>
+  </main>
+</div>
+
+<!-- FAQ -->
+<% if (faqs && faqs.length) { %>
+<section id="faq" class="py-16 bg-canvas border-t border-hairline">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="ch-rail mb-2">&gt; FAQ</p>
+    <h2 class="text-3xl font-extrabold mb-8">Frequently Asked Questions — <%= chapterTitle %> Short Notes</h2>
+    <div class="space-y-3">
+      <% faqs.forEach(function (f, i) { %>
+        <details class="faq-item group border border-hairline rounded-lg bg-surface-1 overflow-hidden"<%= i === 0 ? ' open' : '' %>>
+          <summary class="flex items-center justify-between cursor-pointer list-none px-5 py-4 text-lg font-bold text-ink hover:bg-surface-2 transition select-none">
+            <span><%= f.q %></span>
+            <svg class="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5"><%- f.a %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Internal Linking: Prev/Next & Related Chapters -->
+<% if (locals.relations) { %>
+<section id="related-chapters" class="py-14 bg-surface-1 border-t border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <% if (relations.prev || relations.next) { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <% if (relations.prev) { %>
+      <a href="/jee/<%= relations.prev.subject %>/<%= relations.prev.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between">
+        <span class="ch-rail text-ink-subtle mb-2">&larr; PREVIOUS CHAPTER</span>
+        <span class="text-lg font-bold text-ink"><%= relations.prev.title %> Notes &amp; PYQs</span>
+      </a>
+      <% } else { %>
+      <a href="/jee/<%= subject %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between">
+        <span class="ch-rail text-ink-subtle mb-2">&larr; SUBJECT INDEX</span>
+        <span class="text-lg font-bold text-ink">All JEE <%= relations.subjectLabel %> Chapters</span>
+      </a>
+      <% } %>
+      <% if (relations.next) { %>
+      <a href="/jee/<%= relations.next.subject %>/<%= relations.next.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between md:text-right">
+        <span class="ch-rail text-ink-subtle mb-2">NEXT CHAPTER &rarr;</span>
+        <span class="text-lg font-bold text-ink"><%= relations.next.title %> Notes &amp; PYQs</span>
+      </a>
+      <% } else { %>
+      <a href="/jee/<%= subject %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col justify-between md:text-right">
+        <span class="ch-rail text-ink-subtle mb-2">ALL CHAPTERS &rarr;</span>
+        <span class="text-lg font-bold text-ink">Explore All JEE <%= relations.subjectLabel %> Notes</span>
+      </a>
+      <% } %>
+    </div>
+    <% } %>
+    <div class="mb-10">
+      <p class="ch-rail mb-2">&gt; CONTINUE STUDYING</p>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Related Chapters &amp; Prerequisites</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% (relations.related || []).forEach(function (rc) { %>
+        <a href="/jee/<%= rc.subject %>/<%= rc.slug %>" class="card p-5 border border-hairline rounded-xl bg-canvas hover:border-primary transition flex flex-col">
+          <div class="flex justify-between mb-2">
+            <span class="ch-rail text-primary"><%= rc.subject.toUpperCase() %><%= rc.num ? ' · ' + rc.num : '' %></span>
+            <span class="ch-rail text-ink-muted"><%= rc.readTime || 'JEE Notes' %></span>
+          </div>
+          <p class="text-lg font-bold text-ink mb-1"><%= rc.title %></p>
+          <p class="text-sm text-ink-muted flex-1"><%= rc.blurb %></p>
+          <span class="text-primary text-xs font-semibold mt-3 inline-block">Read <%= rc.title %> notes &amp; PYQs &rarr;</span>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include("partials/footer") %>
+
+<button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 z-50 rounded-full border border-hairline-strong bg-surface-2 text-ink opacity-0 pointer-events-none transition-opacity" aria-label="Scroll to top">
+  <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<%- include("partials/scripts") %>
+</body>
+</html>

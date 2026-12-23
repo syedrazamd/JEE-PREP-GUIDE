@@ -15,6 +15,12 @@
                        class="<%= (locals.currentPath === item.href) ? 'text-primary font-bold' : 'text-ink-muted hover:text-ink transition' %>"
                        <%= (locals.currentPath === item.href) ? 'aria-current="page"' : '' %>><%= item.label %></a>
                 <% }); %>
+                <a href="/formula-sheets"
+                   class="<%= (locals.currentPath === '/formula-sheets') ? 'text-primary font-bold' : 'text-ink-muted hover:text-ink transition' %>"
+                   <%= (locals.currentPath === '/formula-sheets') ? 'aria-current="page"' : '' %>>Formula Sheets</a>
+                <a href="/pyq"
+                   class="<%= (locals.currentPath === '/pyq') ? 'text-primary font-bold' : 'text-ink-muted hover:text-ink transition' %>"
+                   <%= (locals.currentPath === '/pyq') ? 'aria-current="page"' : '' %>>PYQs</a>
             </div>
 
             <button class="md:hidden text-ink-muted p-2 -mr-2" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" id="menuBtn">
@@ -29,6 +35,8 @@
                 <% site.nav.forEach(function(item){ %>
                     <a href="<%= item.href %>" class="text-ink-muted hover:text-primary"><%= item.label %></a>
                 <% }); %>
+                <a href="/formula-sheets" class="text-ink-muted hover:text-primary">Formula Sheets</a>
+                <a href="/pyq" class="text-ink-muted hover:text-primary">PYQs</a>
             </nav>
         </div>
     </nav>

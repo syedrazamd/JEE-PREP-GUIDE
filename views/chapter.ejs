@@ -45,6 +45,10 @@
   </div>
 </nav>
 
+<% if (locals.chapterTabs && locals.chapterTabs.base) { %>
+<%- include("partials/chapter-tabs", { base: locals.chapterTabs.base, active: "notes", available: locals.chapterTabs.available || {} }) %>
+<% } %>
+
 <!-- Hero -->
 <section id="hero" class="hero-canvas text-ink py-16 md:py-24 relative">
   <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>

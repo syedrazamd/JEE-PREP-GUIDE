@@ -1,0 +1,35 @@
+<%
+  // chapter-tabs partial — pill tab bar linking a chapter's Notes / Short Notes /
+  // Formula Sheet / PYQs pages.
+  // Locals: base (chapter URL), active (notes|shortnotes|formulas|pyq),
+  //         available ({ shortnotes, formulas, pyq } booleans).
+  // Renders nothing when `base` is missing, so templates that do not pass these
+  // locals are unaffected.
+  var tabsBase = locals.base || '';
+  var tabsActive = locals.active || 'notes';
+  var tabsAvail = locals.available || {};
+  function tabsCls(name) {
+    return 'nav-link px-4 py-2 rounded-full transition font-medium ' +
+      (tabsActive === name
+        ? 'bg-primary text-white font-bold'
+        : 'bg-surface-3 text-ink-muted hover:bg-primary hover:text-white');
+  }
+%>
+<% if (tabsBase) { %>
+<section class="bg-surface-1 py-4 border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap gap-2 text-sm" aria-label="Chapter study pages">
+      <a href="<%= tabsBase %>" class="<%= tabsCls('notes') %>"<%= tabsActive === 'notes' ? ' aria-current="page"' : '' %>>📖 Notes</a>
+      <% if (tabsAvail.shortnotes) { %>
+      <a href="<%= tabsBase %>/short-notes" class="<%= tabsCls('shortnotes') %>"<%= tabsActive === 'shortnotes' ? ' aria-current="page"' : '' %>>⚡ Short Notes</a>
+      <% } %>
+      <% if (tabsAvail.formulas) { %>
+      <a href="<%= tabsBase %>/formula-sheet" class="<%= tabsCls('formulas') %>"<%= tabsActive === 'formulas' ? ' aria-current="page"' : '' %>>🧮 Formula Sheet</a>
+      <% } %>
+      <% if (tabsAvail.pyq) { %>
+      <a href="<%= tabsBase %>/pyq" class="<%= tabsCls('pyq') %>"<%= tabsActive === 'pyq' ? ' aria-current="page"' : '' %>>📝 PYQs</a>
+      <% } %>
+    </nav>
+  </div>
+</section>
+<% } %>
