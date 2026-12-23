@@ -1,0 +1,77 @@
+{
+  "chapter": "continuity-and-differentiability",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "questions": [
+    {
+      "id": "math-contdiff-p01",
+      "exam": "Practice",
+      "topic": "continuity",
+      "question": "The function f(x) = |x| at x = 0 is:",
+      "options": ["continuous but not differentiable", "discontinuous", "differentiable but not continuous", "neither continuous nor differentiable"],
+      "answer": "A",
+      "solution": "Step 1: Continuity: LHL = limₓ→₀⁻ |x| = limₓ→₀⁻ (−x) = 0; RHL = limₓ→₀⁺ |x| = limₓ→₀⁺ x = 0; f(0) = 0. Since LHL = RHL = f(0), f is continuous at x = 0. Step 2: Differentiability: LHD = limₕ→₀ [(0−h) − 0]/(−h) = limₕ→₀ (−h)/(−h) = 1... wait, for x < 0, f(x) = −x, so f(−h) = −(−h) = h. LHD = limₕ→₀ [f(−h) − f(0)]/(−h) = limₕ→₀ [h − 0]/(−h) = −1. RHD = limₕ→₀ [f(h) − f(0)]/h = limₕ→₀ [h − 0]/h = 1. Since LHD (−1) ≠ RHD (1), f is not differentiable at x = 0."
+    },
+    {
+      "id": "math-contdiff-p02",
+      "exam": "Practice",
+      "topic": "inverse trig derivatives",
+      "question": "d/dx(sin⁻¹x) =:",
+      "options": ["$\\frac{1}{\\sqrt{1-x^2}}$", "$-\\frac{1}{\\sqrt{1-x^2}}$", "$\\frac{1}{1+x^2}$", "$-\\frac{1}{1+x^2}$"],
+      "answer": "A",
+      "solution": "Step 1: Standard derivative: d/dx(sin⁻¹x) = 1/√(1−x²), valid for x ∈ (−1, 1). Step 2: This is a standard result derived from implicit differentiation: if y = sin⁻¹x, then sin y = x, so cos y · dy/dx = 1, hence dy/dx = 1/cos y = 1/√(1−sin²y) = 1/√(1−x²)."
+    },
+    {
+      "id": "math-contdiff-p03",
+      "exam": "Practice",
+      "topic": "rolle's theorem",
+      "question": "Rolle's theorem states that if f is continuous on [a,b], differentiable on (a,b) and f(a) = f(b), then there exists c ∈ (a,b) such that:",
+      "options": ["$f'(c) = 0$", "$f'(c) = 1$", "$f(c) = 0$", "$f'(c) = f(a)$"],
+      "answer": "A",
+      "solution": "Step 1: Recall the statement of Rolle's theorem precisely. Step 2: The theorem guarantees the existence of at least one point c in the open interval (a,b) where the derivative vanishes: f'(c) = 0. Step 3: Geometrically, there is a point where the tangent is parallel to the x-axis."
+    },
+    {
+      "id": "math-contdiff-p04",
+      "exam": "Practice",
+      "topic": "lmvt",
+      "question": "Lagrange's Mean Value Theorem states that if f is continuous on [a,b] and differentiable on (a,b), then there exists c ∈ (a,b) such that:",
+      "options": ["$f'(c) = \\frac{f(b) - f(a)}{b - a}$", "$f'(c) = \\frac{f(b) + f(a)}{2}$", "$f'(c) = f(b) - f(a)$", "$f'(c) = 0$"],
+      "answer": "A",
+      "solution": "Step 1: Recall the statement of Lagrange's Mean Value Theorem. Step 2: The theorem states: f'(c) = [f(b) − f(a)]/(b − a) for some c ∈ (a,b). Step 3: Geometrically, there is a point where the tangent is parallel to the secant line joining (a, f(a)) and (b, f(b))."
+    },
+    {
+      "id": "math-contdiff-p05",
+      "exam": "Practice",
+      "topic": "taylor series",
+      "question": "The Maclaurin series of eˣ is:",
+      "options": ["$1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$", "$1 + x + x^2 + x^3 + \\cdots$", "$1 - x + \\frac{x^2}{2!} - \\cdots$", "$x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$"],
+      "answer": "A",
+      "solution": "Step 1: Maclaurin series is Taylor series about x = 0: f(x) = Σ f⁽ⁿ⁾(0)xⁿ/n!. Step 2: For f(x) = eˣ, all derivatives f⁽ⁿ⁾(x) = eˣ, so f⁽ⁿ⁾(0) = 1 for all n. Step 3: eˣ = 1 + x + x²/2! + x³/3! + x⁴/4! + … converges for all x."
+    },
+    {
+      "id": "math-contdiff-p06",
+      "exam": "Practice",
+      "topic": "continuity",
+      "question": "Examine the continuity of f(x) = |x| at x = 0.",
+      "solution": "Step 1: Check the three conditions for continuity at x = 0. Step 2: f(0) = |0| = 0, so f(0) is defined. Step 3: LHL = limₓ→₀⁻ |x| = limₓ→₀⁻ (−x) = 0. Step 4: RHL = limₓ→₀⁺ |x| = limₓ→₀⁺ x = 0. Step 5: Since LHL = RHL = f(0) = 0, f is continuous at x = 0. Note: f is continuous but not differentiable at x = 0 since LHD = −1 ≠ RHD = 1."
+    },
+    {
+      "id": "math-contdiff-p07",
+      "exam": "Practice",
+      "topic": "differentiability",
+      "question": "Examine the differentiability of f(x) = x² sin(1/x) for x ≠ 0 and f(0) = 0, at x = 0.",
+      "solution": "Step 1: Use the definition of derivative: f'(0) = limₕ→₀ [f(0+h) − f(0)]/h = limₕ→₀ [h² sin(1/h) − 0]/h = limₕ→₀ h sin(1/h). Step 2: Since −1 ≤ sin(1/h) ≤ 1, we have −|h| ≤ h sin(1/h) ≤ |h|. Step 3: As h → 0, both −|h| and |h| tend to 0, so by the squeeze theorem, limₕ→₀ h sin(1/h) = 0. Step 4: Hence f'(0) = 0 exists, so f is differentiable at x = 0 with f'(0) = 0."
+    },
+    {
+      "id": "math-contdiff-p08",
+      "exam": "Practice",
+      "topic": "lmvt",
+      "question": "Verify Lagrange's Mean Value Theorem for f(x) = x² on the interval [1, 3].",
+      "solution": "Step 1: f(x) = x² is a polynomial, hence continuous on [1,3] and differentiable on (1,3). Conditions of LMVT are satisfied. Step 2: Compute f(1) = 1² = 1 and f(3) = 3² = 9. Step 3: The theorem requires f'(c) = [f(3) − f(1)]/(3 − 1) = (9 − 1)/2 = 8/2 = 4. Step 4: f'(x) = 2x, so f'(c) = 2c. Step 5: Set 2c = 4, giving c = 2. Step 6: Since c = 2 lies in (1, 3), LMVT is verified."
+    }
+  ],
+  "faqs": [
+    { "q": "Are these Continuity & Differentiability questions based on a specific JEE shift?", "a": "No. They are practice questions modelled on the JEE Main pattern. Verified questions from an actual paper carry an exam, year and shift tag; these practice sets do not." },
+    { "q": "Which topic should I revise first for Continuity & Differentiability PYQs?", "a": "Rolle's theorem, LMVT and continuity of piecewise functions appear most frequently; all are covered by the questions here." }
+  ]
+}
