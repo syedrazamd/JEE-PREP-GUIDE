@@ -1,0 +1,55 @@
+{
+  "chapter": "continuity-and-differentiability",
+  "subject": "maths",
+  "updated": "2026-12-23",
+  "sections": [
+    {
+      "heading": "Continuity — Definition & Algebra",
+      "points": [
+        "A function f(x) is continuous at x = c if: (i) f(c) is defined, (ii) limₓ→c f(x) exists, (iii) limₓ→c f(x) = f(c).",
+        "Equivalently: LHL = RHL = f(c), i.e., limₓ→c⁻ f(x) = limₓ→c⁺ f(x) = f(c).",
+        "Algebra of continuous functions: sum, difference, product and quotient (denominator non-zero) of continuous functions are continuous.",
+        "Every polynomial function is continuous on ℝ; every rational function is continuous on its domain; sin x, cos x, eˣ, log x are continuous on their domains.",
+        "Modulus function |x| is continuous everywhere but not differentiable at x = 0."
+      ],
+      "formulas": ["$\\lim_{x \\to c} f(x) = f(c)$", "$\\text{LHL} = \\text{RHL} = f(c)$"]
+    },
+    {
+      "heading": "Differentiability — Definition & LHD/RHD",
+      "points": [
+        "Derivative at x = c: f'(c) = limₕ→₀ [f(c+h) − f(c)]/h, if the limit exists.",
+        "Left-hand derivative (LHD): f'(c⁻) = limₕ→₀ [f(c−h) − f(c)]/(−h); Right-hand derivative (RHD): f'(c⁺) = limₕ→₀ [f(c+h) − f(c)]/h.",
+        "f is differentiable at x = c iff LHD = RHD (both finite). Differentiability implies continuity, but continuity does not imply differentiability.",
+        "Points of non-differentiability: sharp corners (|x| at x=0), cusps, vertical tangents, discontinuities, GIF at integers.",
+        "Common non-differentiable points: |x| at x=0; [x] (GIF) at integers; tan x at odd multiples of π/2."
+      ],
+      "formulas": ["$f'(c) = \\lim_{h \\to 0} \\frac{f(c+h) - f(c)}{h}$", "$\\text{LHD} = \\text{RHD}$"]
+    },
+    {
+      "heading": "Methods of Differentiation",
+      "points": [
+        "Chain rule: d/dx[f(g(x))] = f'(g(x)) · g'(x).",
+        "Logarithmic differentiation: for y = f(x)ᵍ⁽ˣ⁾, take ln both sides: ln y = g(x) ln f(x), then differentiate: dy/dx = y[g'(x) ln f(x) + g(x) f'(x)/f(x)].",
+        "Derivatives of inverse trigonometric functions: d/dx(sin⁻¹x) = 1/√(1−x²), d/dx(cos⁻¹x) = −1/√(1−x²), d/dx(tan⁻¹x) = 1/(1+x²).",
+        "Derivatives of inverse trig functions are valid only in their domains: sin⁻¹x and cos⁻¹x on (−1, 1); tan⁻¹x on ℝ.",
+        "Parametric differentiation: if x = f(t), y = g(t), then dy/dx = (dy/dt)/(dx/dt) provided dx/dt ≠ 0."
+      ],
+      "formulas": ["$\\frac{d}{dx}(\\sin^{-1}x) = \\frac{1}{\\sqrt{1-x^2}}$", "$\\frac{d}{dx}(\\tan^{-1}x) = \\frac{1}{1+x^2}$"]
+    },
+    {
+      "heading": "Higher Order Derivatives & Mean Value Theorems",
+      "points": [
+        "Leibniz's theorem for nth derivative of a product: (uv)⁽ⁿ⁾ = Σⁿᵣ₌₀ ⁿCᵣ u⁽ⁿ⁻ʳ⁾ v⁽ʳ⁾.",
+        "Rolle's theorem: if f is continuous on [a,b], differentiable on (a,b) and f(a) = f(b), then ∃ c ∈ (a,b) such that f'(c) = 0.",
+        "Lagrange's Mean Value Theorem: if f is continuous on [a,b] and differentiable on (a,b), then ∃ c ∈ (a,b) such that f'(c) = [f(b) − f(a)]/(b − a).",
+        "Cauchy's Mean Value Theorem: if f and g are continuous on [a,b] and differentiable on (a,b) with g'(x) ≠ 0, then ∃ c ∈ (a,b) such that [f(b) − f(a)]/[g(b) − g(a)] = f'(c)/g'(c).",
+        "Taylor's theorem: f(x) = f(a) + f'(a)(x−a) + f''(a)(x−a)²/2! + … ; Maclaurin series is Taylor series about a = 0."
+      ],
+      "formulas": ["$f'(c) = \\frac{f(b) - f(a)}{b - a}$", "$(uv)^{(n)} = \\sum_{r=0}^{n} \\binom{n}{r} u^{(n-r)} v^{(r)}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Continuity & Differentiability short-notes revision take?", "a": "About 15 minutes. Five sections cover continuity definition and algebra, differentiability and LHD/RHD, differentiation methods, higher order derivatives and Leibniz's theorem, and the mean value theorems." },
+    { "q": "Do these notes include Rolle's theorem and LMVT?", "a": "Yes. Rolle's theorem, Lagrange's Mean Value Theorem and Cauchy's Mean Value Theorem are all covered in the last section with their conditions and formulas." }
+  ]
+}
