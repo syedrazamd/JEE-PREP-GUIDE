@@ -1,0 +1,55 @@
+{
+  "chapter": "binomial-theorem",
+  "subject": "maths",
+  "updated": "2026-12-25",
+  "sections": [
+    {
+      "heading": "Expansion & General Term",
+      "points": [
+        "Binomial theorem: (x + a)^n = ΣⁿCᵣ xⁿ⁻ʳ aʳ for positive integer n.",
+        "General term: T_(r+1) = ⁿCᵣ xⁿ⁻ʳ aʳ where r = 0, 1, ..., n.",
+        "For (1+x)^n: T_(r+1) = ⁿCᵣ xʳ. For (x−a)^n: T_(r+1) = (−1)ʳ ⁿCᵣ xⁿ⁻ʳ aʳ.",
+        "Total number of terms = n + 1. Sum of exponents of x and a in each term = n.",
+        "Coefficients are symmetric: ⁿCᵣ = ⁿC⁽ⁿ⁻ʳ⁾."
+      ],
+      "formulas": ["$T_{r+1} = \\binom{n}{r} x^{n-r} a^r$", "$(x + a)^n = \\sum_{r=0}^{n} \\binom{n}{r} x^{n-r} a^r$"]
+    },
+    {
+      "heading": "Middle Term & Term Independent of x",
+      "points": [
+        "n even: one middle term T_(n/2+1) = ⁿC⁽ⁿᐟ²⁾ x⁽ⁿᐟ²⁾ a⁽ⁿᐟ²⁾.",
+        "n odd: two middle terms T_((n+1)/2) and T_((n+3)/2).",
+        "To find term independent of x: write general term, set exponent of x = 0, solve for r.",
+        "Greatest binomial coefficient: ⁿC⁽ⁿᐟ²⁾ for even n; ⁿC⁽⁽ⁿ⁻¹⁾ᐟ²⁾ and ⁿC⁽⁽ⁿ⁺¹⁾ᐟ²⁾ for odd n.",
+        "Ratio of consecutive terms: T_(r+1)/T_r = ((n−r+1)/r)·(a/x)."
+      ],
+      "formulas": ["$\\sum_{r=0}^{n} \\binom{n}{r} = 2^n$", "$\\binom{n}{r} + \\binom{n}{r+1} = \\binom{n+1}{r+1}$"]
+    },
+    {
+      "heading": "Properties & Approximations",
+      "points": [
+        "Sum of coefficients: ΣⁿCᵣ = 2ⁿ. Alternating sum: Σ(−1)ʳⁿCᵣ = 0.",
+        "Sum of squares: ΣⁿCᵣ² = ²ⁿCₙ. Weighted sum: Σr·ⁿCᵣ = n·2ⁿ⁻¹.",
+        "Pascal's identity: ⁿCᵣ + ⁿC⁽ʳ⁺¹⁾ = ⁽ⁿ⁺¹⁾C⁽ʳ⁺¹⁾.",
+        "Binomial approximation: (1+x)ⁿ ≈ 1 + nx for |x| ≪ 1 (first-order approximation).",
+        "Negative index: (1+x)⁻¹ = 1 − x + x² − x³ + …; (1−x)⁻² = 1 + 2x + 3x² + …"
+      ],
+      "formulas": ["$\\sum_{r=0}^{n} \\binom{n}{r}^2 = \\binom{2n}{n}$", "$(1 + x)^n \\approx 1 + nx$"]
+    },
+    {
+      "heading": "Coefficient & Series Applications",
+      "points": [
+        "Coefficient of x^k in (1+x)^n is ⁿCₖ — direct application of general term.",
+        "Multinomial theorem: (x₁ + x₂ + … + xₘ)ⁿ expansion with multinomial coefficients.",
+        "Remainder problems: find last digit/remainder using binomial expansion modulo 10 or other bases.",
+        "Important expansions: (1+x)⁻¹ = 1−x+x²−…, (1−x)⁻² = 1+2x+3x²+…, valid for |x| < 1.",
+        "Vandermonde's identity: ΣⁿCᵣ·ⁿC⁽ⁿ⁻ʳ⁾ = ²ⁿCₙ — useful for summing products of coefficients."
+      ],
+      "formulas": ["$r\\cdot\\binom{n}{r} = n\\cdot\\binom{n-1}{r-1}$", "$\\sum r\\cdot\\binom{n}{r} = n\\cdot 2^{n-1}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Binomial Theorem short-notes revision take?", "a": "About 15 minutes. Four sections cover expansion/general term, middle term/term independent of x, properties/approximations, and coefficient/series applications." },
+    { "q": "What is the key trick for term independent of x?", "a": "Write the general term T_(r+1), collect powers of x into x^k where k depends on r, then set k = 0 and solve for integer r." }
+  ]
+}
