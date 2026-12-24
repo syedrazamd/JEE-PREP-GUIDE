@@ -1,0 +1,44 @@
+{
+  "chapter": "permutations-and-combinations",
+  "subject": "maths",
+  "updated": "2026-12-24",
+  "sections": [
+    {
+      "heading": "Fundamental Counting Principle",
+      "points": [
+        "Multiplication principle: if one task can be done in m ways and another in n ways, both can be done in m × n ways.",
+        "Addition principle: if one task can be done in m ways and another in n ways (mutually exclusive), either can be done in m + n ways.",
+        "Factorial: n! = n × (n-1) × ... × 1; 0! = 1.",
+        "nPr = n!/(n-r)! counts arrangements; nCr = n!/(r!(n-r)!) counts selections.",
+        "nCr = nC(n-r) symmetry property."
+      ],
+      "formulas": ["$nPr = \\frac{n!}{(n-r)!}$", "$nCr = \\frac{n!}{r!(n-r)!}$"]
+    },
+    {
+      "heading": "Circular Permutation & Derangement",
+      "points": [
+        "Circular permutation of n distinct objects = (n-1)! (fix one object, arrange the rest).",
+        "If clockwise and anticlockwise arrangements are identical (necklace/garland): (n-1)!/2.",
+        "Derangement D$_n$: permutations where no object is in its original position.",
+        "D$_n$ = n!(1 − 1/1! + 1/2! − … + (−1)$^n$/n!); D$_4$ = 9.",
+        "To insert n means between a and b, use common difference/ratio of corresponding AP/GP."
+      ],
+      "formulas": ["$(n-1)!$", "$\\frac{(n-1)!}{2}$", "$D_n = n!\\left(1 - \\frac{1}{1!} + \\frac{1}{2!} - \\cdots + (-1)^n\\frac{1}{n!}\\right)$", "$D_4 = 9$"]
+    },
+    {
+      "heading": "Distribution & Division",
+      "points": [
+        "Distributing r distinct objects into n distinct boxes: n$^r$ ways.",
+        "Distributing n identical objects into r distinct boxes (stars and bars): $\\binom{n+r-1}{r-1}$ ways.",
+        "Permutations with repetition: n!/(p!q!r!) where p, q, r are counts of identical objects.",
+        "Division of distinct objects into groups of specified sizes: use multinomial coefficient.",
+        "When groups are of equal size and indistinguishable, divide by factorial of number of groups."
+      ],
+      "formulas": ["$n^r$", "$\\binom{n+r-1}{r-1}$", "$\\frac{n!}{p!q!r!}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the P&C short-notes revision take?", "a": "About 15 minutes. Three sections cover counting principles, circular permutation/derangement, and distribution." },
+    { "q": "When do I use (n-1)! vs (n-1)!/2?", "a": "Use (n-1)! for circular arrangements where clockwise and anticlockwise are different (people around a table). Use (n-1)!/2 when they are identical (necklace, garland, round table with no distinguished direction)." }
+  ]
+}
