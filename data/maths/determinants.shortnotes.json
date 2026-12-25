@@ -1,0 +1,72 @@
+{
+  "chapter": "determinants",
+  "subject": "maths",
+  "updated": "2026-12-25",
+  "sections": [
+    {
+      "heading": "Definition & Evaluation of Determinants",
+      "points": [
+        "Determinant of 2x2 matrix: |a b; c d| = ad - bc.",
+        "Determinant of 3x3 matrix: expand along any row/column using cofactors: |A| = a11C11 + a12C12 + a13C13.",
+        "Determinant of identity matrix In = 1.",
+        "Determinant of diagonal/triangular matrix = product of diagonal elements.",
+        "Determinant is a scalar value associated with a square matrix.",
+        "Only square matrices have determinants."
+      ],
+      "formulas": ["$|A| = a_{11}a_{22} - a_{12}a_{21}$", "$|A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})$"]
+    },
+    {
+      "heading": "Properties of Determinants",
+      "points": [
+        "det(AT) = det(A): determinant of transpose equals determinant of original.",
+        "det(AB) = det(A) det(B): determinant of product equals product of determinants.",
+        "det(kA) = k^n det(A): multiplying n x n matrix by scalar k multiplies determinant by k^n.",
+        "det(adj A) = det(A)^(n-1): determinant of adjoint matrix.",
+        "Interchanging two rows/columns changes the sign of determinant.",
+        "If two rows/columns are identical, determinant = 0.",
+        "If all elements of a row/column are zero, determinant = 0.",
+        "Adding a multiple of one row/column to another does not change determinant.",
+        "If all elements of a row/column are multiplied by k, determinant is multiplied by k."
+      ],
+      "formulas": ["$det(AB) = det(A) \\cdot det(B)$", "$det(kA) = k^n det(A)$", "$det(adj A) = det(A)^{n-1}$"]
+    },
+    {
+      "heading": "Area of Triangle & Collinearity",
+      "points": [
+        "Area of triangle with vertices (x1,y1), (x2,y2), (x3,y3) = 1/2 |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|.",
+        "Area can also be written as 1/2 |det [[x1,y1,1],[x2,y2,1],[x3,y3,1]]|.",
+        "Three points are collinear iff area = 0, i.e., x1(y2-y3) + x2(y3-y1) + x3(y1-y2) = 0.",
+        "Collinearity condition in determinant form: det [[x1,y1,1],[x2,y2,1],[x3,y3,1]] = 0.",
+        "Area is always non-negative; take absolute value."
+      ],
+      "formulas": ["$\\text{Area} = \\frac{1}{2}|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)|$", "$\\text{Area} = \\frac{1}{2}|\\det [[x1,y1,1],[x2,y2,1],[x3,y3,1]]|$"]
+    },
+    {
+      "heading": "Minors, Cofactors & Inverse",
+      "points": [
+        "Minor Mij = determinant of submatrix obtained by deleting row i and column j.",
+        "Cofactor Cij = (-1)^(i+j) Mij.",
+        "Adjoint matrix adj(A) = transpose of cofactor matrix = [Cij]^T.",
+        "A(adj A) = (adj A) A = det(A) I: matrix times adjoint equals determinant times identity.",
+        "A^-1 = adj(A)/det(A) if det(A) != 0: inverse exists iff determinant is non-zero.",
+        "A is singular iff det(A) = 0; A is non-singular iff det(A) != 0."
+      ],
+      "formulas": ["$C_{ij} = (-1)^{i+j} M_{ij}$", "$A(adj A) = (adj A)A = det(A) I$", "$A^{-1} = \\frac{1}{det(A)} adj(A)$"]
+    },
+    {
+      "heading": "Cramer's Rule & System of Equations",
+      "points": [
+        "Cramer's rule: xi = det(Ai)/det(A) where Ai is matrix A with ith column replaced by constants column.",
+        "System AX = B has unique solution iff det(A) != 0.",
+        "If det(A) = 0, system may have no solution or infinitely many solutions (check ranks).",
+        "Homogeneous system AX = 0 always has trivial solution X = 0; non-trivial solution iff det(A) = 0.",
+        "Consistency: rank(A) = rank([A|B]) means consistent; rank(A) < rank([A|B]) means inconsistent."
+      ],
+      "formulas": ["$x_i = \\frac{det(A_i)}{det(A)}$", "$\\text{det}(A) \\neq 0 \\Rightarrow \\text{unique solution}$", "$AX = 0 \\text{ has non-trivial solution } \\iff det(A) = 0$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Determinants short-notes revision take?", "a": "About 15 minutes. Four sections cover definition/evaluation, properties, area/collinearity, and minors/cofactors/inverse/Cramer's rule." },
+    { "q": "What is the key property of determinants to remember?", "a": "det(AB) = det(A)det(B), det(kA) = k^n det(A), and det(adj A) = det(A)^(n-1) are the most frequently used properties." }
+  ]
+}

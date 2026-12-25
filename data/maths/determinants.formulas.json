@@ -1,0 +1,62 @@
+{
+  "chapter": "determinants",
+  "subject": "maths",
+  "updated": "2026-12-25",
+  "groups": [
+    {
+      "name": "Definition & Evaluation",
+      "formulas": [
+        { "latex": "|A| = a_{11}a_{22} - a_{12}a_{21}", "useWhen": "2x2 determinant: det[[a,b],[c,d]] = ad - bc" },
+        { "latex": "|A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})", "useWhen": "3x3 determinant expansion along first row" },
+        { "latex": "|A| = \\sum_{j=1}^n a_{1j} C_{1j}", "useWhen": "expansion along first row using cofactors" },
+        { "latex": "det(I_n) = 1", "useWhen": "determinant of identity matrix of order n is 1" }
+      ]
+    },
+    {
+      "name": "Properties of Determinants",
+      "formulas": [
+        { "latex": "det(A^T) = det(A)", "useWhen": "determinant of transpose equals determinant of original matrix" },
+        { "latex": "det(AB) = det(A) \\cdot det(B)", "useWhen": "determinant of product equals product of determinants" },
+        { "latex": "det(kA) = k^n det(A)", "useWhen": "multiplying n x n matrix A by scalar k multiplies determinant by k^n" },
+        { "latex": "det(adj A) = det(A)^{n-1}", "useWhen": "determinant of adjoint matrix" },
+        { "latex": "det(A^{-1}) = 1/det(A)", "useWhen": "determinant of inverse matrix (if det(A) \u2260 0)" },
+        { "latex": "Interchanging two rows/columns changes sign of det(A)", "useWhen": "swapping any two rows or columns changes sign of determinant" },
+        { "latex": "If two rows/columns are identical, det(A) = 0", "useWhen": "determinant with two identical rows or columns is zero" },
+        { "latex": "Adding multiple of one row to another does not change det(A)", "useWhen": "row operation Ri -> Ri + kRj does not change determinant" }
+      ]
+    },
+    {
+      "name": "Area of Triangle & Collinearity",
+      "formulas": [
+        { "latex": "Area = \\frac{1}{2}|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)|", "useWhen": "area of triangle with vertices (x1,y1), (x2,y2), (x3,y3)" },
+        { "latex": "Area = \\frac{1}{2}|\\det [[x1,y1,1],[x2,y2,1],[x3,y3,1]]|", "useWhen": "area of triangle using determinant form" },
+        { "latex": "Points (x1,y1), (x2,y2), (x3,y3) are collinear \\iff |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)| = 0", "useWhen": "collinearity condition; area = 0 means points are collinear" },
+        { "latex": "det [[x1,y1,1],[x2,y2,1],[x3,y3,1]] = 0 \\iff \\text{points are collinear}", "useWhen": "determinant form of collinearity condition" }
+      ]
+    },
+    {
+      "name": "Minors & Cofactors",
+      "formulas": [
+        { "latex": "M_{ij} = \\text{det of submatrix obtained by deleting row i and column j}", "useWhen": "minor of element aij" },
+        { "latex": "C_{ij} = (-1)^{i+j} M_{ij}", "useWhen": "cofactor of element aij" },
+        { "latex": "adj(A) = [C_{ij}]^T", "useWhen": "adjoint matrix is transpose of cofactor matrix" },
+        { "latex": "A(adj A) = (adj A)A = det(A) I", "useWhen": "matrix times its adjoint equals determinant times identity" },
+        { "latex": "A^{-1} = \\frac{1}{det(A)} adj(A)", "useWhen": "inverse of matrix (if det(A) \u2260 0)" }
+      ]
+    },
+    {
+      "name": "Cramer's Rule & System of Equations",
+      "formulas": [
+        { "latex": "x_i = \\frac{det(A_i)}{det(A)}", "useWhen": "Cramer's rule: Ai is matrix A with ith column replaced by constants column" },
+        { "latex": "det(A) \\neq 0 \\Rightarrow \\text{unique solution}", "useWhen": "system of linear equations has unique solution iff det(A) \u2260 0" },
+        { "latex": "det(A) = 0 \\Rightarrow \\text{either no solution or infinitely many solutions}", "useWhen": "singular matrix; system may be inconsistent or have infinite solutions" },
+        { "latex": "AX = 0 \\text{ has non-trivial solution } \\iff det(A) = 0", "useWhen": "homogeneous system has non-trivial solution iff determinant is zero" },
+        { "latex": "rank(A) = rank([A|B]) \\Rightarrow \\text{system is consistent}", "useWhen": "consistency condition for system AX = B" }
+      ]
+    }
+  ],
+  "faqs": [
+    { "q": "Is the Determinants formula sheet free to use?", "a": "Yes. Every formula from definition and evaluation to properties, adjoint/inverse, and Cramer's rule is free with a when-to-use note. No signup required." },
+    { "q": "Which Determinants formulas matter most for JEE Main?", "a": "det(AB) = det(A)det(B), det(kA) = k^n det(A), det(adj A) = det(A)^(n-1), A^-1 = adj(A)/det(A), Cramer's rule xi = det(Ai)/det(A), and area of triangle = 1/2|det| cover most questions." }
+  ]
+}
