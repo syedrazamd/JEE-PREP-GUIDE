@@ -1,0 +1,44 @@
+{
+  "chapter": "principle-of-mathematical-induction",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "PMI Three Steps",
+      "points": [
+        "Step 1 (Base case): Verify P(n) is true for the starting value, usually n = 1.",
+        "Step 2 (Inductive hypothesis): Assume P(k) is true for some arbitrary k \u2265 1.",
+        "Step 3 (Inductive step): Using P(k), prove P(k+1) is true.",
+        "Conclusion: By the Principle of Mathematical Induction, P(n) is true for all n \u2208 \u2115.",
+        "Strong induction: assume P(1), P(2), ..., P(k) all true, then prove P(k+1); useful when P(k+1) depends on multiple earlier cases."
+      ],
+      "formulas": ["$P(1) \\text{ is true}$", "$P(k) \\text{ is true} \\implies P(k+1) \\text{ is true}$", "$P(n) \\text{ is true for all } n \\in \\mathbb{N}$"]
+    },
+    {
+      "heading": "Summation Formulas",
+      "points": [
+        "Sum of first n natural numbers: 1 + 2 + ... + n = n(n+1)/2.",
+        "Sum of squares: 1\u00b2 + 2\u00b2 + ... + n\u00b2 = n(n+1)(2n+1)/6.",
+        "Sum of cubes: 1\u00b3 + 2\u00b3 + ... + n\u00b3 = [n(n+1)/2]\u00b2 = (sum of first n)\u00b2.",
+        "Sum of first n odd numbers: 1 + 3 + 5 + ... + (2n-1) = n\u00b2.",
+        "Telescoping sums: use partial fractions to collapse terms, e.g., 1/(r(r+1)) = 1/r - 1/(r+1)."
+      ],
+      "formulas": ["$\\sum_{r=1}^n r = \\frac{n(n+1)}{2}$", "$\\sum_{r=1}^n r^2 = \\frac{n(n+1)(2n+1)}{6}$", "$\\sum_{r=1}^n r^3 = \\left(\\frac{n(n+1)}{2}\\right)^2$", "$\\sum_{r=1}^n (2r-1) = n^2$"]
+    },
+    {
+      "heading": "Divisibility & Inequalities",
+      "points": [
+        "7^n - 3^n is divisible by 4: base n=1 gives 4; inductive step uses 7^{k+1} - 3^{k+1} = 7\u00b77^k - 3\u00b73^k.",
+        "2^{2n} - 1 = 4^n - 1 is divisible by 3: base n=1 gives 3; inductive step factors 4^{k+1} - 1 = 4\u00b74^k - 1.",
+        "n^3 - n = (n-1)n(n+1) is divisible by 6: product of three consecutive integers includes a multiple of 2 and 3.",
+        "2^n > n for n \u2265 1: base n=1 gives 2 > 1; inductive step 2^{k+1} = 2\u00b72^k > 2k \u2265 k+1.",
+        "n! > 2^n for n \u2265 4: base n=4 gives 24 > 16; inductive step (k+1)! = (k+1)k! > 2\u00b72^k = 2^{k+1} when k+1 > 2."
+      ],
+      "formulas": ["$7^n - 3^n \\text{ is divisible by } 4$", "$2^{2n} - 1 \\text{ is divisible by } 3$", "$n^3 - n \\text{ is divisible by } 6$", "$2^n > n \\text{ for } n \\ge 1$", "$n! > 2^n \\text{ for } n \\ge 4$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the PMI short-notes revision take?", "a": "About 15 minutes. Three sections cover the three PMI steps, summation formulas, and divisibility/inequality proofs." },
+    { "q": "What is the difference between weak and strong induction?", "a": "Weak induction assumes only P(k) to prove P(k+1). Strong induction assumes P(1),...,P(k) all true to prove P(k+1); use strong induction when P(k+1) depends on an earlier case, not just P(k)." }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "chapter": "relations-and-functions",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "Cartesian Product & Relations",
+      "points": [
+        "Cartesian product A\u00d7B = {(a,b) : a\u2208A, b\u2208B}; contains all ordered pairs with first from A, second from B.",
+        "Number of elements: n(A\u00d7B) = n(A) \u00d7 n(B).",
+        "A relation R from A to B is any subset of A\u00d7B; total relations = 2^{n(A)\u00b7n(B)}.",
+        "Domain of R = set of first elements; Range of R = set of second elements.",
+        "If (a,b) \u2208 R, we write a R b and say 'a is related to b'."
+      ],
+      "formulas": ["$A \\times B = \\{(a, b) : a \\in A, b \\in B\\}$", "$n(A \\times B) = n(A) \\cdot n(B)$", "$n(\\text{relations from A to B}) = 2^{n(A)\\cdot n(B)}$", "$R \\subseteq A \\times B$", "$\\text{Domain}(R) = \\{a : (a, b) \\in R\\}$"]
+    },
+    {
+      "heading": "Types of Relations",
+      "points": [
+        "Reflexive: every element is related to itself; (a,a) \u2208 R for all a \u2208 A.",
+        "Symmetric: if (a,b) \u2208 R then (b,a) \u2208 R; relation looks same when reversed.",
+        "Transitive: if (a,b) \u2208 R and (b,c) \u2208 R then (a,c) \u2208 R; relation chains through.",
+        "Equivalence relation: must be reflexive, symmetric, AND transitive; partitions set into disjoint equivalence classes.",
+        "Antisymmetric: if (a,b) \u2208 R and (b,a) \u2208 R then a = b; used in partial orders."
+      ],
+      "formulas": ["$\\forall a \\in A, (a, a) \\in R$", "$(a, b) \\in R \\implies (b, a) \\in R$", "$(a, b) \\in R \\text{ and } (b, c) \\in R \\implies (a, c) \\in R$", "$R \\text{ is equivalence } \\iff R \\text{ is reflexive, symmetric, transitive}$"]
+    },
+    {
+      "heading": "Functions & Composition",
+      "points": [
+        "Function f: A \u2192 B: every element of A has exactly one image in B; total functions = n(B)^{n(A)}.",
+        "One-one (injective): distinct elements of A map to distinct elements of B; count = {}^{n(B)}P_{n(A)}.",
+        "Onto (surjective): every element of B is an image of some element of A; range = codomain.",
+        "Bijective: both one-one and onto; count = n! when n(A) = n(B) = n; invertible.",
+        "Composition (g\u25cb f)(x) = g(f(x)); apply f first then g. Inverse: f\u207b\u00b9(f(x)) = x and f(f\u207b\u00b9(x)) = x."
+      ],
+      "formulas": ["$n(\\text{functions from A to B}) = n(B)^{n(A)}$", "$n(\\text{one-one functions}) = {}^{n(B)}P_{n(A)}$", "$(g \\circ f)(x) = g(f(x))$", "$(f \\circ f^{-1})(x) = x \\quad ; \\quad (f^{-1} \\circ f)(x) = x$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Relations & Functions short-notes revision take?", "a": "About 15 minutes. Three sections cover Cartesian product/relations, relation types (reflexive/symmetric/transitive/equivalence), and functions/composition/inverse." },
+    { "q": "What is the difference between one-one and onto?", "a": "One-one means different inputs give different outputs (no two share an image). Onto means every codomain element is hit (range = codomain). Bijective = both." }
+  ]
+}
