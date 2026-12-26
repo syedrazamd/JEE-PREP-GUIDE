@@ -1,0 +1,51 @@
+{
+  "chapter": "differential-equations",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "Order, Degree & Formation",
+      "points": [
+        "Order of a DE is the order of the highest derivative present in the equation.",
+        "Degree is the power of the highest derivative, defined only when the DE is polynomial in its derivatives (after clearing radicals and fractions).",
+        "To form a DE from a family of curves with n arbitrary constants, differentiate n times and eliminate the constants.",
+        "The general solution of an nth order DE contains n independent arbitrary constants; particular solution is obtained by assigning values to them."
+      ],
+      "formulas": ["$\\text{Order} = \\text{order of highest derivative in the DE}$", "$\\text{Degree} = \\text{power of highest derivative}$", "$\\text{General solution contains } n \\text{ arbitrary constants for } n\\text{th order DE}$"]
+    },
+    {
+      "heading": "Variable Separable & Homogeneous",
+      "points": [
+        "Variable separable: if dy/dx = g(x)h(y), rewrite as dy/h(y) = g(x)dx and integrate both sides.",
+        "Homogeneous DE: dy/dx = F(y/x); substitute y = vx, then dy/dx = v + x(dv/dx), making it separable in v and x.",
+        "Equations of form dy/dx = (ax+by+c)/(dx+ey+f) can be reduced to homogeneous by shifting origin to the intersection of ax+by+c=0 and dx+ey+f=0.",
+        "After substitution, solve the separable equation in v and x, then replace v = y/x to get the solution in x and y."
+      ],
+      "formulas": ["$\\frac{dy}{dx} = F(y/x), y = vx \\implies \\frac{dy}{dx} = v + x\\frac{dv}{dx}$", "$\\int \\frac{dy}{h(y)} = \\int g(x)\\,dx$"]
+    },
+    {
+      "heading": "Linear DE & Integrating Factor",
+      "points": [
+        "First-order linear DE: dy/dx + P(x)y = Q(x), where P and Q are functions of x only.",
+        "Integrating factor: IF = e^(∫P(x)dx); multiply the entire DE by IF to make the LHS an exact derivative.",
+        "Solution: y·IF = ∫Q(x)·IF dx + C; then divide by IF to solve for y.",
+        "Bernoulli equation: dy/dx + P(x)y = Q(x)y^n; divide by y^n and substitute v = y^(1-n) to convert to linear form."
+      ],
+      "formulas": ["$\\text{IF} = e^{\\int P(x)\\,dx}$", "$y \\cdot \\text{IF} = \\int Q(x) \\cdot \\text{IF}\\,dx + C$", "$\\frac{dy}{dx} + P(x)y = Q(x)y^n \\text{ (Bernoulli); substitute } v = y^{1-n}$"]
+    },
+    {
+      "heading": "Exact DE & Applications",
+      "points": [
+        "Exact DE: M(x,y)dx + N(x,y)dy = 0 is exact if ∂M/∂y = ∂N/∂x; solution is ∫M dx (treating y constant) + ∫(terms of N not containing x) dy = C.",
+        "Newton's law of cooling: dT/dt = -k(T - Ts), where Ts is surrounding temperature; solution T - Ts = (T₀ - Ts)e^(-kt).",
+        "Exponential growth/decay: dN/dt = kN; solution N = N₀e^(kt); k > 0 for growth, k < 0 for decay.",
+        "Orthogonal trajectories: replace dy/dx with -dx/dy in the given DE to find curves intersecting at right angles."
+      ],
+      "formulas": ["$\\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}$", "$\\frac{dT}{dt} = -k(T - T_s)$", "$\\frac{dN}{dt} = kN \\implies N = N_0 e^{kt}$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Differential Equations short-notes revision take?", "a": "About 15 minutes. Four sections cover order/degree, variable separable/homogeneous, linear DE/integrating factor, and exact DE/applications." },
+    { "q": "What is the difference between general and particular solution?", "a": "General solution of an nth order DE contains n arbitrary constants. A particular solution is obtained by assigning specific values to those constants based on initial/boundary conditions." }
+  ]
+}

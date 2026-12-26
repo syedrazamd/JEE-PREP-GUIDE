@@ -1,0 +1,52 @@
+{
+  "chapter": "definite-integration",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "Definition & Geometric Meaning",
+      "points": [
+        "The definite integral ∫ₐᵇ f(x)dx represents the signed area under y = f(x) from x = a to x = b.",
+        "Area above the x-axis is positive; area below is negative; net area is the algebraic sum.",
+        "Fundamental Theorem: if F is an antiderivative of f, then ∫ₐᵇ f(x)dx = F(b) - F(a).",
+        "Definite integral gives a number (net area), unlike indefinite integral which gives a family of functions."
+      ],
+      "formulas": ["$\\int_a^b f(x)\\,dx = F(b) - F(a), F'(x) = f(x)$", "$\\int_a^a f(x)\\,dx = 0$"]
+    },
+    {
+      "heading": "Key Properties",
+      "points": [
+        "Reversing limits: ∫ₐᵇ f(x)dx = -∫ᵇᵃ f(x)dx; swapping limits changes the sign.",
+        "Additivity: ∫ₐᵇ f(x)dx = ∫ₐᶜ f(x)dx + ∫cᵇ f(x)dx for any intermediate point c.",
+        "Even function: ∫₋ₐᵃ f(x)dx = 2∫₀ᵃ f(x)dx when f(-x) = f(x).",
+        "Odd function: ∫₋ₐᵃ f(x)dx = 0 when f(-x) = -f(x).",
+        "King's property: ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b-x)dx; substitute x → a+b-x."
+      ],
+      "formulas": ["$\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx$", "$\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$", "$\\int_{-a}^a f(x)\\,dx = 0$", "$\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx$"]
+    },
+    {
+      "heading": "Periodic & Special Integrals",
+      "points": [
+        "Periodic property: if f has period T, ∫₀ⁿᵀ f(x)dx = n∫₀ᵀ f(x)dx.",
+        "Wallis formula: ∫₀^(π/2) sinⁿx dx = ∫₀^(π/2) cosⁿx dx; value depends on whether n is even or odd.",
+        "Leibniz rule: d/dx ∫ₐ⁽ˣ⁾ᵇ⁽ˣ⁾ f(t)dt = f(b(x))b'(x) - f(a(x))a'(x) for variable limits.",
+        "Special results: ∫₀^(π/2) ln(sin x)dx = ∫₀^(π/2) ln(cos x)dx = -(π/2)ln 2; ∫₀^(π/2) ln(tan x)dx = 0."
+      ],
+      "formulas": ["$\\int_0^{nT} f(x)\\,dx = n\\int_0^T f(x)\\,dx$", "$\\int_0^{\\pi/2} \\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$", "$\\frac{d}{dx}\\int_{a(x)}^{b(x)} f(t)\\,dt = f(b(x))b'(x) - f(a(x))a'(x)$"]
+    },
+    {
+      "heading": "Limit of Sum & Area",
+      "points": [
+        "Limit of sum: lim(n→∞)(1/n)Σ f(r/n) = ∫₀¹ f(x)dx; converts sigma notation to integral.",
+        "Area between two curves: ∫ₐᵇ |f(x) - g(x)|dx where f and g intersect at a and b.",
+        "Area under curve: if f(x) ≥ 0 on [a,b], area = ∫ₐᵇ f(x)dx.",
+        "King's property is especially useful when f(x) + f(a+b-x) = constant; then ∫ₐᵇ f(x)dx = (b-a)/2 × constant."
+      ],
+      "formulas": ["$\\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{r=1}^n f(\\frac{r}{n}) = \\int_0^1 f(x)\\,dx$", "$\\text{Area between curves} = \\int_a^b |f(x) - g(x)\\,dx|$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Definite Integration short-notes revision take?", "a": "About 15 minutes. Four sections cover definition, key properties, periodic/special integrals, and limit-of-sum/area applications." },
+    { "q": "When do I use King's property versus even/odd property?", "a": "Use even/odd when limits are symmetric (-a to a) and f has parity. Use King's when f(x) + f(a+b-x) simplifies nicely, often giving ∫ₐᵇ f(x)dx = (b-a)/2 × constant." }
+  ]
+}

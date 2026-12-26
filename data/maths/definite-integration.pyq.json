@@ -1,0 +1,113 @@
+{
+  "chapter": "definite-integration",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "questions": [
+    {
+      "id": "math-definite-p01",
+      "exam": "Practice",
+      "topic": "FTC",
+      "question": "∫₁³ (2x + 1) dx =:",
+      "options": ["$12$", "$10$", "$14$", "$8$"],
+      "answer": "B",
+      "solution": "Step 1: Antiderivative of (2x + 1) is x² + x. Step 2: F(3) − F(1) = (3² + 3) − (1² + 1) = 12 − 2 = 10."
+    },
+    {
+      "id": "math-definite-p02",
+      "exam": "Practice",
+      "topic": "even/odd property",
+      "question": "∫₋₁¹ x³ dx =:",
+      "options": ["$0$", "$1/2$", "$-1/2$", "$1$"],
+      "answer": "A",
+      "solution": "Step 1: f(x) = x³ is odd since f(-x) = (-x)³ = -x³ = -f(x). Step 2: For odd function, ∫₋ₐᵃ f(x)dx = 0. Step 3: Therefore ∫₋₁¹ x³dx = 0."
+    },
+    {
+      "id": "math-definite-p03",
+      "exam": "Practice",
+      "topic": "King's property",
+      "question": "∫₀^π x/(sin x) dx is difficult directly. Using King's property with f(x) = x/sin x, what is ∫₀^π f(x)dx related to?",
+      "options": ["$\\int_0^\\pi (\\pi-x)/\\sin x\\,dx$", "$\\int_0^\\pi x/\\sin(\\pi-x)\\,dx$", "$\\int_0^\\pi (\\pi-x)/\\sin(\\pi-x)\\,dx$", "$\\int_0^\\pi x/\\sin x\\,dx$"],
+      "answer": "A",
+      "solution": "Step 1: King's property: ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b-x)dx. Step 2: Here a=0, b=π, so f(π-x) = (π-x)/sin(π-x) = (π-x)/sin x. Step 3: Therefore ∫₀^π x/sin x dx = ∫₀^π (π-x)/sin x dx."
+    },
+    {
+      "id": "math-definite-p04",
+      "exam": "Practice",
+      "topic": "periodic property",
+      "question": "If f(x) has period π, then ∫₀^(3π) f(x)dx =:",
+      "options": ["$3\\int_0^\\pi f(x)\\,dx$", "$\\int_0^\\pi f(x)\\,dx$", "$2\\int_0^\\pi f(x)\\,dx$", "$4\\int_0^\\pi f(x)\\,dx$"],
+      "answer": "A",
+      "solution": "Step 1: Periodic property: ∫₀ⁿᵀ f(x)dx = n∫₀ᵀ f(x)dx. Step 2: Here T = π, n = 3, so ∫₀^(3π) f(x)dx = 3∫₀^π f(x)dx."
+    },
+    {
+      "id": "math-definite-p05",
+      "exam": "Practice",
+      "topic": "reversing limits",
+      "question": "∫₂⁵ f(x)dx = 7. Then ∫₅² f(x)dx =:",
+      "options": ["$-7$", "$7$", "$0$", "$14$"],
+      "answer": "A",
+      "solution": "Step 1: Property: ∫ₐᵇ f(x)dx = -∫ᵇᵃ f(x)dx. Step 2: Reversing limits changes sign. Step 3: ∫₅² f(x)dx = -∫₂⁵ f(x)dx = -7."
+    },
+    {
+      "id": "math-definite-p06",
+      "exam": "Practice",
+      "topic": "log-sine integral",
+      "question": "∫₀^(π/2) ln(sin x) dx =:",
+      "options": ["$-(\\pi/2)\\ln 2$", "$(\\pi/2)\\ln 2$", "$-\\pi\\ln 2$", "$0$"],
+      "answer": "A",
+      "solution": "Step 1: Standard result: ∫₀^(π/2) ln(sin x)dx = -(π/2)ln 2. Step 2: Same value holds for ∫₀^(π/2) ln(cos x)dx by symmetry."
+    },
+    {
+      "id": "math-definite-p07",
+      "exam": "Practice",
+      "topic": "Wallis formula",
+      "question": "∫₀^(π/2) sin²x dx =:",
+      "options": ["$\\pi/4$", "$\\pi/2$", "$\\pi/8$", "$\\pi/16$"],
+      "answer": "A",
+      "solution": "Step 1: Wallis formula for n=2 (even): ∫₀^(π/2) sin²x dx = (1/2)(π/2) = π/4. Step 2: Alternatively, sin²x = (1-cos2x)/2, integral = x/2 - sin2x/4 from 0 to π/2 = π/4 - 0 = π/4."
+    },
+    {
+      "id": "math-definite-p08",
+      "exam": "Practice",
+      "topic": "Leibniz rule",
+      "question": "d/dx ∫₁^(x²) sin t dt =:",
+      "options": ["$2x\\sin(x^2)$", "$\\sin(x^2)$", "$2x\\cos(x^2)$", "$\\sin(x^2)/x$"],
+      "answer": "A",
+      "solution": "Step 1: Leibniz rule: d/dx ∫ₐ⁽ˣ⁾ᵇ⁽ˣ⁾ f(t)dt = f(b(x))b'(x) - f(a(x))a'(x). Step 2: Here b(x) = x², b'(x) = 2x, a(x) = 1, a'(x) = 0. Step 3: f(b(x))b'(x) = sin(x²) × 2x = 2x sin(x²). Step 4: f(a(x))a'(x) = sin(1) × 0 = 0. Step 5: Result = 2x sin(x²) - 0 = 2x sin(x²)."
+    },
+    {
+      "id": "math-definite-p09",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Evaluate ∫₋₂² (x³ + x² + 1) dx using even/odd properties.",
+      "solution": "Step 1: Split into three terms: ∫₋₂² x³dx + ∫₋₂² x²dx + ∫₋₂² 1dx. Step 2: x³ is odd, so ∫₋₂² x³dx = 0. Step 3: x² is even, so ∫₋₂² x²dx = 2∫₀² x²dx = 2 × [x³/3]₀² = 2 × 8/3 = 16/3. Step 4: Constant 1 is even, so ∫₋₂² 1dx = 2∫₀² 1dx = 2 × 2 = 4. Step 5: Total = 0 + 16/3 + 4 = 16/3 + 12/3 = 28/3."
+    },
+    {
+      "id": "math-definite-p10",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Evaluate ∫₀^π x f(sin x) dx where f is any function, using King's property.",
+      "solution": "Step 1: Let I = ∫₀^π x f(sin x)dx. Step 2: By King's property, I = ∫₀^π (π-x) f(sin(π-x))dx = ∫₀^π (π-x) f(sin x)dx. Step 3: Add the two expressions: 2I = ∫₀^π [x + (π-x)] f(sin x)dx = ∫₀^π π f(sin x)dx = π∫₀^π f(sin x)dx. Step 4: Therefore I = (π/2)∫₀^π f(sin x)dx."
+    },
+    {
+      "id": "math-definite-p11",
+      "exam": "Practice",
+      "topic": "limit of sum",
+      "question": "lim(n→∞) (1/n) Σ(r=1 to n) 1/(1 + r/n) =:",
+      "options": ["$\\ln 2$", "$\\ln 3$", "$1/2$", "$1$"],
+      "answer": "A",
+      "solution": "Step 1: Limit of sum: lim(n→∞)(1/n)Σ f(r/n) = ∫₀¹ f(x)dx. Step 2: Here f(x) = 1/(1+x). Step 3: So the limit equals ∫₀¹ dx/(1+x) = [ln(1+x)]₀¹ = ln 2 - ln 1 = ln 2."
+    },
+    {
+      "id": "math-definite-p12",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Evaluate ∫₀^(π/2) ln(tan x) dx.",
+      "solution": "Step 1: Let I = ∫₀^(π/2) ln(tan x)dx. Step 2: By King's property, I = ∫₀^(π/2) ln(tan(π/2 - x))dx = ∫₀^(π/2) ln(cot x)dx = ∫₀^(π/2) -ln(tan x)dx = -I. Step 3: Therefore I = -I, so 2I = 0, hence I = 0."
+    }
+  ],
+  "faqs": [
+    { "q": "Are these Definite Integration questions from a specific JEE shift?", "a": "No. They are practice questions modelled on the JEE Main pattern. Questions genuinely from a verified JEE Main or Advanced paper carry an exam, year and shift tag; these practice sets do not." },
+    { "q": "Which Definite Integration topic appears most in JEE Main?", "a": "King's property, even/odd function properties, periodic property, Wallis formula, and limit-of-sum conversions are frequently tested." }
+  ]
+}

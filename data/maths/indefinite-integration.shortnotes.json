@@ -1,0 +1,52 @@
+{
+  "chapter": "indefinite-integration",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "Basic Integration Rules",
+      "points": [
+        "Integration is the reverse of differentiation; if d/dx[F(x)] = f(x), then ∫f(x)dx = F(x) + C where C is the constant of integration.",
+        "Power rule: ∫xⁿdx = xⁿ⁺¹/(n+1) + C for n ≠ -1; for n = -1, ∫dx/x = ln|x| + C.",
+        "Exponential integrals: ∫eˣdx = eˣ + C and ∫aˣdx = aˣ/ln a + C (a > 0, a ≠ 1).",
+        "Trigonometric integrals: ∫sin x dx = -cos x + C, ∫cos x dx = sin x + C, ∫sec²x dx = tan x + C, ∫csc²x dx = -cot x + C.",
+        "Linearity: ∫[f(x) ± g(x)]dx = ∫f(x)dx ± ∫g(x)dx; constant multiple: ∫k·f(x)dx = k∫f(x)dx."
+      ],
+      "formulas": ["$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C, n \\neq -1$", "$\\int \\frac{1}{x}\\,dx = \\ln|x| + C$", "$\\int e^x\\,dx = e^x + C$", "$\\int \\sin x\\,dx = -\\cos x + C \\quad ; \\quad \\int \\cos x\\,dx = \\sin x + C$"]
+    },
+    {
+      "heading": "Integration by Substitution",
+      "points": [
+        "Substitution rule: if u = g(x), then ∫f(g(x))g'(x)dx = ∫f(u)du; choose u so that du appears in the integrand.",
+        "For ∫f(ax+b)dx, use u = ax+b giving ∫f(u)du/a.",
+        "Trigonometric substitution: use x = a sin θ for √(a²-x²), x = a tan θ for √(a²+x²), x = a sec θ for √(x²-a²).",
+        "After integrating in u, always substitute back to x before writing the final answer."
+      ],
+      "formulas": ["$\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du, u = g(x)$"]
+    },
+    {
+      "heading": "Integration by Parts (ILATE)",
+      "points": [
+        "Formula: ∫u dv = uv - ∫v du; choose u using ILATE order (Inverse, Logarithmic, Algebraic, Trigonometric, Exponential).",
+        "Pick u as the function that appears first in ILATE; dv is the remaining part.",
+        "Special integral: ∫eˣ[f(x) + f'(x)]dx = eˣf(x) + C; applies when integrand is eˣ times (function + its derivative).",
+        "Some integrals require integration by parts applied twice, then solve algebraically for the original integral."
+      ],
+      "formulas": ["$\\int u\\,dv = uv - \\int v\\,du$", "$\\int e^x(f(x) + f'(x))\\,dx = e^x f(x) + C$"]
+    },
+    {
+      "heading": "Special & Trigonometric Integrals",
+      "points": [
+        "Standard integrals: 1/(x²+a²) → (1/a)tan⁻¹(x/a); 1/(x²-a²) → (1/2a)ln|(x-a)/(x+a)|; 1/√(a²-x²) → sin⁻¹(x/a).",
+        "∫tan x dx = ln|sec x| + C; ∫cot x dx = ln|sin x| + C; ∫sec x dx = ln|sec x + tan x| + C; ∫csc x dx = ln|csc x - cot x| + C.",
+        "Power reduction: sin²x = (1-cos2x)/2 and cos²x = (1+cos2x)/2; ∫sin²x dx = x/2 - sin2x/4 + C, ∫cos²x dx = x/2 + sin2x/4 + C.",
+        "For products like sin mx cos nx, use product-to-sum identities before integrating."
+      ],
+      "formulas": ["$\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\tan^{-1}(\\frac{x}{a}) + C$", "$\\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\sin^{-1}(\\frac{x}{a}) + C$", "$\\int \\tan x\\,dx = \\ln|\\sec x| + C \\quad ; \\quad \\int \\sec x\\,dx = \\ln|\\sec x + \\tan x| + C$", "$\\int \\sin^2 x\\,dx = \\frac{x}{2} - \\frac{\\sin 2x}{4} + C \\quad ; \\quad \\int \\cos^2 x\\,dx = \\frac{x}{2} + \\frac{\\sin 2x}{4} + C$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Indefinite Integration short-notes revision take?", "a": "About 15 minutes. Four sections cover basic rules, substitution, integration by parts, and special/trigonometric integrals." },
+    { "q": "What is the ILATE rule and why does it matter?", "a": "ILATE (Inverse, Logarithmic, Algebraic, Trigonometric, Exponential) tells you which function to choose as u in integration by parts; pick the one that appears first." }
+  ]
+}

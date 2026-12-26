@@ -1,0 +1,113 @@
+{
+  "chapter": "differential-equations",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "questions": [
+    {
+      "id": "math-diffeq-p01",
+      "exam": "Practice",
+      "topic": "order and degree",
+      "question": "The order and degree of d²y/dx² + (dy/dx)³ + y = 0 are:",
+      "options": ["order 2, degree 1", "order 2, degree 3", "order 3, degree 2", "order 1, degree 2"],
+      "answer": "A",
+      "solution": "Step 1: Highest derivative is d²y/dx², so order = 2. Step 2: The highest derivative d²y/dx² appears to power 1, so degree = 1."
+    },
+    {
+      "id": "math-diffeq-p02",
+      "exam": "Practice",
+      "topic": "variable separable",
+      "question": "dy/dx = e^(x+y) can be solved by separation as:",
+      "options": ["$e^{-y}\\,dy = e^x\\,dx$", "$e^y\\,dy = e^x\\,dx$", "$e^{-x}\\,dx = e^y\\,dy$", "$e^x\\,dx = e^{-y}\\,dy$"],
+      "answer": "A",
+      "solution": "Step 1: dy/dx = e^(x+y) = e^x · e^y. Step 2: Separate: e^(-y)dy = e^x dx. Step 3: Integrate: ∫e^(-y)dy = ∫e^x dx → -e^(-y) = e^x + C."
+    },
+    {
+      "id": "math-diffeq-p03",
+      "exam": "Practice",
+      "topic": "linear DE",
+      "question": "The integrating factor of dy/dx + y/x = x² is:",
+      "options": ["$x$", "$1/x$", "$x^2$", "$\\ln x$"],
+      "answer": "A",
+      "solution": "Step 1: Standard form dy/dx + P(x)y = Q(x); here P(x) = 1/x. Step 2: IF = e^(∫P dx) = e^(∫(1/x)dx) = e^(ln x) = x."
+    },
+    {
+      "id": "math-diffeq-p04",
+      "exam": "Practice",
+      "topic": "homogeneous DE",
+      "question": "dy/dx = (x + y)/x is homogeneous. Using y = vx, the separated form is:",
+      "options": ["$dv/(1) = dx/x$", "$dv/v = dx/x$", "$dv = dx/x$", "$v\\,dv = dx/x$"],
+      "answer": "A",
+      "solution": "Step 1: dy/dx = (x+y)/x = 1 + y/x = 1 + v. Step 2: dy/dx = v + x(dv/dx). Step 3: v + x(dv/dx) = 1 + v → x(dv/dx) = 1 → dv = dx/x → dv/1 = dx/x."
+    },
+    {
+      "id": "math-diffeq-p05",
+      "exam": "Practice",
+      "topic": "exact DE",
+      "question": "M(x,y)dx + N(x,y)dy = 0 is exact if:",
+      "options": ["$\\partial M/\\partial y = \\partial N/\\partial x$", "$\\partial M/\\partial x = \\partial N/\\partial y$", "$M = N$", "$\\partial M/\\partial y + \\partial N/\\partial x = 0$"],
+      "answer": "A",
+      "solution": "Step 1: Condition for exactness: ∂M/∂y = ∂N/∂x. Step 2: This ensures there exists a function F(x,y) such that dF = M dx + N dy."
+    },
+    {
+      "id": "math-diffeq-p06",
+      "exam": "Practice",
+      "topic": "growth/decay",
+      "question": "dN/dt = kN with N(0) = N₀ has solution:",
+      "options": ["$N = N_0 e^{kt}$", "$N = N_0 e^{-kt}$", "$N = N_0 + kt$", "$N = N_0(1 + kt)$"],
+      "answer": "A",
+      "solution": "Step 1: Separate: dN/N = k dt. Step 2: Integrate: ln N = kt + C. Step 3: N = e^(kt+C) = e^C · e^(kt). Step 4: At t=0, N = N₀ = e^C. Step 5: N = N₀e^(kt)."
+    },
+    {
+      "id": "math-diffeq-p07",
+      "exam": "Practice",
+      "topic": "linear DE",
+      "question": "The solution of dy/dx + y = e^x is:",
+      "options": ["$y = (e^x/2) + Ce^{-x}$", "$y = e^x + Ce^{-x}$", "$y = xe^x + Ce^{-x}$", "$y = (x/2)e^x + Ce^{-x}$"],
+      "answer": "A",
+      "solution": "Step 1: P(x) = 1, IF = e^(∫1dx) = e^x. Step 2: y·e^x = ∫e^x·e^x dx = ∫e^(2x)dx = e^(2x)/2 + C. Step 3: y = e^x/2 + Ce^(-x)."
+    },
+    {
+      "id": "math-diffeq-p08",
+      "exam": "Practice",
+      "topic": "cooling",
+      "question": "Newton's law of cooling states:",
+      "options": ["$dT/dt = -k(T - T_s)$", "$dT/dt = k(T - T_s)$", "$dT/dt = -k(T + T_s)$", "$dT/dt = k(T_s - T)$"],
+      "answer": "A",
+      "solution": "Step 1: Newton's law of cooling: rate of cooling is proportional to temperature difference. Step 2: dT/dt = -k(T - Ts), where Ts is surrounding temperature and k > 0."
+    },
+    {
+      "id": "math-diffeq-p09",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Solve dy/dx = y/x + x/y.",
+      "solution": "Step 1: dy/dx = y/x + x/y = (y² + x²)/(xy). This is homogeneous. Step 2: Substitute y = vx, dy/dx = v + x(dv/dx). Step 3: v + x(dv/dx) = (v²x² + x²)/(vx·x) = (v² + 1)/v. Step 4: x(dv/dx) = (v² + 1)/v - v = 1/v. Step 5: v dv = dx/x. Step 6: Integrate: v²/2 = ln|x| + C. Step 7: Substitute v = y/x: y²/(2x²) = ln|x| + C, or y² = 2x²ln|x| + Cx²."
+    },
+    {
+      "id": "math-diffeq-p10",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Solve dy/dx + 2y = 4e^(-x).",
+      "solution": "Step 1: Linear DE with P(x) = 2, Q(x) = 4e^(-x). Step 2: IF = e^(∫2dx) = e^(2x). Step 3: y·e^(2x) = ∫4e^(-x)·e^(2x)dx = ∫4e^x dx = 4e^x + C. Step 4: y = 4e^(-x) + Ce^(-2x)."
+    },
+    {
+      "id": "math-diffeq-p11",
+      "exam": "Practice",
+      "topic": "Bernoulli equation",
+      "question": "dy/dx + y = xy² is a Bernoulli equation with n = 2. The substitution is:",
+      "options": ["$v = y^{-1}$", "$v = y^2$", "$v = y^{-2}$", "$v = y$"],
+      "answer": "A",
+      "solution": "Step 1: Bernoulli form: dy/dx + P(x)y = Q(x)y^n with n = 2. Step 2: Substitution v = y^(1-n) = y^(1-2) = y^(-1). Step 3: Then dv/dx = -y^(-2)dy/dx, transforming to linear in v."
+    },
+    {
+      "id": "math-diffeq-p12",
+      "exam": "Practice",
+      "topic": "free response",
+      "question": "Find the DE of the family of circles x² + y² = a² (one arbitrary constant).",
+      "solution": "Step 1: Family x² + y² = a² has one arbitrary constant a. Step 2: Differentiate once: 2x + 2y(dy/dx) = 0. Step 3: Simplify: x + y(dy/dx) = 0. Step 4: This is the required DE: x + y y' = 0 (or y' = -x/y)."
+    }
+  ],
+  "faqs": [
+    { "q": "Are these Differential Equations questions from a specific JEE shift?", "a": "No. They are practice questions modelled on the JEE Main pattern. Questions genuinely from a verified JEE Main or Advanced paper carry an exam, year and shift tag; these practice sets do not." },
+    { "q": "Which Differential Equations topic appears most in JEE Main?", "a": "Linear DE with integrating factor, variable separable, homogeneous substitution y=vx, Bernoulli equation, and growth/cooling applications are frequently tested." }
+  ]
+}
