@@ -1,0 +1,44 @@
+{
+  "chapter": "sets",
+  "subject": "maths",
+  "updated": "2026-12-26",
+  "sections": [
+    {
+      "heading": "Set Basics & Operations",
+      "points": [
+        "A set is a well-defined collection of distinct objects; elements are listed inside braces.",
+        "Union A\u222aB contains elements in A or B (or both); intersection A\u2229B contains elements common to both.",
+        "Difference A - B contains elements in A but not in B; symmetric difference A\u2206B contains elements in exactly one set.",
+        "Complement A' = U - A contains all elements of the universal set U that are not in A.",
+        "Two sets are disjoint if their intersection is empty: A\u2229B = \u2205."
+      ],
+      "formulas": ["$A \\cup B = \\{x : x \\in A \\text{ or } x \\in B\\}$", "$A \\cap B = \\{x : x \\in A \\text{ and } x \\in B\\}$", "$A - B = \\{x : x \\in A \\text{ and } x \\notin B\\}$", "$A \\Delta B = (A - B) \\cup (B - A)$", "$A' = U - A$"]
+    },
+    {
+      "heading": "De Morgan's Laws & Cardinality",
+      "points": [
+        "De Morgan's first law: (A\u222aB)' = A' \u2229 B'; complement of union is intersection of complements.",
+        "De Morgan's second law: (A\u2229B)' = A' \u222a B'; complement of intersection is union of complements.",
+        "Inclusion-exclusion for two sets: n(A\u222aB) = n(A) + n(B) - n(A\u2229B).",
+        "For three sets: n(A\u222aB\u222aC) = n(A)+n(B)+n(C) - n(A\u2229B) - n(B\u2229C) - n(A\u2229C) + n(A\u2229B\u2229C).",
+        "Number of elements in exactly two sets = n(A\u2229B) + n(B\u2229C) + n(A\u2229C) - 3n(A\u2229B\u2229C)."
+      ],
+      "formulas": ["$(A \\cup B)' = A' \\cap B'$", "$(A \\cap B)' = A' \\cup B'$", "$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$", "$n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(B \\cap C) - n(A \\cap C) + n(A \\cap B \\cap C)$"]
+    },
+    {
+      "heading": "Subsets, Power Set & Venn Diagrams",
+      "points": [
+        "A \u2286 B means every element of A is in B; A \u2282 B means proper subset (A \u2286 B and A \u2260 B).",
+        "Power set P(A) is the set of all subsets of A; if n(A) = n, then n(P(A)) = 2^n.",
+        "Proper subsets count = 2^n - 1 (exclude A itself); non-empty subsets = 2^n - 1 (exclude \u2205).",
+        "Venn diagram regions: use \u2229 for overlap, \u222a for total coverage, - for exclusion.",
+        "Number of elements in exactly one set = n(A) + n(B) + n(C) - 2n(A\u2229B) - 2n(B\u2229C) - 2n(A\u2229C) + 3n(A\u2229B\u2229C)."
+      ],
+      "formulas": ["$n(P(A)) = 2^{n(A)}$", "$n(\\text{proper subsets}) = 2^{n(A)} - 1$", "$n(\\text{non-empty subsets}) = 2^{n(A)} - 1$", "$A \\subseteq A \\quad ; \\quad \\emptyset \\subseteq A$"]
+    }
+  ],
+  "faqs": [
+    { "q": "How long does the Sets short-notes revision take?", "a": "About 15 minutes. Three sections cover set operations, De Morgan's laws and cardinality, and subsets with power sets." },
+    { "q": "What is the difference between a subset and a proper subset?", "a": "A \u2286 B allows A = B; a proper subset A \u2282 B requires A \u2260 B. Every set is a subset of itself, but no set is a proper subset of itself." }
+  ]
+}
