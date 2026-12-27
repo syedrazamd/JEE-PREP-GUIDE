@@ -186,6 +186,14 @@ function loadContent(subject, chapter, type) {
         q.rSolution = renderMathInline(q.solution);
       });
     }
+    if (type === 'formulas' && cdata.groups) {
+      const renderMathInline = require('./scripts/render-math').renderMath;
+      cdata.groups.forEach(function (g) {
+        g.formulas.forEach(function (f) {
+          f.rendered = renderMathInline('\\[' + f.latex + '\\]');
+        });
+      });
+    }
     return cdata;
   } catch (e) { return null; }
 }
