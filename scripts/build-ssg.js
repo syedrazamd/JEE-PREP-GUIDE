@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const ejs = require('ejs');
-const { renderMath, mathTotal } = require('./render-math');
+const { renderMath, renderMathProse, mathTotal } = require('./render-math');
 const { extractHeroMedia, getChapterRelations, DEFAULT_BLOG_LINKS } = require('./seo-helpers');
 // phase-1 content gate: validates data/*/*.formulas.json, *.shortnotes.json,
 // *.pyq.json on require; exits(1) with [CONTENT-ERROR] lines on any problem.
@@ -82,12 +82,12 @@ function renderContentMath(d, type) {
   if (type === 'formulas') {
     (d.groups || []).forEach(g => (g.formulas || []).forEach(f => { 
       f.rendered = renderMath('\\[' + f.latex + '\\]');
-      if (f.useWhen) f.renderedUseWhen = renderMath(f.useWhen);
+      if (f.useWhen) f.renderedUseWhen = renderMathProse(f.useWhen);
     }));
   } else if (type === 'shortnotes') {
     (d.sections || []).forEach(s => { 
       s.renderedFormulas = (s.formulas || []).map(x => renderMath(x));
-      if (s.points) s.renderedPoints = s.points.map(p => renderMath(p));
+      if (s.points) s.renderedPoints = s.points.map(p => renderMathProse(p));
     });
   } else if (type === 'pyq') {
     (d.questions || []).forEach(q => {
@@ -216,8 +216,8 @@ function buildPages() {
     for (const c of chapters[subject]) {
       const data = require(`../data/${subject}/${c.slug}.json`);
       data.sections.forEach(s => { s.html = renderMath(s.html); });
-      if (data.hero && data.hero.subheading) data.hero.subheading = renderMath(data.hero.subheading);
-      if (data.toc) data.toc.forEach(t => { if (t.label) t.label = renderMath(t.label); });
+      if (data.hero && data.hero.subheading) data.hero.subheading = renderMathProse(data.hero.subheading);
+      if (data.toc) data.toc.forEach(t => { if (t.label) t.label = renderMathProse(t.label); });
       const heroMedia = extractHeroMedia(data.sections, c.slug, subject);
       const relations = getChapterRelations(subject, c.slug, chapters);
       const p = '/jee/' + subject + '/' + c.slug;
@@ -234,6 +234,7 @@ function buildPages() {
         const meta = CONTENT_TYPES[type];
         const cdata = require(`../data/${subject}/${c.slug}.${type}.json`);
         renderContentMath(cdata, type);
+        if (cdata.faqs) cdata.faqs.forEach(f => { if (f.a) f.renderedA = renderMathProse(f.a); });
         const url = p + '/' + meta.suffix;
         const iso = (cdata.updated || '') + 'T00:00:00+05:30';
         writePage(url, render(meta.view, {

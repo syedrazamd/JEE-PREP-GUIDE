@@ -179,7 +179,7 @@ function loadContent(subject, chapter, type) {
   try {
     const cdata = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (type === 'pyq' && cdata.questions) {
-      const renderMathInline = require('./scripts/render-math').renderMath;
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
       cdata.questions.forEach(function (q) {
         q.plainQuestion = stripToPlain(q.question);
         q.plainOptions = (q.options || []).map(stripToPlain);
@@ -190,19 +190,23 @@ function loadContent(subject, chapter, type) {
       });
     }
     if (type === 'formulas' && cdata.groups) {
-      const renderMathInline = require('./scripts/render-math').renderMath;
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
       cdata.groups.forEach(function (g) {
         g.formulas.forEach(function (f) {
           f.rendered = renderMathInline('\\[' + f.latex + '\\]');
-          if (f.useWhen) f.renderedUseWhen = renderMathInline(f.useWhen);
+          if (f.useWhen) f.renderedUseWhen = renderMathProseInline(f.useWhen);
         });
       });
     }
     if (type === 'shortnotes' && cdata.sections) {
-      const renderMathInline = require('./scripts/render-math').renderMath;
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
       cdata.sections.forEach(function (s) {
-        if (s.points) s.renderedPoints = s.points.map(function (p) { return renderMathInline(p); });
+        if (s.points) s.renderedPoints = s.points.map(function (p) { return renderMathProseInline(p); });
       });
+    }
+    if (cdata.faqs) {
+      const { renderMathProse: renderMathProseInline } = require('./scripts/render-math');
+      cdata.faqs.forEach(function (f) { if (f.a) f.renderedA = renderMathProseInline(f.a); });
     }
     return cdata;
   } catch (e) { return null; }

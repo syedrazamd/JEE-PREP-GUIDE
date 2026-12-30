@@ -50,4 +50,30 @@ function renderMath(html) {
   return main.innerHTML;
 }
 
-module.exports = { renderMath, mathTotal: () => count };
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// Render prose that may contain inline $...$ math: HTML-escape the non-math
+// segments so < and & survive as text, then KaTeX-render the math segments.
+// The first char after $ must not be a digit or whitespace to avoid matching
+// currency amounts like $5 or $10.
+function renderMathProse(text) {
+  if (!text || typeof text !== 'string') return text;
+  const parts = text.split(/(\$[^\$\n\d\s][^\$\n]*\$)/);
+  return parts.map((part, i) => {
+    if (i % 2 === 1) {
+      // Odd indices are captured $...$ math segments
+      return renderMath(part);
+    }
+    // Even indices are prose - escape HTML so < and & render as text
+    return escapeHtml(part);
+  }).join('');
+}
+
+module.exports = { renderMath, renderMathProse, mathTotal: () => count };

@@ -98,7 +98,7 @@ contentNoAds.length && warn('CONTENT PAGES WITHOUT ADS', contentNoAds.map(rel));
 fs.existsSync(path.join(D, 'ads.txt')) ? ok('ADS.TXT', read(path.join(D,'ads.txt')).trim().slice(0,80)) : fail('ADS.TXT', 'absent at dist root — AdSense revenue at risk');
 
 // ---------- D. Rendering & links ----------
-const rawMath = pages.filter(f => /\$[^$\n]{3,}\$/.test(read(f).replace(/<script[\s\S]*?<\/script>/gi,'')));
+const rawMath = pages.filter(f => /\$[^\$\n\d\s][^\$\n]*\$/.test(read(f).replace(/<script[\s\S]*?<\/script>/gi,'')));
 rawMath.length ? fail('RAW $ MATH IN OUTPUT', rawMath.map(rel)) : ok('KATEX', 'no unrendered $ delimiters');
 const noCss = pages.filter(f => !/katex[^"']*\.css/i.test(read(f)) && /class="katex/.test(read(f)));
 noCss.length ? fail('KATEX CSS NOT LINKED', noCss.map(rel)) : ok('KATEX CSS', 'linked wherever math renders');
