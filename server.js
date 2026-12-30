@@ -186,6 +186,14 @@ function loadContent(subject, chapter, type) {
         q.rSolution = renderMathInline(q.solution);
       });
     }
+    if (type === 'formulas' && cdata.groups) {
+      const renderMathInline = require('./scripts/render-math').renderMath;
+      cdata.groups.forEach(function (g) {
+        g.formulas.forEach(function (f) {
+          f.rendered = renderMathInline('\\[' + f.latex + '\\]');
+        });
+      });
+    }
     return cdata;
   } catch (e) { return null; }
 }
@@ -254,13 +262,15 @@ app.get('/jee/:subject/:suffix', function (req, res, next) {
   if (items.length === 0) return next();
   const label = { 'formula-sheets': 'Formula Sheets', 'short-notes': 'Short Notes', pyq: 'PYQs' }[suffix];
   const subjLabel = function (s) { return s === 'maths' ? 'Mathematics' : (s.charAt(0).toUpperCase() + s.slice(1)); };
+  let hubData = { sections: [], faqs: [] };
+  try { hubData = require('./data/' + subject + '/index.json'); } catch (e) {}
   return res.render('hub', {
     site: site, subject: subject, chapter: '', pageKind: 'hub',
     title: 'JEE ' + subjLabel(subject) + ' ' + label,
     metaDescription: items.length + ' JEE ' + subjLabel(subject) + ' chapters ' + label.toLowerCase() + ' — free chapter-wise ' + label.toLowerCase() + ' for JEE Main & Advanced.',
     keywords: 'JEE, ' + subjLabel(subject) + ', ' + label,
     canonical: req.path, currentPath: req.path,
-    hubItems: items, hubLabel: label, hubSubject: subject, data: { sections: [], faqs: [] }, faqs: [],
+    hubItems: items, hubLabel: label, hubSubject: subject, data: hubData, faqs: hubData.faqs || [],
     publishedTime: '', modifiedTime: ''
   });
 });

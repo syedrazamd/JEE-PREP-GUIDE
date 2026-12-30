@@ -254,8 +254,10 @@ function buildPages() {
         .map(function (c) { return { subject: subject, slug: c.slug, title: c.title, url: '/jee/' + subject + '/' + c.slug + '/' + CONTENT_TYPES[ht.type].suffix }; });
       if (items.length === 0) continue;
       const hubUrl = '/jee/' + subject + '/' + ht.suffix;
+      let hubData = { sections: [], faqs: [] };
+      try { hubData = require(path.join(ROOT, 'data', subject, 'index.json')); } catch (e) {}
       writePage(hubUrl, render('hub', {
-        data: { sections: [], faqs: [] }, site, subject: subject, chapter: '',
+        data: hubData, site, subject: subject, chapter: '',
         pageKind: 'hub',
         title: hubTitle(ht, subject),
         metaDescription: hubMeta(ht, subject, items.length),
@@ -263,7 +265,7 @@ function buildPages() {
         canonical: hubUrl,
         currentPath: hubUrl,
         hubItems: items, hubLabel: ht.label, hubSubject: subject,
-        faqs: [], publishedTime: '', modifiedTime: ''
+        faqs: hubData.faqs || [], publishedTime: '', modifiedTime: ''
       }));
     }
     // master hub (all subjects)

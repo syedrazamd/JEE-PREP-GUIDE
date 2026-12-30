@@ -47,6 +47,30 @@
       <p class="text-lg text-ink-muted"><%= metaDescription %></p>
     </header>
 
+    <!-- Subject overview sections (from data/<subject>/index.json) -->
+    <% if (data && data.sections && data.sections.length) { %>
+    <section class="mb-12 max-w-3xl">
+      <% data.sections.forEach(function (sec) { %>
+      <div class="prose text-ink mb-6"><%- sec %></div>
+      <% }); %>
+    </section>
+    <% } %>
+
+    <!-- FAQs (from data/<subject>/index.json) -->
+    <% if (faqs && faqs.length) { %>
+    <section class="mb-12 max-w-3xl">
+      <h3 class="text-xl font-bold mb-4">Frequently Asked Questions</h3>
+      <div class="space-y-4">
+        <% faqs.forEach(function (f) { %>
+        <div class="border-b border-hairline pb-3 last:border-0">
+          <p class="font-semibold text-ink mb-1"><%= f.q %></p>
+          <p class="text-ink-muted"><%- f.a %></p>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+    <% } %>
+
     <% const bySubject = {}; hubItems.forEach(function (it) { (bySubject[it.subject] = bySubject[it.subject] || []).push(it); }); %>
     <% Object.keys(bySubject).forEach(function (sub) { %>
     <section class="mb-12">
