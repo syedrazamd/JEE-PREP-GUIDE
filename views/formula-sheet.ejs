@@ -60,7 +60,7 @@
         <% g.formulas.forEach(function (f) { %>
         <div class="card p-6 border border-hairline rounded-xl bg-surface-1">
           <div class="math-display text-xl mb-3 overflow-x-auto"><%- f.rendered %></div>
-          <p class="text-sm text-ink-muted"><strong class="text-ink">Use when:</strong> <%= f.useWhen %></p>
+          <p class="text-sm text-ink-muted"><strong class="text-ink">Use when:</strong> <%- f.renderedUseWhen || f.useWhen %></p>
           <% if (f.note) { %><p class="text-xs text-ink-tertiary mt-2"><%= f.note %></p><% } %>
         </div>
         <% }); %>

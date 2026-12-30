@@ -25,15 +25,17 @@ const CONTENT_TYPES = {
   shortnotes: { view: 'short-notes', suffix: 'short-notes', pageKind: 'shortnotes' },
   pyq: { view: 'pyq', suffix: 'pyq', pageKind: 'pyq' }
 };
-function contentTitle(type, ct) {
-  if (type === 'formulas') return ct + ' Formula Sheet — All JEE Formulas with When to Use Them';
-  if (type === 'shortnotes') return ct + ' Short Notes — 15-Minute JEE Revision';
-  return ct + ' PYQs & Practice Questions with Solutions — JEE Main & Advanced';
+function contentTitle(type, ct, subject) {
+  const subj = subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1));
+  if (type === 'formulas') return ct + ' Formula Sheet — ' + subj + ' | JEE Prep Guide';
+  if (type === 'shortnotes') return ct + ' Short Notes — ' + subj + ' | JEE Prep Guide';
+  return ct + ' PYQs — ' + subj + ' | JEE Prep Guide';
 }
-function contentMeta(type, ct) {
-  if (type === 'formulas') return 'Free ' + ct + ' formula sheet for JEE Main & Advanced — every key formula grouped by topic, each with a when-to-use note for fast exam revision.';
-  if (type === 'shortnotes') return 'Free ' + ct + ' short notes for JEE — key concepts, formulas and exam tips condensed into a 15-minute revision you can use right before the exam.';
-  return 'Free ' + ct + ' PYQs and practice questions with step-by-step solutions for JEE Main & Advanced — attempt topic-wise questions and check answers.';
+function contentMeta(type, ct, subject) {
+  const subj = subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1));
+  if (type === 'formulas') return 'Free ' + ct + ' formula sheet for JEE — ' + subj + '.';
+  if (type === 'shortnotes') return 'Free ' + ct + ' short notes for JEE — ' + subj + '.';
+  return 'Free ' + ct + ' PYQs for JEE — ' + subj + '.';
 }
 function contentKeywords(type, ct, chapterData) {
   const base = String((chapterData && chapterData.keywords) || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 5);
@@ -78,9 +80,15 @@ function hubKeywords(ht, subject) {
 // Render the LaTeX fields of a content JSON in place (build-time KaTeX only).
 function renderContentMath(d, type) {
   if (type === 'formulas') {
-    (d.groups || []).forEach(g => (g.formulas || []).forEach(f => { f.rendered = renderMath('\\[' + f.latex + '\\]'); }));
+    (d.groups || []).forEach(g => (g.formulas || []).forEach(f => { 
+      f.rendered = renderMath('\\[' + f.latex + '\\]');
+      if (f.useWhen) f.renderedUseWhen = renderMath(f.useWhen);
+    }));
   } else if (type === 'shortnotes') {
-    (d.sections || []).forEach(s => { s.renderedFormulas = (s.formulas || []).map(x => renderMath(x)); });
+    (d.sections || []).forEach(s => { 
+      s.renderedFormulas = (s.formulas || []).map(x => renderMath(x));
+      if (s.points) s.renderedPoints = s.points.map(p => renderMath(p));
+    });
   } else if (type === 'pyq') {
     (d.questions || []).forEach(q => {
       q.rQuestion = renderMath(q.question);
@@ -208,6 +216,8 @@ function buildPages() {
     for (const c of chapters[subject]) {
       const data = require(`../data/${subject}/${c.slug}.json`);
       data.sections.forEach(s => { s.html = renderMath(s.html); });
+      if (data.hero && data.hero.subheading) data.hero.subheading = renderMath(data.hero.subheading);
+      if (data.toc) data.toc.forEach(t => { if (t.label) t.label = renderMath(t.label); });
       const heroMedia = extractHeroMedia(data.sections, c.slug, subject);
       const relations = getChapterRelations(subject, c.slug, chapters);
       const p = '/jee/' + subject + '/' + c.slug;
@@ -230,8 +240,8 @@ function buildPages() {
           data: cdata, site, heroMedia, relations, blogLinks: DEFAULT_BLOG_LINKS,
           currentPath: url, subject, chapter: c.slug, chapterTitle: ct,
           pageKind: meta.pageKind,
-          title: contentTitle(type, ct),
-          metaDescription: contentMeta(type, ct),
+          title: contentTitle(type, ct, subject),
+          metaDescription: contentMeta(type, ct, subject),
           keywords: contentKeywords(type, ct, data),
           canonical: url,
           faqs: cdata.faqs || [],

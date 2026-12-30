@@ -139,6 +139,9 @@ app.get('/jee/:subject/:chapter', function (req, res, next) {
   }
   const data = loadChapter(subject, chapter);
   if (data) {
+    const renderMathInline = require('./scripts/render-math').renderMath;
+    if (data.hero && data.hero.subheading) data.hero.subheading = renderMathInline(data.hero.subheading);
+    if (data.toc) data.toc.forEach(t => { if (t.label) t.label = renderMathInline(t.label); });
     const heroMedia = extractHeroMedia(data.sections, chapter, subject);
     const relations = getChapterRelations(subject, chapter, chaptersIndex);
     return res.render('chapter', {
@@ -191,7 +194,14 @@ function loadContent(subject, chapter, type) {
       cdata.groups.forEach(function (g) {
         g.formulas.forEach(function (f) {
           f.rendered = renderMathInline('\\[' + f.latex + '\\]');
+          if (f.useWhen) f.renderedUseWhen = renderMathInline(f.useWhen);
         });
+      });
+    }
+    if (type === 'shortnotes' && cdata.sections) {
+      const renderMathInline = require('./scripts/render-math').renderMath;
+      cdata.sections.forEach(function (s) {
+        if (s.points) s.renderedPoints = s.points.map(function (p) { return renderMathInline(p); });
       });
     }
     return cdata;
@@ -224,12 +234,13 @@ app.get('/jee/:subject/:chapter/:page', function (req, res, next) {
   const relations = chapterData ? getChapterRelations(subject, chapter, chaptersIndex) : null;
   const ct = chapterData ? ((chapterData.hero && chapterData.hero.heading) || c.title) : chapter;
   const iso = (cdata.updated || '') + 'T00:00:00+05:30';
+  const subjLabel = subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1));
   return res.render(PAGE_TO_VIEW[page], {
     site: site, data: cdata, heroMedia: heroMedia, relations: relations,
     currentPath: '/jee/' + subject + '/' + chapter + '/' + page, subject: subject, chapter: chapter,
     chapterTitle: ct, pageKind: PAGE_TO_KIND[page],
-    title: ct + ' ' + page.replace('-', ' '),
-    metaDescription: 'Free ' + ct + ' ' + page.replace('-', ' ') + ' for JEE.',
+    title: ct + ' ' + page.replace('-', ' ') + ' — ' + subjLabel + ' | JEE Prep Guide',
+    metaDescription: 'Free ' + ct + ' ' + page.replace('-', ' ') + ' for JEE — ' + subjLabel + '.',
     keywords: '', canonical: '/jee/' + subject + '/' + chapter + '/' + page,
     faqs: cdata.faqs || [], publishedTime: iso, modifiedTime: iso,
     chapterTabs: { base: '/jee/' + subject + '/' + chapter, available: {} }
