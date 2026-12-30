@@ -15,7 +15,7 @@ function cut(h, startMarkIsAfterHeader, endMark) {
   const json = {
     title: (h.match(/<title>([^<]*)<\/title>/) || [])[1],
     metaDescription: (h.match(/<meta name="description" content="([^"]*)"/) || [])[1],
-    keywords: 'JEE notes, JEE Main 2026, JEE Advanced, chapter-wise notes, formula sheets, PYQs',
+    keywords: 'JEE notes, JEE Main 2027, JEE Advanced, chapter-wise notes, formula sheets, PYQs',
     content: content
   };
   fs.mkdirSync('data', { recursive: true });

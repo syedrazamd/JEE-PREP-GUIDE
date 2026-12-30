@@ -199,9 +199,9 @@ function extract(inputPath, subject, slug) {
     if (!heading) heading = titleFromSlug(slug);
     const chapterCount = sections.filter(s => /^chapter/.test(s.id)).length;
     hero = {
-      pill: subject.charAt(0).toUpperCase() + subject.slice(1) + ' · JEE Main & Advanced 2026',
+      pill: subject.charAt(0).toUpperCase() + subject.slice(1) + ' · JEE Main & Advanced 2027',
       heading: decode(heading),
-      headingAccent: 'notes, formulas & PYQs for JEE 2026',
+      headingAccent: 'notes, formulas & PYQs for JEE 2027',
       subheading: metaDescription,
       stats: {
         sections: chapterCount ? String(chapterCount) : '',

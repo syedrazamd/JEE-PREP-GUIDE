@@ -139,6 +139,9 @@ app.get('/jee/:subject/:chapter', function (req, res, next) {
   }
   const data = loadChapter(subject, chapter);
   if (data) {
+    const renderMathInline = require('./scripts/render-math').renderMath;
+    if (data.hero && data.hero.subheading) data.hero.subheading = renderMathInline(data.hero.subheading);
+    if (data.toc) data.toc.forEach(t => { if (t.label) t.label = renderMathInline(t.label); });
     const heroMedia = extractHeroMedia(data.sections, chapter, subject);
     const relations = getChapterRelations(subject, chapter, chaptersIndex);
     return res.render('chapter', {
@@ -176,7 +179,7 @@ function loadContent(subject, chapter, type) {
   try {
     const cdata = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (type === 'pyq' && cdata.questions) {
-      const renderMathInline = require('./scripts/render-math').renderMath;
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
       cdata.questions.forEach(function (q) {
         q.plainQuestion = stripToPlain(q.question);
         q.plainOptions = (q.options || []).map(stripToPlain);
@@ -187,12 +190,23 @@ function loadContent(subject, chapter, type) {
       });
     }
     if (type === 'formulas' && cdata.groups) {
-      const renderMathInline = require('./scripts/render-math').renderMath;
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
       cdata.groups.forEach(function (g) {
         g.formulas.forEach(function (f) {
           f.rendered = renderMathInline('\\[' + f.latex + '\\]');
+          if (f.useWhen) f.renderedUseWhen = renderMathProseInline(f.useWhen);
         });
       });
+    }
+    if (type === 'shortnotes' && cdata.sections) {
+      const { renderMath: renderMathInline, renderMathProse: renderMathProseInline } = require('./scripts/render-math');
+      cdata.sections.forEach(function (s) {
+        if (s.points) s.renderedPoints = s.points.map(function (p) { return renderMathProseInline(p); });
+      });
+    }
+    if (cdata.faqs) {
+      const { renderMathProse: renderMathProseInline } = require('./scripts/render-math');
+      cdata.faqs.forEach(function (f) { if (f.a) f.renderedA = renderMathProseInline(f.a); });
     }
     return cdata;
   } catch (e) { return null; }
@@ -224,12 +238,13 @@ app.get('/jee/:subject/:chapter/:page', function (req, res, next) {
   const relations = chapterData ? getChapterRelations(subject, chapter, chaptersIndex) : null;
   const ct = chapterData ? ((chapterData.hero && chapterData.hero.heading) || c.title) : chapter;
   const iso = (cdata.updated || '') + 'T00:00:00+05:30';
+  const subjLabel = subject === 'maths' ? 'Mathematics' : (subject.charAt(0).toUpperCase() + subject.slice(1));
   return res.render(PAGE_TO_VIEW[page], {
     site: site, data: cdata, heroMedia: heroMedia, relations: relations,
     currentPath: '/jee/' + subject + '/' + chapter + '/' + page, subject: subject, chapter: chapter,
     chapterTitle: ct, pageKind: PAGE_TO_KIND[page],
-    title: ct + ' ' + page.replace('-', ' '),
-    metaDescription: 'Free ' + ct + ' ' + page.replace('-', ' ') + ' for JEE.',
+    title: ct + ' ' + page.replace('-', ' ') + ' — ' + subjLabel + ' | JEE Prep Guide',
+    metaDescription: 'Free ' + ct + ' ' + page.replace('-', ' ') + ' for JEE — ' + subjLabel + '.',
     keywords: '', canonical: '/jee/' + subject + '/' + chapter + '/' + page,
     faqs: cdata.faqs || [], publishedTime: iso, modifiedTime: iso,
     chapterTabs: { base: '/jee/' + subject + '/' + chapter, available: {} }

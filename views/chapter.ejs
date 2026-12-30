@@ -133,7 +133,7 @@
             <span><%= f.q %></span>
             <svg class="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5"><%- f.a %></div>
+          <div class="px-5 pb-5"><%- f.renderedA || f.a %></div>
         </details>
       <% }); %>
     </div>
@@ -192,7 +192,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-hairline">
       <div>
-        <h3 class="text-lg font-bold text-ink mb-3">📚 JEE 2026 Strategy &amp; Exam Guides</h3>
+        <h3 class="text-lg font-bold text-ink mb-3">📚 JEE 2027 Strategy &amp; Exam Guides</h3>
         <ul class="space-y-2 text-sm">
           <li><a href="/jee/<%= data.subject %>" class="text-primary hover:underline font-semibold">All JEE <%= relations.subjectLabel %> Chapters Index &rarr;</a></li>
           <% (locals.blogLinks || []).forEach(function (bl) { %>

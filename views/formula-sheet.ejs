@@ -60,7 +60,7 @@
         <% g.formulas.forEach(function (f) { %>
         <div class="card p-6 border border-hairline rounded-xl bg-surface-1">
           <div class="math-display text-xl mb-3 overflow-x-auto"><%- f.rendered %></div>
-          <p class="text-sm text-ink-muted"><strong class="text-ink">Use when:</strong> <%= f.useWhen %></p>
+          <p class="text-sm text-ink-muted"><strong class="text-ink">Use when:</strong> <%- f.renderedUseWhen || f.useWhen %></p>
           <% if (f.note) { %><p class="text-xs text-ink-tertiary mt-2"><%= f.note %></p><% } %>
         </div>
         <% }); %>
@@ -85,7 +85,7 @@
             <span><%= f.q %></span>
             <svg class="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-5 pb-5"><%- f.a %></div>
+          <div class="px-5 pb-5"><%- f.renderedA || f.a %></div>
         </details>
       <% }); %>
     </div>
