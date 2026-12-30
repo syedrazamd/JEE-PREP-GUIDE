@@ -65,12 +65,16 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
-<!-- Light pages (home + subject indexes) mirror the raw static pages exactly:
-     css/index.css with self-hosted fonts, no KaTeX, no head AdSense snippet. -->
+<!-- Typography is identical site-wide: self-hosted Inter + JetBrains Mono are loaded
+     on EVERY page (previously only non-light pages got them, so home/subject fell back
+     to Arial and the header looked different). KaTeX is only needed where math is
+     actually rendered (chapter / formula / short-notes / PYQ / post). Hub pages are
+     pure link lists with no math, so we skip KaTeX CSS + its 4 font preloads there. -->
 <% const light = (locals.pageKind === 'home' || locals.pageKind === 'subject'); %>
-<% if (!light) { %>
+<% const noMath = (locals.pageKind === 'hub'); %>
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-latin.woff2) format('woff2')}</style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<% if (!light && !noMath) { %>
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Main-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/katex/fonts/KaTeX_Math-Italic.woff2" crossorigin>
