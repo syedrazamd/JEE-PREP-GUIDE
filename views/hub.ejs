@@ -47,14 +47,20 @@
       <p class="text-lg text-ink-muted"><%= metaDescription %></p>
     </header>
 
-    <!-- Subject overview sections (from data/<subject>/index.json) -->
+        <!-- Subject overview sections (from data/<subject>/index.json) -->
     <% if (data && data.sections && data.sections.length) { %>
     <section class="mb-12 max-w-3xl">
-      <% data.sections.forEach(function (sec) { %>
-      <div class="prose text-ink mb-6"><%- sec %></div>
+      <% data.sections.forEach(function (sec, si) { %>
+        <% if (si !== 3 && si !== 11) { %>
+        <div class="prose text-ink mb-6"><%- sec %></div>
+        <% } %>
       <% }); %>
     </section>
     <% } %>
+    <!-- DEBUG: Hub template loaded, sections length: <%= data.sections?.length %>, hubSubject: <%= hubSubject %>, hubLabel: <%= hubLabel %> -->
+<!-- HUB TEMPLATE MARKER v4 -->
+<!-- UNIQUE MARKER: FORMULA_SHEETS_HUB_TEMPLATE_v3 -->
+<!-- UNIQUE MARKER: FORMULA_SHEETS_HUB_TEMPLATE -->
 
     <!-- FAQs (from data/<subject>/index.json) -->
     <% if (faqs && faqs.length) { %>
@@ -83,7 +89,10 @@
             <span class="ch-rail text-ink-muted"><%= it.subject === 'maths' ? 'Mathematics' : (it.subject.charAt(0).toUpperCase() + it.subject.slice(1)) %></span>
           </div>
           <p class="text-lg font-bold text-ink mb-1"><%= it.title %></p>
-          <span class="mt-auto text-primary text-xs font-semibold inline-block">Open <%= it.title %> <%= hubLabel.slice(0, -1) %> &rarr;</span>
+          <span class="mt-auto text-primary text-xs font-semibold inline-block">
+  <% const hubLabelMap = { 'Formula Sheets': 'Formula Sheet', 'Short Notes': 'Short Notes', 'PYQs': 'PYQs' }; %>
+  Browse <%= hubLabelMap[hubLabel] || hubLabel %> &rarr;
+</span>
         </a>
         <% }); %>
       </div>

@@ -21,8 +21,10 @@
 
 <% if (indexData && indexData.sections && indexData.sections.length) { %>
 <section class="mb-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-  <% indexData.sections.forEach(function (s) { %>
+  <% indexData.sections.forEach(function (s, si) { %>
+    <% if (si !== 3) { %>
   <div class="prose text-ink mb-6"><%- s %></div>
+    <% } %>
   <% }); %>
 </section>
 <% } %>
