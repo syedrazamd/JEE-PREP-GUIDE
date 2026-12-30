@@ -356,6 +356,19 @@ fs.mkdirSync(DIST, { recursive: true });
 buildPages();
 copyAssets();
 
+// Custom 404 — Netlify serves dist/404.html for unmatched routes. Written
+// directly (NOT via writePage) so it stays out of the sitemap and _redirects.
+fs.writeFileSync(path.join(DIST, '404.html'), render('404', {
+  site,
+  title: '404 — Page Not Found | JEE Prep Guide',
+  metaDescription: 'This page does not exist or has been moved. Browse free JEE notes, formula sheets, short notes and PYQs for Physics, Chemistry and Maths.',
+  canonical: '/404',
+  siteUrl: site.url,
+  pageKind: '404',
+  noindex: true,
+  currentPath: '/404'
+}));
+
 [['/blog.html', '/blog'], ['/blog/index.html', '/blog'],
  ['/jee', '/'], ['/jee/', '/'], ['/JEE', '/'], ['/JEE/', '/']
 ].forEach(([f, t]) => addRedirect(f, t));

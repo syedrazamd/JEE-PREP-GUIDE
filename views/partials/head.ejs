@@ -19,17 +19,20 @@
 <meta name="description" content="<%= locals.metaDescription || '' %>">
 <% if (locals.keywords) { %><meta name="keywords" content="<%= locals.keywords %>"><% } %>
 <meta name="author" content="JEE Prep Guide">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<% var _robots = locals.noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'; %>
+<meta name="robots" content="<%= _robots %>">
+<meta name="googlebot" content="<%= _robots %>">
 <meta name="language" content="en-IN">
 <meta name="format-detection" content="telephone=no">
 <% if (locals.topic) { %><meta name="topic" content="<%= locals.topic %>"><% } %>
 <!-- Geo & Language Targeting -->
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
+<% if (!locals.noindex) { %>
 <link rel="canonical" href="<%= canon %>">
 <link rel="alternate" hreflang="en-in" href="<%= canon %>">
 <link rel="alternate" hreflang="x-default" href="<%= canon %>">
+<% } %>
 <link rel="search" type="application/opensearchdescription+xml" title="JEE Prep Guide" href="/opensearch.xml">
 <!-- Open Graph / Facebook Meta Tags -->
 <meta property="og:type" content="<%= ogType %>">
@@ -71,7 +74,7 @@
      actually rendered (chapter / formula / short-notes / PYQ / post). Hub pages are
      pure link lists with no math, so we skip KaTeX CSS + its 4 font preloads there. -->
 <% const light = (locals.pageKind === 'home' || locals.pageKind === 'subject'); %>
-<% const noMath = (locals.pageKind === 'hub'); %>
+<% const noMath = (locals.pageKind === 'hub' || locals.noindex); %>
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/assets/fonts/jetbrains-latin.woff2) format('woff2')}</style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
 <% if (!light && !noMath) { %>

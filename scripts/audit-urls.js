@@ -67,7 +67,10 @@ if (!fs.existsSync(DIST)) {
     return rel === 'index.html' ? '/' : '/' + rel.replace(/\.html$/,'');
   };
   const assetExists = p => fs.existsSync(path.join(DIST, p.replace(/^\//,'')));
-  files.filter(f => f.endsWith('.html')).filter(f => !/google.*\.html$|.*verification.*\.html$/i.test(path.relative(DIST,f))).forEach(f => {
+  // 404.html is a special noindex utility page (Netlify serves it for unmatched
+  // routes); like verification files it is not indexed content, so it is exempt
+  // from the canonical/self-link content audit.
+  files.filter(f => f.endsWith('.html')).filter(f => !/google.*\.html$|.*verification.*\.html$|^404\.html$/i.test(path.relative(DIST,f))).forEach(f => {
     const html = fs.readFileSync(f,'utf8');
     const url = servedUrl(f);
     const tags = html.match(/<link\b[^>]*>/gi) || [];
