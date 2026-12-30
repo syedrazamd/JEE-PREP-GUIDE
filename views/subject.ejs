@@ -19,6 +19,28 @@
 
 <%- include("partials/navbar") %>
 
+<% if (indexData && indexData.sections && indexData.sections.length) { %>
+<section class="mb-12 max-w-3xl">
+  <% indexData.sections.forEach(function (s) { %>
+  <div class="prose text-ink mb-6"><%- s %></div>
+  <% }); %>
+</section>
+<% } %>
+
+<% if (indexData && indexData.faqs && indexData.faqs.length) { %>
+<section class="mb-12 max-w-3xl">
+  <h3 class="text-xl font-bold mb-4">Frequently Asked Questions</h3>
+  <div class="space-y-4">
+    <% indexData.faqs.forEach(function (f) { %>
+    <div class="border-b border-hairline pb-3 last:border-0">
+      <p class="font-semibold text-ink mb-1"><%= f.q %></p>
+      <p class="text-ink-muted"><%- f.a %></p>
+    </div>
+    <% }); %>
+  </div>
+</section>
+<% } %>
+
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <main>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
