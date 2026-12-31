@@ -20,15 +20,17 @@
 <%- include("partials/navbar") %>
 
 <% if (indexData && indexData.sections && indexData.sections.length) { %>
-<section class="mb-12 max-w-3xl">
-  <% indexData.sections.forEach(function (s) { %>
+<section class="mb-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+  <% indexData.sections.forEach(function (s, si) { %>
+    <% if (si !== 3 && si !== 11) { %>
   <div class="prose text-ink mb-6"><%- s %></div>
+    <% } %>
   <% }); %>
 </section>
 <% } %>
 
 <% if (indexData && indexData.faqs && indexData.faqs.length) { %>
-<section class="mb-12 max-w-3xl">
+<section class="mb-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
   <h3 class="text-xl font-bold mb-4">Frequently Asked Questions</h3>
   <div class="space-y-4">
     <% indexData.faqs.forEach(function (f) { %>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include("partials/head", {
+  title: '404 — Page Not Found | JEE Prep Guide',
+  metaDescription: 'This page does not exist or has been moved. Browse free JEE notes, formula sheets, short notes and PYQs for Physics, Chemistry and Maths.',
+  canonical: '/404',
+  siteUrl: site.url,
+  pageKind: '404',
+  noindex: true,
+  currentPath: '/404'
+}) %>
+</head>
+<body class="bg-canvas text-ink">
+
+<%- include("partials/navbar") %>
+
+<main class="hero-canvas text-ink">
+  <div class="absolute inset-0 grid-paper opacity-60" aria-hidden="true"></div>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 relative z-10 text-center">
+    <p class="pill mb-6"><span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>Error 404</p>
+    <h1 class="text-6xl font-extrabold leading-none tracking-tight mb-4"><span class="text-primary">404</span></h1>
+    <h2 class="text-3xl font-extrabold mb-4">Page not found</h2>
+    <p class="text-lg text-ink-muted mb-10 max-w-2xl mx-auto">
+      The page you're looking for doesn't exist or may have moved. Check the URL, or use the links below to get back on track with your JEE prep.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-16">
+      <a href="/" class="bg-primary text-canvas px-7 py-3.5 rounded-lg font-semibold hover:bg-primary-hover transition">Back to home</a>
+      <a href="/blog" class="border border-hairline-strong text-ink px-7 py-3.5 rounded-lg font-semibold hover:border-ink-muted transition">Read the blog</a>
+    </div>
+
+    <div class="text-left">
+      <p class="ch-rail mb-4 text-center">> POPULAR DESTINATIONS</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="/jee/physics" class="card p-5">
+          <p class="ch-rail text-primary mb-1">PHYSICS</p>
+          <p class="font-bold">Physics notes, formulas & PYQs</p>
+        </a>
+        <a href="/jee/chemistry" class="card p-5">
+          <p class="ch-rail text-primary mb-1">CHEMISTRY</p>
+          <p class="font-bold">Chemistry notes & reaction maps</p>
+        </a>
+        <a href="/jee/maths" class="card p-5">
+          <p class="ch-rail text-primary mb-1">MATHEMATICS</p>
+          <p class="font-bold">Maths notes, formulas & PYQs</p>
+        </a>
+        <a href="/formula-sheets" class="card p-5">
+          <p class="ch-rail text-primary mb-1">FORMULA SHEETS</p>
+          <p class="font-bold">Every formula, all chapters</p>
+        </a>
+        <a href="/short-notes" class="card p-5">
+          <p class="ch-rail text-primary mb-1">SHORT NOTES</p>
+          <p class="font-bold">15-minute chapter revision</p>
+        </a>
+        <a href="/pyq" class="card p-5">
+          <p class="ch-rail text-primary mb-1">PYQs</p>
+          <p class="font-bold">Past-year JEE questions</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
+
+<%- include("partials/scripts") %>
+</body>
+</html>
